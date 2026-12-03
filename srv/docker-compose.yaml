@@ -9,6 +9,7 @@ services:
     environment:
       ACCEPT_EULA: "Y"
       MSSQL_SA_PASSWORD: ${DB_PASSWORD}
+      TZ: Europe/Ljubljana
     volumes:
       - sql_data:/var/opt/mssql
   keycloak:
