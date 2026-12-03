@@ -22,7 +22,7 @@ public class Address extends AbstractAuditingEntity<Long> implements Serializabl
     private String postalCode;
 
     @Column(name = "CITY", length = 50)
-    private String code;
+    private String city;
 
     @ManyToOne(fetch = FetchType.LAZY, targetEntity = User.class)
     @JoinColumn(name = "ID_USER")
@@ -61,12 +61,12 @@ public class Address extends AbstractAuditingEntity<Long> implements Serializabl
         this.postalCode = postalCode;
     }
 
-    public String getCode() {
-        return code;
+    public String getCity() {
+        return city;
     }
 
-    public void setCode(String code) {
-        this.code = code;
+    public void setCity(String city) {
+        this.city = city;
     }
 
     public User getUser() {

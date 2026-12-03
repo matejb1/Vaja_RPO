@@ -7,7 +7,7 @@ import java.math.BigDecimal;
 
 
 @Entity
-@Table(name = "ORDER")
+@Table(name = "`ORDER`")
 public class Order extends AbstractAuditingEntity<Long> implements Serializable {
 
     @Id
@@ -15,8 +15,9 @@ public class Order extends AbstractAuditingEntity<Long> implements Serializable 
     @Column(name = "ID")
     private Long id;
 
-    @Column(name = "STATUS")
-    private int status;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "ID_STATUS", nullable = false)
+    private OrderStatus status;
 
     @Column(name = "TOTAL_PRICE_VAT")
     private BigDecimal totalPriceVat;
@@ -26,9 +27,6 @@ public class Order extends AbstractAuditingEntity<Long> implements Serializable 
 
     @Column(name = "TOTAL_PRICE_NO_VAT")
     private BigDecimal totalPriceNoVat;
-
-/*    @Column(name = "ID_DELIVERY")
-    private int idDelivery;*/
 
     @Column(name = "STREET_NAME", length = 100)
     private String streetName;
@@ -40,7 +38,7 @@ public class Order extends AbstractAuditingEntity<Long> implements Serializable 
     private String postalCode;
 
     @Column(name = "CITY", length = 50)
-    private String code;
+    private String city;
 
     @Column(name = "FIRST_NAME", length = 50)
     private String firstName;
@@ -71,11 +69,11 @@ public class Order extends AbstractAuditingEntity<Long> implements Serializable 
         this.id = id;
     }
 
-    public int getStatus() {
+    public OrderStatus getStatus() {
         return status;
     }
 
-    public void setStatus(int status) {
+    public void setStatus(OrderStatus status) {
         this.status = status;
     }
 
@@ -127,12 +125,12 @@ public class Order extends AbstractAuditingEntity<Long> implements Serializable 
         this.postalCode = postalCode;
     }
 
-    public String getCode() {
-        return code;
+    public String getCity() {
+        return city;
     }
 
-    public void setCode(String code) {
-        this.code = code;
+    public void setCity(String city) {
+        this.city = city;
     }
 
     public String getFirstName() {
