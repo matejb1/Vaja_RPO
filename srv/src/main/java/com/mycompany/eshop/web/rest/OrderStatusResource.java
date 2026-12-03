@@ -1,6 +1,7 @@
 package com.mycompany.eshop.web.rest;
 
 import com.mycompany.eshop.dto.OrderStatusDTO;
+import com.mycompany.eshop.security.PublicEndpoint;
 import com.mycompany.eshop.service.OrderStatusService;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -13,6 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
+@PublicEndpoint
 @RestController
 @RequestMapping("/api/order-status")
 public class OrderStatusResource {
