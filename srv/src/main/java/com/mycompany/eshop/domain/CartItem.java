@@ -6,7 +6,7 @@ import java.io.Serializable;
 import java.math.BigDecimal;
 
 @Entity
-@Table(name = "CART_ITEM",
+@Table(name = "[dbo].[CART_ITEM]",
     uniqueConstraints = @UniqueConstraint(
     name = "uq_cart_item",
     columnNames = {"ID_CART", "ID_ITEM"}

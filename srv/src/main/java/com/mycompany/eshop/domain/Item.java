@@ -10,7 +10,7 @@ import java.util.Set;
 
 
 @Entity
-@Table(name = "ITEM")
+@Table(name = "[dbo].[ITEM]")
 public class Item extends AbstractAuditingEntity<Long> implements Serializable {
 
     @Id

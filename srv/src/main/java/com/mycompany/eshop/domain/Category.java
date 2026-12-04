@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "CATEGORY")
+@Table(name = "[dbo].[CATEGORY]")
 public class Category extends AbstractAuditingEntity<Long> implements Serializable {
 
     @Id

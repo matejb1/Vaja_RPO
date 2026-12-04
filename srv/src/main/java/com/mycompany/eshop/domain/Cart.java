@@ -7,16 +7,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "CART")
+@Table(name = "[dbo].[CART]")
 public class Cart extends AbstractAuditingEntity<Long> implements Serializable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "ID")
     private Long id;
-
-    @Column(name = "STATUS")
-    private int status;
 
     @OneToOne(fetch = FetchType.LAZY, targetEntity = User.class)
     @JoinColumn(name = "ID_USER")
@@ -35,14 +32,6 @@ public class Cart extends AbstractAuditingEntity<Long> implements Serializable {
 
     public void setId(Long id) {
         this.id = id;
-    }
-
-    public int getStatus() {
-        return status;
-    }
-
-    public void setStatus(int status) {
-        this.status = status;
     }
 
     public User getUser() {

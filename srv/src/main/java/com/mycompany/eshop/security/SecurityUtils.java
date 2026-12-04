@@ -14,6 +14,7 @@ import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.oauth2.core.oidc.user.DefaultOidcUser;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 
 /**
@@ -33,6 +34,38 @@ public final class SecurityUtils {
     public static Optional<String> getCurrentUserLogin() {
         SecurityContext securityContext = SecurityContextHolder.getContext();
         return Optional.ofNullable(extractPrincipal(securityContext.getAuthentication()));
+    }
+
+    /**
+     * Vrne trenutni JWT, če je uporabnik prijavljen z Bearer tokenom.
+     *
+     * @return trenutni JWT ali prazen Optional.
+     */
+    public static Optional<Jwt> getCurrentJwt() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication instanceof JwtAuthenticationToken jwtToken) {
+            return Optional.of(jwtToken.getToken());
+        }
+        return Optional.empty();
+    }
+
+    /**
+     * Vrne vse claime iz trenutnega JWT.
+     *
+     * @return map vseh claimov ali prazen map, če tokena ni.
+     */
+    public static Map<String, Object> getCurrentUserClaims() {
+        return getCurrentJwt().map(Jwt::getClaims).orElse(Map.of());
+    }
+
+    /**
+     * Vrne posamezen claim iz trenutnega JWT, npr. {@code getCurrentUserClaim("email")}.
+     *
+     * @param name ime claima.
+     * @return vrednost claima ali prazen Optional.
+     */
+    public static Optional<Object> getCurrentUserClaim(String name) {
+        return getCurrentJwt().map(jwt -> jwt.getClaim(name));
     }
 
     private static String extractPrincipal(Authentication authentication) {

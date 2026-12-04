@@ -7,7 +7,7 @@ import java.util.List;
 
 
 @Entity
-@Table(name = "USER")
+@Table(name = "[dbo].[USER]")
 public class User extends AbstractAuditingEntity<Long> implements Serializable {
 
     @Id

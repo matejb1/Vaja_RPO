@@ -5,7 +5,7 @@ import jakarta.persistence.*;
 import java.io.Serializable;
 
 @Entity
-@Table(name = "ORDER_STATUS")
+@Table(name = "[dbo].[ORDER_STATUS]")
 public class OrderStatus extends AbstractAuditingEntity<Long> implements Serializable {
 
     @Id

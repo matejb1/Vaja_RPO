@@ -7,7 +7,7 @@ import java.math.BigDecimal;
 
 
 @Entity
-@Table(name = "`ORDER`")
+@Table(name = "[dbo].[ORDER]")
 public class Order extends AbstractAuditingEntity<Long> implements Serializable {
 
     @Id
