@@ -4,10 +4,11 @@ import { HomePage } from './pages/home-page/home-page';
 import { ErrorDialogComponent } from './shared/error-dialog-component/error-dialog-component';
 import { Header } from './shared/layout/header/header';
 import { Footer } from './shared/layout/footer/footer';
+import { SuccessNotice } from './shared/success-notice/success-notice';
 import { ThemeService } from './core/services/theme.service';
 
 @Component({
-  imports: [RouterOutlet, HomePage, ErrorDialogComponent, Header, Footer],
+  imports: [RouterOutlet, HomePage, ErrorDialogComponent, SuccessNotice, Header, Footer],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

@@ -1,0 +1,475 @@
+/* Taček theme for Keycloak login and registration (based on keycloak.v2 / PatternFly 5) */
+
+/* fonts: latin + latin-ext (č š ž otherwise fall back to a system font) */
+@font-face { font-family: "Nunito"; font-style: normal; font-weight: 800; font-display: swap;
+  src: url("../fonts/nunito-latin-800-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Nunito"; font-style: normal; font-weight: 800; font-display: swap;
+  src: url("../fonts/nunito-latin-ext-800-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/nunito-sans-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/nunito-sans-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("../fonts/nunito-sans-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("../fonts/nunito-sans-latin-ext-600-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("../fonts/nunito-sans-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("../fonts/nunito-sans-latin-ext-700-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+/* Colors: light */
+:root {
+  --tacek-surface: #FBF8F4;
+  --tacek-surface-2: #F3E9DF;
+  --tacek-card: #FFFFFF;
+  --tacek-fg: #2B211A;
+  --tacek-muted: #6E5E52;
+  --tacek-border: #E6DACB;
+   --tacek-input-bg: #EBDCCB;
+  --tacek-input-hover-bg: #E3D1BD;
+  --tacek-primary: #7A4E2D;
+  --tacek-primary-dark: #6B4226;
+  --tacek-on-primary: #FBF8F4;
+  --tacek-secondary: #7A9A6A;
+
+  --pf-v5-global--FontFamily--text: "Nunito Sans", system-ui, sans-serif;
+  --pf-v5-global--FontFamily--heading: "Nunito", "Nunito Sans", sans-serif;
+  --pf-v5-global--primary-color--100: var(--tacek-primary);
+  --pf-v5-global--primary-color--200: var(--tacek-primary-dark);
+  --pf-v5-global--primary-color--dark-100: var(--tacek-primary);
+  --pf-v5-global--active-color--100: var(--tacek-primary);
+  --pf-v5-global--link--Color: var(--tacek-primary);
+  --pf-v5-global--link--Color--hover: var(--tacek-primary-dark);
+  --pf-v5-global--danger-color--100: #A1361C;
+
+  /* PatternFly blue palette → Taček green (the line above the card uses it) */
+  --pf-v5-global--palette--blue-300: var(--tacek-secondary);
+  --pf-v5-global--palette--blue-400: var(--tacek-secondary);
+  --pf-v5-global--palette--blue-500: var(--tacek-secondary);
+}
+
+/* Colors: dark */
+.pf-v5-theme-dark {
+  --tacek-surface: #1E1712;
+  --tacek-surface-2: #2A2019;
+  --tacek-card: #2A2019;
+  --tacek-fg: #F3E9DF;
+  --tacek-muted: #B8A595;
+  --tacek-border: #3E3026;
+   --tacek-input-bg: #3E3026;
+  --tacek-input-hover-bg: #4A3A2E;
+  --tacek-primary: #C9925F;
+  --tacek-primary-dark: #B07D4E;
+  --tacek-on-primary: #1E1712;
+  --tacek-secondary: #9DBB8D;
+  --pf-v5-global--danger-color--100: #FFB4A1;
+}
+
+/* Page background: plain app surface, removes the default Keycloak image */
+html,
+body,
+#keycloak-bg {
+  background: var(--tacek-surface) !important;
+  color: var(--tacek-fg);
+}
+
+.pf-v5-c-background-image,
+.pf-v5-c-background-image::before,
+.pf-v5-c-background-image::after,
+.pf-v5-c-login,
+.pf-v5-c-login::before,
+.pf-v5-c-login::after,
+.pf-v5-c-login__container,
+.pf-v5-c-login__container::before {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* Header with paw logo: force brown text (PatternFly makes it white for its dark image) */
+#kc-header-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+}
+
+#kc-header,
+#kc-header-wrapper,
+#kc-header-wrapper * {
+  color: var(--tacek-primary) !important;
+}
+
+#kc-header-wrapper::before {
+  content: "";
+  width: 2.5rem;
+  height: 2.5rem;
+  background: url("../img/paw.svg") center / contain no-repeat;
+}
+
+/* Card with a green accent line clipped to the rounded corners */
+.pf-v5-c-login__main {
+  --pf-v5-global--Color--100: var(--tacek-fg);
+  --pf-v5-global--Color--200: var(--tacek-muted);
+
+  background: var(--tacek-card);
+  color: var(--tacek-fg);
+  border: 1px solid var(--tacek-border);
+  border-top: 4px solid var(--tacek-secondary);
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgb(43 33 26 / .10);
+  overflow: hidden;
+}
+
+/* Inputs: soft filled fields, rounded, no blue bottom line */
+.pf-v5-c-form-control {
+  --pf-v5-c-form-control--BackgroundColor: var(--tacek-input-bg);
+  --pf-v5-c-form-control--Color: var(--tacek-fg);
+  --pf-v5-c-form-control--before--BorderColor: transparent;
+  --pf-v5-c-form-control--after--BorderBottomColor: transparent;
+  --pf-v5-c-form-control--hover--after--BorderBottomColor: transparent;
+  --pf-v5-c-form-control--focus--after--BorderBottomColor: transparent;
+  border-radius: 12px;
+  background: var(--tacek-input-bg);
+  color: var(--tacek-fg);
+  transition: background .15s ease;
+}
+
+.pf-v5-c-form-control:hover {
+  background: var(--tacek-input-hover-bg);
+}
+
+.pf-v5-c-form-control::before,
+.pf-v5-c-form-control::after,
+.pf-v5-c-form-control > input {
+  border-radius: inherit;
+}
+
+.pf-v5-c-form-control > input {
+  color: var(--tacek-fg);
+}
+
+.pf-v5-c-form-control:focus-within {
+  outline: 2px solid var(--tacek-primary);
+  outline-offset: 2px;
+}
+
+/* Show-password button and language select: same soft fill as the inputs */
+.pf-v5-c-input-group {
+  gap: .5rem;
+}
+
+.pf-v5-c-button.pf-m-control,
+.pf-v5-c-menu-toggle,
+.pf-v5-c-form-select,
+#login-select-toggle,
+.pf-v5-c-login__main-header-utilities select {
+  background: var(--tacek-input-bg);
+  border: none;
+  border-radius: 12px;
+  box-shadow: none;
+  color: var(--tacek-fg);
+  transition: background .15s ease;
+}
+
+.pf-v5-c-button.pf-m-control:hover,
+.pf-v5-c-menu-toggle:hover,
+.pf-v5-c-form-select:hover {
+  background: var(--tacek-input-hover-bg);
+}
+
+.pf-v5-c-button.pf-m-control::before,
+.pf-v5-c-button.pf-m-control::after,
+.pf-v5-c-menu-toggle::before,
+.pf-v5-c-menu-toggle::after,
+.pf-v5-c-form-select::before,
+.pf-v5-c-form-select::after {
+  border: none;
+}
+
+/* Primary button: pill, not full width, centered */
+.pf-v5-c-button.pf-m-primary {
+  background: var(--tacek-primary);
+  color: var(--tacek-on-primary);
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.pf-v5-c-button.pf-m-primary:hover {
+  background: var(--tacek-primary-dark);
+}
+
+.pf-v5-c-button.pf-m-primary.pf-m-block {
+  display: block;
+  width: auto;
+  min-width: 12rem;
+  margin-inline: auto;
+  padding-inline: 2rem;
+}
+
+/* Secondary button (e.g. "Cancel" on the password page): pill like "No" on logout */
+.pf-v5-c-button.pf-m-secondary {
+  border: 0;
+  border-radius: 999px;
+  background: var(--tacek-surface-2);
+  color: var(--tacek-fg);
+  font-weight: 700;
+  transition: background-color .15s ease;
+}
+
+.pf-v5-c-button.pf-m-secondary::after {
+  border: 0;
+  border-radius: 999px;
+}
+
+.pf-v5-c-button.pf-m-secondary:hover {
+  background: var(--tacek-border);
+}
+
+.pf-v5-c-button.pf-m-secondary:focus-visible {
+  outline: 2px solid var(--tacek-primary);
+  outline-offset: 2px;
+}
+
+.pf-v5-c-button.pf-m-secondary.pf-m-block {
+  display: block;
+  width: auto;
+  min-width: 12rem;
+  margin-inline: auto;
+  padding-inline: 2rem;
+}
+
+/* Light/dark toggle (added by js/tacek-theme.js) */
+#tacek-theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--tacek-primary);
+  color: var(--tacek-on-primary);
+  box-shadow: 0 2px 8px rgb(0 0 0 / .15);
+  cursor: pointer;
+  transition: scale .15s ease;
+}
+
+#tacek-theme-toggle:hover {
+  scale: 1.05;
+}
+
+#tacek-theme-toggle:focus-visible {
+  outline: 2px solid var(--tacek-primary);
+  outline-offset: 2px;
+}
+
+#tacek-theme-toggle svg {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #tacek-theme-toggle {
+    transition: none;
+  }
+
+  #tacek-theme-toggle:hover {
+    scale: none;
+  }
+}
+
+/* Language select: a bit wider so longer names (Slovenščina) fit comfortably */
+.pf-v5-c-login__main-header-utilities .pf-v5-c-menu-toggle,
+.pf-v5-c-login__main-header-utilities select,
+#login-select-toggle {
+  padding-inline: 1rem 2.6rem;
+}
+
+/* logout confirmation: space above buttons, "No" + "Log out" side by side */
+#kc-logout-confirm .instruction {
+  margin-bottom: 0;
+}
+
+.tacek-logout-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .75rem;
+  margin-top: 1.5rem;
+}
+
+.tacek-logout-actions .pf-v5-c-button.pf-m-primary.pf-m-block {
+  margin-inline: 0;
+}
+
+#tacek-logout-cancel {
+  min-width: 8rem;
+  padding: .5rem 2rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--tacek-surface-2);
+  color: var(--tacek-fg);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color .15s;
+}
+
+#tacek-logout-cancel::after {
+  border: 0;
+}
+
+#tacek-logout-cancel:hover {
+  background: var(--tacek-border);
+}
+
+#tacek-logout-cancel:focus-visible {
+  outline: 2px solid var(--tacek-primary);
+  outline-offset: 2px;
+
+  
+}
+
+/* login: directly under "New user? Register", no line */
+.tacek-guest {
+  margin-top: .25rem;
+  text-align: center;
+}
+
+/* registration: at the bottom of the card, no line */
+.pf-v5-c-login__main > .tacek-guest {
+  margin: 0;
+  padding: 0 1.5rem 1.5rem;
+}
+
+.tacek-guest-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .5rem 1rem;
+  border-radius: 999px;
+  color: var(--tacek-primary) !important;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: background-color .15s ease;
+}
+
+.tacek-guest-link:hover {
+  background: var(--tacek-surface-2);
+}
+
+.tacek-guest-link:focus-visible {
+  outline: 2px solid var(--tacek-primary);
+  outline-offset: 2px;
+}
+
+.tacek-guest-link svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  transition: translate .15s ease;
+}
+
+.tacek-guest-link:hover svg {
+  translate: 3px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tacek-guest-link:hover svg {
+    translate: none;
+  }
+}
+
+/* ===== mobile: card with side padding (PatternFly removes it below 576px) ===== */
+@media (max-width: 35.98rem) {
+  /* 1rem side padding like the app (px-4), space on top for the theme button */
+  .pf-v5-c-login__container {
+    padding: 4.5rem 1rem 2rem !important;
+  }
+
+  .pf-v5-c-login__main {
+    width: 100%;
+    margin-inline: 0;
+    border-radius: 16px;
+  }
+
+  /* inner padding of the card */
+  .pf-v5-c-login__main-header,
+  .pf-v5-c-login__main-body,
+  .pf-v5-c-login__main-footer {
+    padding-inline: 1.25rem !important;
+  }
+
+  .pf-v5-c-login__main-header {
+    padding-top: 1.5rem !important;
+  }
+
+  .pf-v5-c-login__main-footer {
+    padding-bottom: 1.5rem !important;
+  }
+
+  /* logout: "No" and "Log out" stacked, full width */
+   /* logout: "No" and "Log out" side by side, normal width */
+  .tacek-logout-actions {
+    gap: .5rem;
+  }
+
+  .tacek-logout-actions .pf-v5-c-button.pf-m-primary.pf-m-block,
+  #tacek-logout-cancel {
+    width: auto;
+    min-width: 7rem;
+    padding-inline: 1.5rem;
+  }
+
+  .pf-v5-c-login__main > .tacek-guest {
+    padding-inline: 1.25rem;
+  }
+  
+}
+
+
+
+
+/* ===== password change page (login-update-password.ftl) ===== */
+
+/* no "Sign out from other devices" checkbox (it is unchecked by default, so nothing changes) */
+#kc-passwd-update-form #kc-form-options,
+#kc-passwd-update-form .pf-v5-c-form__group:has(> #kc-form-options) {
+  display: none !important;
+}
+
+/* "Submit" a bit wider than "Cancel", both centered (not across the whole card) */
+#kc-passwd-update-form .pf-v5-c-form__actions {
+  display: flex;
+  justify-content: center;
+  gap: .75rem;
+}
+
+#kc-passwd-update-form #kc-submit {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 10rem;
+  margin: 0;
+  padding-inline: 1.5rem;
+}
+
+#kc-passwd-update-form #kc-cancel {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 7rem;
+  margin: 0;
+  padding-inline: 1.25rem;
+}

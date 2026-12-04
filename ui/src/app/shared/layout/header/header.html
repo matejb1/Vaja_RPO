@@ -1,47 +1,103 @@
-<header class="sticky top-0 z-10 bg-primary text-on-primary shadow-sm">
-  <nav class="mx-auto flex max-w-7xl items-center gap-2 px-4 py-3"
+<header class="bg-primary text-on-primary shadow-sm">
+  <nav class="mx-auto flex max-w-7xl items-center gap-1 px-3 py-3 sm:px-4 md:gap-2"
        [attr.aria-label]="'navigation.mainMenu' | translate">
 
+    <!-- mobile menu button (hidden on md and up) -->
+    <button #menuButton (click)="toggleMobileMenu()"
+            [attr.aria-expanded]="isMobileMenuOpen()"
+            aria-controls="mobile-menu"
+            [attr.aria-label]="'navigation.menu' | translate"
+            class="rounded-full p-2 transition hover:bg-white/15 motion-safe:hover:scale-105 focus-visible:outline-2 focus-visible:outline-cream md:hidden">
+      <i class="ti text-2xl" [class.ti-menu-2]="!isMobileMenuOpen()" [class.ti-x]="isMobileMenuOpen()" aria-hidden="true"></i>
+    </button>
+
     <!-- logo -->
-    <a routerLink="/" class="mr-6 flex items-center gap-2 font-display text-2xl font-extrabold">
-      <i class="ti ti-paw text-3xl" aria-hidden="true"></i>
+    <a routerLink="/" class="mr-2 flex items-center gap-2 font-display text-xl font-extrabold md:mr-6 md:text-2xl">
+      <i class="ti ti-paw text-2xl md:text-3xl" aria-hidden="true"></i>
       Taček
     </a>
 
-    <!-- main menu -->
-    <a routerLink="/" routerLinkActive="bg-primary-dark" [routerLinkActiveOptions]="{ exact: true }"
-       class="flex items-center gap-2 rounded-full px-4 py-2 font-semibold transition hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-cream">
+    <!-- main menu (hidden on mobile) -->
+    <a routerLink="/" routerLinkActive="nav-glass" [routerLinkActiveOptions]="{ exact: true }"
+       ariaCurrentWhenActive="page"
+       class="hidden items-center gap-2 rounded-full px-4 py-2 font-semibold transition hover:bg-white/15 motion-safe:hover:scale-105 focus-visible:outline-2 focus-visible:outline-cream md:flex">
       <i class="ti ti-home text-xl" aria-hidden="true"></i>
       {{ 'navigation.home' | translate }}
     </a>
-    <a routerLink="/products" routerLinkActive="bg-primary-dark"
-       class="rounded-full px-4 py-2 font-semibold transition hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-cream">
+    <a routerLink="/products" routerLinkActive="nav-glass"
+       ariaCurrentWhenActive="page"
+       class="hidden items-center gap-2 rounded-full px-4 py-2 font-semibold transition hover:bg-white/15 motion-safe:hover:scale-105 focus-visible:outline-2 focus-visible:outline-cream md:flex">
+      <i class="ti ti-shopping-bag text-xl" aria-hidden="true"></i>
       {{ 'navigation.products' | translate }}
     </a>
 
     <!-- profile and settings -->
     <div class="ml-auto flex items-center gap-1">
-      <button [cdkMenuTriggerFor]="profileMenu" [attr.aria-label]="'navigation.profile' | translate"
-              class="rounded-full p-2 transition hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-cream">
-        <i class="ti ti-user text-2xl" aria-hidden="true"></i>
-      </button>
-      <button [cdkMenuTriggerFor]="settingsMenu" [attr.aria-label]="'navigation.settings' | translate"
-              class="rounded-full p-2 transition hover:bg-primary-dark hover:rotate-45 focus-visible:outline-2 focus-visible:outline-cream">
+      @if (isLoggedIn()) {
+        <button [cdkMenuTriggerFor]="profileMenu"
+                (cdkMenuOpened)="closeMobileMenu()"
+                [attr.aria-label]="('navigation.profile' | translate) + ': ' + givenName()"
+                class="flex items-center gap-2 rounded-full p-2 transition hover:bg-white/15 motion-safe:hover:scale-105 focus-visible:outline-2 focus-visible:outline-cream sm:pr-4">
+          <i class="ti ti-user text-2xl" aria-hidden="true"></i>
+          <span class="hidden max-w-32 truncate font-semibold sm:inline">{{ givenName() }}</span>
+        </button>
+      } @else {
+        <button (click)="login()" [attr.aria-label]="'navigation.login' | translate"
+                class="flex items-center gap-2 rounded-full bg-cream px-3 py-2 font-semibold text-primary transition hover:opacity-90 motion-safe:hover:scale-105 focus-visible:outline-2 focus-visible:outline-cream sm:px-4 dark:bg-primary-dark dark:text-on-primary">
+          <i class="ti ti-login text-xl" aria-hidden="true"></i>
+          <span class="hidden sm:inline">{{ 'navigation.login' | translate }}</span>
+        </button>
+      }
+      <button [cdkMenuTriggerFor]="settingsMenu"
+              (cdkMenuOpened)="closeMobileMenu()"
+              [attr.aria-label]="'navigation.settings' | translate"
+              class="rounded-full p-2 transition hover:bg-white/15 motion-safe:hover:scale-105 focus-visible:outline-2 focus-visible:outline-cream">
         <i class="ti ti-settings text-2xl" aria-hidden="true"></i>
       </button>
     </div>
   </nav>
+
+  <!-- mobile menu panel -->
+  @if (isMobileMenuOpen()) {
+    <nav id="mobile-menu" [attr.aria-label]="'navigation.mobileMenu' | translate"
+         class="border-t border-primary-dark md:hidden" animate.enter="menu-enter">
+      <ul class="mx-auto max-w-7xl space-y-1 px-3 py-3">
+        <li>
+          <a routerLink="/" routerLinkActive="nav-glass" [routerLinkActiveOptions]="{ exact: true }"
+             ariaCurrentWhenActive="page"
+             (click)="closeMobileMenu()"
+             class="flex items-center gap-3 rounded-full px-4 py-3 text-lg font-semibold transition hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-cream">
+            <i class="ti ti-home text-2xl" aria-hidden="true"></i>
+            {{ 'navigation.home' | translate }}
+          </a>
+        </li>
+        <li>
+          <a routerLink="/products" routerLinkActive="nav-glass"
+             ariaCurrentWhenActive="page"
+             (click)="closeMobileMenu()"
+             class="flex items-center gap-3 rounded-full px-4 py-3 text-lg font-semibold transition hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-cream">
+            <i class="ti ti-shopping-bag text-2xl" aria-hidden="true"></i>
+            {{ 'navigation.products' | translate }}
+          </a>
+        </li>
+      </ul>
+    </nav>
+  }
 </header>
 
 <!-- profile menu -->
 <ng-template #profileMenu>
   <div cdkMenu class="min-w-48 rounded-xl border border-border bg-surface p-1 text-fg shadow-lg">
     <button cdkMenuItem (cdkMenuItemTriggered)="openProfile()"
-            class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left hover:bg-surface-2 focus:bg-surface-2">
+            class="flex w-full items-center gap-2 rounded-lg px-3 py-3 md:py-2 text-left hover:bg-border focus-visible:bg-border">
       <i class="ti ti-id-badge" aria-hidden="true"></i> {{ 'navigation.myProfile' | translate }}
     </button>
+    <button cdkMenuItem (cdkMenuItemTriggered)="changePassword()"
+            class="flex w-full items-center gap-2 rounded-lg px-3 py-3 md:py-2 text-left hover:bg-border focus-visible:bg-border">
+      <i class="ti ti-lock" aria-hidden="true"></i> {{ 'navigation.changePassword' | translate }}
+    </button>
     <button cdkMenuItem (cdkMenuItemTriggered)="logout()"
-            class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left hover:bg-surface-2 focus:bg-surface-2">
+            class="flex w-full items-center gap-2 rounded-lg px-3 py-3 md:py-2 text-left hover:bg-border focus-visible:bg-border">
       <i class="ti ti-logout" aria-hidden="true"></i> {{ 'navigation.logout' | translate }}
     </button>
   </div>
@@ -53,12 +109,12 @@
     <p class="px-3 pt-2 pb-1 text-xs font-semibold uppercase text-muted">{{ 'navigation.theme' | translate }}</p>
     <div cdkMenuGroup>
       <button cdkMenuItemRadio [cdkMenuItemChecked]="!isDark()" (cdkMenuItemTriggered)="setDark(false)"
-              class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left hover:bg-surface-2 focus:bg-surface-2">
+              class="flex w-full items-center gap-2 rounded-lg px-3 py-3 md:py-2 text-left hover:bg-border focus-visible:bg-border">
         <i class="ti ti-sun" aria-hidden="true"></i> {{ 'navigation.themeLight' | translate }}
         @if (!isDark()) { <i class="ti ti-check ml-auto text-secondary-strong" aria-hidden="true"></i> }
       </button>
       <button cdkMenuItemRadio [cdkMenuItemChecked]="isDark()" (cdkMenuItemTriggered)="setDark(true)"
-              class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left hover:bg-surface-2 focus:bg-surface-2">
+              class="flex w-full items-center gap-2 rounded-lg px-3 py-3 md:py-2 text-left hover:bg-border focus-visible:bg-border">
         <i class="ti ti-moon" aria-hidden="true"></i> {{ 'navigation.themeDark' | translate }}
         @if (isDark()) { <i class="ti ti-check ml-auto text-secondary-strong" aria-hidden="true"></i> }
       </button>
@@ -70,7 +126,7 @@
     <div cdkMenuGroup>
       @for (language of languages; track language.code) {
         <button cdkMenuItemRadio [cdkMenuItemChecked]="isCurrentLanguage(language.code)" (cdkMenuItemTriggered)="setLanguage(language.code)"
-                class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left hover:bg-surface-2 focus:bg-surface-2">
+                class="flex w-full items-center gap-2 rounded-lg px-3 py-3 md:py-2 text-left hover:bg-border focus-visible:bg-border">
           <img [src]="'flags/' + language.flag + '.svg'" alt="" class="h-4 w-6 rounded-sm object-cover" /> {{ language.label }}
           @if (isCurrentLanguage(language.code)) { <i class="ti ti-check ml-auto text-secondary-strong" aria-hidden="true"></i> }
         </button>

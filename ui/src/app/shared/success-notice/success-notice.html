@@ -1,0 +1,17 @@
+@if (messageKey(); as key) {
+  <div class="absolute inset-x-0 top-full flex flex-col">
+    <div role="status" animate.enter="menu-enter"
+         class="border-b border-success-border bg-success-bg text-success shadow-md">
+      <div class="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3">
+        <i class="ti ti-circle-check text-2xl" aria-hidden="true"></i>
+
+        <p class="flex-1 text-base font-semibold">{{ key | translate }}</p>
+
+        <button (click)="close()" [attr.aria-label]="'successNotice.close' | translate"
+                class="rounded-full p-1 transition hover:bg-success-border focus-visible:outline-2 focus-visible:outline-success">
+          <i class="ti ti-x text-xl" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+}

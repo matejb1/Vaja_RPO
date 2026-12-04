@@ -1,16 +1,22 @@
-@if (error(); as violation) {
-  <div
-    style="
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      z-index: 9999;
-      background: #f8d7da;
-      color: #842029;
-      padding: 12px;
-      border: 1px solid #f5c2c7;
-    "
-  >
-    {{ getTranslationKey(violation.code) | translate: violation.additionalInfo }}
+@if (notifications().length > 0) {
+  <div class="absolute inset-x-0 top-full flex flex-col">
+    @for (notification of notifications(); track notification.id) {
+      <div role="alert" animate.enter="menu-enter"
+           class="border-b border-danger-border bg-danger-bg text-danger shadow-md">
+        <div class="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3">
+          <i class="ti ti-alert-circle text-2xl" aria-hidden="true"></i>
+
+          <p class="flex-1 text-base">
+            <span class="font-display font-extrabold">{{ 'errorDialog.title' | translate }}:</span>
+            {{ getTranslationKey(notification.error.code) | translate: notification.error.additionalInfo }}
+          </p>
+
+          <button (click)="close(notification.id)" [attr.aria-label]="'errorDialog.close' | translate"
+                  class="rounded-full p-1 transition hover:bg-danger-border focus-visible:outline-2 focus-visible:outline-danger">
+            <i class="ti ti-x text-xl" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    }
   </div>
 }

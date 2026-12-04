@@ -3,9 +3,11 @@ import { DemoDTO, DemoResourceService } from '../../api';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageService } from '../../core/services/language.service';
 import { KeycloakService } from '../../core/services/keycloak.service';
+import { LocalizedDatePipe } from '../../utils/pipes/localized-date-pipe';
+import { LocalizedDateTimePipe } from '../../utils/pipes/localized-date-time-pipe';
 
 @Component({
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, LocalizedDatePipe, LocalizedDateTimePipe],
   selector: 'app-home-page',
   styleUrl: './home-page.css',
   templateUrl: './home-page.html',

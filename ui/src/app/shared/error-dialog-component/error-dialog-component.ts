@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { RuleViolationExceptionService } from '../../core/errors/rule-violation-exception.service';
+import { ErrorNotification, RuleViolationExceptionService } from '../../core/errors/rule-violation-exception.service';
 
 @Component({
   imports: [TranslatePipe],
@@ -11,9 +11,16 @@ import { RuleViolationExceptionService } from '../../core/errors/rule-violation-
 })
 export class ErrorDialogComponent {
   private readonly ruleViolationExceptionService: RuleViolationExceptionService = inject(RuleViolationExceptionService);
-  protected readonly error = this.ruleViolationExceptionService.error;
+
+  protected notifications(): ErrorNotification[] {
+    return this.ruleViolationExceptionService.getVisibleNotifications();
+  }
 
   protected getTranslationKey(code?: number): string {
     return `error.${code ?? 'unknown'}`;
-  }  
+  }
+
+  protected close(id: number): void {
+    this.ruleViolationExceptionService.hide(id);
+  }
 }

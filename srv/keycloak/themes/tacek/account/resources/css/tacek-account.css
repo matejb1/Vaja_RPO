@@ -1,0 +1,888 @@
+/* ===== fonts (latin + latin-ext for č š ž) ===== */
+@font-face { font-family: "Nunito"; font-style: normal; font-weight: 800; font-display: swap;
+  src: url("../fonts/nunito-latin-800-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Nunito"; font-style: normal; font-weight: 800; font-display: swap;
+  src: url("../fonts/nunito-latin-ext-800-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/nunito-sans-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/nunito-sans-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("../fonts/nunito-sans-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("../fonts/nunito-sans-latin-ext-600-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("../fonts/nunito-sans-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("../fonts/nunito-sans-latin-ext-700-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+/* ===== colors = ui/src/styles.css ===== */
+:root {
+  --t-surface: #FBF8F4;
+  --t-surface-2: #F3E9DF;
+  --t-card: #FFFFFF;
+  --t-fg: #2B211A;
+  --t-muted: #6E5E52;
+  --t-border: #E6DACB;
+  --t-primary: #7A4E2D;
+  --t-primary-dark: #6B4226;
+  --t-on-primary: #FBF8F4;
+  --t-secondary: #7A9A6A;
+  --t-secondary-strong: #5A7A4C;
+  --t-cream: #F3E9DF;
+  --t-input-bg: #EBDCCB;
+  --t-input-hover-bg: #E3D1BD;
+  --t-success: #3E5A32;
+  --t-success-bg: #E3EEDB;
+  --t-success-border: #B9CFA9;
+}
+
+:root.pf-v5-theme-dark {
+  --t-surface: #1E1712;
+  --t-surface-2: #2A2019;
+  --t-card: #2A2019;
+  --t-fg: #F3E9DF;
+  --t-muted: #B8A595;
+  --t-border: #3E3026;
+  --t-primary: #6B4226;
+  --t-primary-dark: #4E3220;
+  --t-on-primary: #F3E9DF;
+  --t-secondary: #9DBB8D;
+  --t-secondary-strong: #9DBB8D;
+  --t-cream: #3E3026;
+  --t-input-bg: #3E3026;
+  --t-input-hover-bg: #4A3A2E;
+  --t-success: #B8D4A8;
+  --t-success-bg: #1F2A19;
+  --t-success-border: #3B5230;
+}
+
+/* PatternFly → Taček (also beats PatternFly's own dark values) */
+:root,
+:root.pf-v5-theme-dark {
+  --pf-v5-global--FontFamily--text: "Nunito Sans", system-ui, sans-serif;
+  --pf-v5-global--FontFamily--heading: "Nunito", "Nunito Sans", sans-serif;
+  --pf-v5-global--primary-color--100: var(--t-secondary-strong);
+  --pf-v5-global--primary-color--200: var(--t-secondary-strong);
+  --pf-v5-global--link--Color: var(--t-secondary-strong);
+  --pf-v5-global--link--Color--hover: var(--t-secondary-strong);
+  --pf-v5-global--BackgroundColor--100: var(--t-card);
+  --pf-v5-global--BackgroundColor--200: var(--t-surface);
+  --pf-v5-global--Color--100: var(--t-fg);
+  --pf-v5-global--Color--200: var(--t-muted);
+  --pf-v5-global--BorderColor--100: var(--t-border);
+}
+
+/* ===== page layout: our header on top, Keycloak content below ===== */
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--t-surface) !important;
+  color: var(--t-fg);
+  font-family: "Nunito Sans", system-ui, sans-serif;
+  transition: background-color .2s, color .2s;
+}
+
+/* own layer so Keycloak's z-index values can never cover our header menus */
+#app {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* hide Keycloak's own header and left menu */
+.pf-v5-c-masthead,
+.pf-v5-c-page__sidebar {
+  display: none !important;
+}
+
+.pf-v5-c-page {
+  height: 100% !important;
+  min-height: 0 !important;
+  grid-template-areas: "main" !important;
+  grid-template-columns: 100% !important;
+  grid-template-rows: 100% !important;
+  background: var(--t-surface) !important;
+}
+
+.pf-v5-c-page__main-container,
+.pf-v5-c-page__main {
+  grid-area: main !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+/* same as the app's <main>: max-w-7xl px-4 py-6 */
+.pf-v5-c-page__main {
+  overflow-y: auto;
+  padding: 1.5rem 1rem !important;
+}
+
+/* profile content starts where the Taček logo starts (same as the app's max-w-7xl px-4) */
+.pf-v5-c-page__main {
+  padding-inline: max(1rem, calc((100% - 78rem) / 2)) !important;
+}
+
+.pf-v5-c-page__main > * {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
+
+/* ===== header (same as header.html) ===== */
+#tacek-header,
+#tacek-header *,
+#tacek-header *::before,
+#tacek-header *::after {
+  box-sizing: border-box;
+}
+
+#tacek-header [hidden] {
+  display: none !important;
+}
+
+/* "Change password": the "Signing in" list stays hidden while we jump to the password form */
+.tacek-redirecting #app {
+  visibility: hidden;
+}
+
+/* footer = app's footer: bg-primary text-on-primary, max-w-7xl px-4 py-3 text-center text-sm */
+.th-footer {
+  flex: none;
+  background: var(--t-primary);
+  color: var(--t-on-primary);
+}
+
+.th-footer-text {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: .75rem 1rem;
+  text-align: center;
+  font-size: .875rem;
+  line-height: 1.25rem;
+}
+
+.th-header {
+  position: relative;
+  z-index: 1000;
+  flex: none;
+  background: var(--t-primary);
+  color: var(--t-on-primary);
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / .1), 0 1px 2px -1px rgb(0 0 0 / .1);
+  font-family: "Nunito Sans", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  transition: background-color .2s, color .2s;
+}
+
+.th-header a {
+  color: inherit !important;
+  text-decoration: none !important;
+}
+
+.th-btn {
+  appearance: none;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.th-i {
+  display: inline-flex;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  font-size: 1rem;
+}
+
+.th-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.th-i-xl { font-size: 1.25rem; }
+.th-i-2xl { font-size: 1.5rem; }
+
+/* nav: mx-auto flex max-w-7xl items-center gap-1 px-3 py-3 sm:px-4 md:gap-2 */
+.th-nav {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: .75rem;
+}
+
+/* rounded-full transition hover:bg-white/15 motion-safe:hover:scale-105 focus-visible:outline-cream */
+.th-icon-btn,
+.th-link,
+.th-user,
+.th-mobile-link {
+  border-radius: 9999px;
+  transition-property: color, background-color, opacity, box-shadow, scale;
+  transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+  transition-duration: .15s;
+}
+
+.th-icon-btn:hover,
+.th-link:hover,
+.th-user:hover,
+.th-mobile-link:hover {
+  background: rgb(255 255 255 / .15);
+}
+
+.th-icon-btn:focus-visible,
+.th-link:focus-visible,
+.th-user:focus-visible,
+.th-mobile-link:focus-visible {
+  outline: 2px solid var(--t-cream);
+  outline-offset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .th-scale:hover { scale: 1.05; }
+}
+
+/* hamburger: p-2 md:hidden */
+.th-icon-btn {
+  display: inline-flex;
+  padding: .5rem;
+}
+
+.th-mobile-open .th-when-closed,
+.th-header:not(.th-mobile-open) .th-when-open {
+  display: none;
+}
+
+.th-when-closed,
+.th-when-open {
+  display: inline-flex;
+}
+
+/* logo: mr-2 flex items-center gap-2 font-display text-xl font-extrabold md:mr-6 md:text-2xl */
+.th-logo {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin-right: .5rem;
+  font-family: "Nunito", "Nunito Sans", sans-serif;
+  font-weight: 800;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+.th-logo-icon { font-size: 1.5rem; }
+
+/* main links: hidden items-center gap-2 px-4 py-2 font-semibold md:flex */
+.th-link {
+  display: none;
+  align-items: center;
+  gap: .5rem;
+  padding: .5rem 1rem;
+  font-weight: 600;
+}
+
+/* right side: ml-auto flex items-center gap-1 */
+.th-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+}
+
+.th-menu-wrap {
+  position: relative;
+}
+
+/* profile: flex items-center gap-2 p-2 sm:pr-4 */
+.th-user {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .5rem;
+}
+
+/* active tab = .nav-glass from the app's styles.css */
+.th-active,
+.th-active:hover {
+  background: rgb(255 255 255 / .78);
+  color: #5A381F;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / .9),
+    0 2px 8px rgb(0 0 0 / .16);
+  backdrop-filter: blur(12px);
+}
+
+:root.pf-v5-theme-dark .th-active,
+:root.pf-v5-theme-dark .th-active:hover {
+  background: rgb(243 233 223 / .82);
+  color: #3A2413;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / .5),
+    0 2px 8px rgb(0 0 0 / .35);
+}
+
+.th-name {
+  display: none;
+  max-width: 8rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+/* dropdown: rounded-xl border border-border bg-surface p-1 text-fg shadow-lg */
+.th-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 50;
+  min-width: 12rem;
+  padding: .25rem;
+  border: 1px solid var(--t-border);
+  border-radius: .75rem;
+  background: var(--t-surface);
+  color: var(--t-fg);
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / .1), 0 4px 6px -4px rgb(0 0 0 / .1);
+}
+
+.th-menu-wide { min-width: 14rem; }
+
+/* item: flex w-full items-center gap-2 rounded-lg px-3 py-3 md:py-2 text-left hover:bg-border */
+.th-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: .5rem;
+  padding: .75rem;
+  border-radius: .5rem;
+  text-align: left;
+  color: var(--t-fg) !important;
+}
+
+.th-item:hover,
+.th-item:focus-visible {
+  background: var(--t-border);
+}
+
+.th-menu-label {
+  margin: 0;
+  padding: .5rem .75rem .25rem;
+  font-size: .75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--t-muted);
+}
+
+.th-menu-divider {
+  height: 0;
+  margin: .25rem 0;
+  border: 0;
+  border-top: 1px solid var(--t-border);
+}
+
+.th-flag {
+  width: 1.5rem;
+  height: 1rem;
+  border-radius: .25rem;
+  object-fit: cover;
+}
+
+.th-check {
+  margin-left: auto;
+  color: var(--t-secondary-strong);
+}
+
+.th-item[aria-checked="false"] .th-check {
+  display: none;
+}
+
+/* "Details updated" notice under the header (same layout as the app's error banner) */
+.th-notice {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  border-bottom: 1px solid var(--t-success-border);
+  background: var(--t-success-bg);
+  color: var(--t-success);
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / .1), 0 2px 4px -2px rgb(0 0 0 / .1);
+  animation: th-menu-slide 150ms ease-out;
+}
+
+.th-notice-inner {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: .75rem 1rem;
+}
+
+.th-notice-text {
+  flex: 1;
+  margin: 0;
+  font-weight: 600;
+}
+
+.th-notice-close {
+  display: inline-flex;
+  padding: .25rem;
+  border-radius: 9999px;
+  transition: background-color .15s;
+}
+
+.th-notice-close:hover {
+  background: var(--t-success-border);
+}
+
+.th-notice-close:focus-visible {
+  outline: 2px solid var(--t-success);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .th-notice { animation: none; }
+}
+
+/* mobile panel: border-t border-primary-dark, links rounded-full px-4 py-3 text-lg font-semibold */
+.th-mobile {
+  border-top: 1px solid var(--t-primary-dark);
+  animation: th-menu-slide 150ms ease-out;
+}
+
+.th-mobile-list {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: .75rem;
+  list-style: none;
+}
+
+.th-mobile-list > li + li {
+  margin-top: .25rem;
+}
+
+.th-mobile-link {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .75rem 1rem;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+}
+
+@keyframes th-menu-slide {
+  from { opacity: 0; transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .th-mobile { animation: none; }
+}
+
+/* sm (640px) */
+@media (min-width: 40rem) {
+  .th-nav { padding-inline: 1rem; }
+  .th-user { padding-right: 1rem; }
+  .th-name:not(:empty) { display: inline; }
+}
+
+/* md (768px) */
+@media (min-width: 48rem) {
+  .th-nav { gap: .5rem; }
+  .th-hamburger { display: none; }
+  .th-logo { margin-right: 1.5rem; font-size: 1.5rem; line-height: 2rem; }
+  .th-logo-icon { font-size: 1.875rem; }
+  .th-link { display: flex; }
+  .th-item { padding-block: .5rem; }
+  .th-mobile { display: none !important; }
+}
+
+/* ===== content ===== */
+.pf-v5-c-page__main-section {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+
+/* form = card (with padding on mobile too) */
+.pf-v5-c-page__main-section + .pf-v5-c-page__main-section {
+  margin-top: 1.5rem;
+  padding: 1.25rem 1rem !important;
+  background: var(--t-card) !important;
+  border-top: 4px solid var(--t-secondary) !important;
+  border-radius: 1.25rem;
+  box-shadow: 0 2px 8px rgb(0 0 0 / .08);
+}
+
+@media (min-width: 48rem) {
+  .pf-v5-c-page__main-section + .pf-v5-c-page__main-section {
+    padding: 2rem !important;
+  }
+}
+
+.pf-v5-c-page__main h1,
+.pf-v5-c-page__main h2,
+.pf-v5-c-page__main .pf-v5-c-title {
+  font-family: "Nunito", "Nunito Sans", sans-serif !important;
+  font-weight: 800 !important;
+  color: var(--t-fg);
+}
+
+/* hide "Jump to section" */
+.pf-v5-l-grid__item:has(.pf-v5-c-jump-links) {
+  display: none !important;
+}
+
+/* lists on "Signing in" page */
+.pf-v5-c-data-list,
+.pf-v5-c-data-list__item {
+  background: transparent !important;
+  border-color: var(--t-border) !important;
+}
+
+/* ===== inputs + locale select ===== */
+.pf-v5-c-form-control,
+.pf-v5-c-page__main .pf-v5-c-menu-toggle {
+  background: var(--t-input-bg) !important;
+  border-radius: 12px !important;
+  color: var(--t-fg) !important;
+}
+
+.pf-v5-c-form-control::before,
+.pf-v5-c-form-control::after,
+.pf-v5-c-page__main .pf-v5-c-menu-toggle::before,
+.pf-v5-c-page__main .pf-v5-c-menu-toggle::after {
+  border: none !important;
+}
+
+.pf-v5-c-form-control:hover,
+.pf-v5-c-page__main .pf-v5-c-menu-toggle:hover {
+  background: var(--t-input-hover-bg) !important;
+}
+
+.pf-v5-c-form-control:focus-within,
+.pf-v5-c-page__main .pf-v5-c-menu-toggle:focus-visible {
+  outline: 2px solid var(--t-secondary-strong);
+  outline-offset: 2px;
+}
+
+.pf-v5-c-form-control > input:focus,
+.pf-v5-c-form-control > input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.pf-v5-c-form-control:has(input[readonly]) {
+  opacity: .7;
+}
+
+/* Keycloak dropdowns (locale) = app dropdown */
+.pf-v5-c-menu {
+  background: var(--t-surface) !important;
+  border: 1px solid var(--t-border);
+  border-radius: .75rem !important;
+  padding: .25rem !important;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / .1), 0 4px 6px -4px rgb(0 0 0 / .1);
+}
+
+.pf-v5-c-menu__item {
+  border-radius: .5rem;
+  color: var(--t-fg) !important;
+}
+
+.pf-v5-c-menu__item:hover {
+  background: var(--t-border) !important;
+}
+
+/* ===== buttons ===== */
+.pf-v5-c-page__main .pf-v5-c-button.pf-m-primary {
+  background: var(--t-primary) !important;
+  color: var(--t-on-primary) !important;
+  border-radius: 9999px;
+  font-weight: 700;
+  padding-inline: 1.5rem;
+}
+
+.pf-v5-c-page__main .pf-v5-c-button.pf-m-primary:hover {
+  background: var(--t-primary-dark) !important;
+}
+
+.pf-v5-c-page__main .pf-v5-c-button.pf-m-secondary,
+.pf-v5-c-page__main .pf-v5-c-button.pf-m-link {
+  border-radius: 9999px;
+}
+
+/* Keycloak's own success alert is replaced by our notice under the header */
+.pf-v5-c-alert-group .pf-v5-c-alert.pf-m-success {
+  display: none !important;
+}
+
+/* profile form: card across the whole content width (from the logo to the settings icon) */
+.pf-v5-c-page__main-section + .pf-v5-c-page__main-section {
+  max-width: none;
+}
+
+.pf-v5-c-page__main form {
+  width: 100%;
+  margin-inline: 0 !important;
+}
+
+/* label above the field (instead of label left / narrow field right), fields full width */
+.pf-v5-c-page__main form .pf-v5-c-form__group {
+  display: flex !important;
+  flex-direction: column;
+  align-items: stretch;
+  gap: .375rem;
+  grid-template-columns: none !important;
+}
+
+.pf-v5-c-page__main form .pf-v5-c-form__group-label {
+  padding-top: 0 !important;
+  text-align: left;
+}
+
+.pf-v5-c-page__main form .pf-v5-c-form__group-control,
+.pf-v5-c-page__main form .pf-v5-c-form-control,
+.pf-v5-c-page__main form .pf-v5-c-menu-toggle,
+.pf-v5-c-page__main form .pf-v5-c-select,
+.pf-v5-c-page__main form .pf-v5-c-input-group {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+/* "Save" / "Cancel" on the left, under the fields */
+.pf-v5-c-page__main form .pf-v5-c-form__group.pf-m-action,
+.pf-v5-c-page__main form .pf-v5-c-form__group.pf-m-action .pf-v5-c-form__group-control {
+  align-items: flex-start;
+}
+
+.pf-v5-c-page__main form .pf-v5-c-form__actions {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  margin-top: .5rem;
+}
+
+/* ===== profile: two cards ("Račun in kontakt" | "Naslov za dostavo") =====
+   tacek-header.js marks the fields (data-tacek-card, --tacek-row …); the fields stay where
+   React put them, the grid places them and ::before / ::after draw the two card backgrounds. */
+
+/* Keycloak's inner grid gives the form only 8/12 of the width (4/12 was "Jump to section") */
+.pf-v5-c-page__main .pf-v5-l-grid__item:not(:has(.pf-v5-c-jump-links)) {
+  grid-column: 1 / -1 !important;
+  max-width: none !important;
+}
+
+/* the big outer card disappears, the two small cards take over */
+.pf-v5-c-page__main-section + .pf-v5-c-page__main-section:has([data-tacek-cards]) {
+  padding: 0 !important;
+  background: transparent !important;
+  border-top: 0 !important;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* wrappers between the form and the fields vanish from the layout (their children join the form grid) */
+[data-tacek-flatten] {
+  display: contents !important;
+}
+
+[data-tacek-cards] {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  column-gap: 1.5rem;
+  row-gap: 0 !important;
+  align-items: start;
+  width: 100%;
+}
+
+[data-tacek-cards]::before,
+[data-tacek-cards]::after {
+  content: "";
+  grid-column: 1;
+  align-self: stretch;
+  background: var(--t-card);
+  border-top: 4px solid var(--t-secondary);
+  border-radius: 1.25rem;
+  box-shadow: 0 2px 8px rgb(0 0 0 / .08);
+}
+
+/* mobile: cards one under the other */
+[data-tacek-cards]::before { grid-row: 1 / span var(--tacek-personal-rows); }
+[data-tacek-cards]::after  { grid-row: var(--tacek-address-start) / span var(--tacek-address-rows); margin-top: 1.5rem; }
+
+[data-tacek-cards] :not([data-tacek-card], .pf-m-action, [data-tacek-flatten], .tacek-password-link) {
+  grid-column: 1 / -1;
+}
+
+[data-tacek-cards] [data-tacek-card],
+[data-tacek-cards] .pf-v5-c-form__group.pf-m-action {
+  position: relative;
+  z-index: 1;
+  grid-column: 1;
+  grid-row: var(--tacek-row-m);
+  padding: .5rem 1.25rem;
+}
+
+/* "Save" row: under the cards on mobile, under the address card on desktop */
+[data-tacek-cards] .pf-v5-c-form__group.pf-m-action {
+  align-self: start;
+  margin-top: 1.5rem !important;
+  padding: 0 !important;
+}
+
+[data-tacek-cards] [data-tacek-title] {
+  padding-top: 3.75rem;
+}
+
+[data-tacek-cards] [data-tacek-card="address"][data-tacek-title] {
+  margin-top: 1.5rem;
+}
+
+[data-tacek-cards] [data-tacek-last] {
+  padding-bottom: 1.5rem;
+}
+
+/* card title, drawn above the first field of each card */
+[data-tacek-cards] [data-tacek-title]::before {
+  content: attr(data-tacek-title);
+  position: absolute;
+  top: 1.5rem;
+  left: 1.25rem;
+  font-family: "Nunito", "Nunito Sans", sans-serif;
+  font-weight: 800;
+  font-size: 1.125rem;
+  color: var(--t-fg);
+}
+
+/* from tablet width up: two cards side by side, each as tall as its own fields,
+   "Save" in the right column right under the address card */
+@media (min-width: 48rem) {
+  [data-tacek-cards] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  [data-tacek-cards]::before { grid-column: 1; grid-row: 1 / span var(--tacek-personal-rows); }
+  [data-tacek-cards]::after  { grid-column: 2; grid-row: 1 / span var(--tacek-address-rows); margin-top: 0; }
+
+  [data-tacek-cards] [data-tacek-card],
+  [data-tacek-cards] .pf-v5-c-form__group.pf-m-action {
+    grid-row: var(--tacek-row);
+  }
+
+  [data-tacek-cards] [data-tacek-card] { padding-inline: 2rem; }
+
+  [data-tacek-cards] [data-tacek-card="address"],
+  [data-tacek-cards] .pf-v5-c-form__group.pf-m-action { grid-column: 2; }
+
+  [data-tacek-cards] [data-tacek-card="address"][data-tacek-title] { margin-top: 0; }
+
+  [data-tacek-cards] [data-tacek-title] { padding-top: 4rem; }
+  [data-tacek-cards] [data-tacek-title]::before { top: 1.75rem; left: 2rem; }
+
+  [data-tacek-cards] [data-tacek-last] { padding-bottom: 2rem; }
+}
+
+/* "Save" (and "Cancel" when shown) centered: under the cards on mobile, in the right column on desktop */
+.pf-v5-c-page__main form[data-tacek-cards] .pf-v5-c-form__group.pf-m-action,
+.pf-v5-c-page__main form[data-tacek-cards] .pf-v5-c-form__group.pf-m-action .pf-v5-c-form__group-control {
+  align-items: center;
+}
+
+.pf-v5-c-page__main form[data-tacek-cards] .pf-v5-c-form__actions {
+  justify-content: center;
+}
+
+/* PatternFly gives the actions row a negative right margin and each button a right margin;
+   that pushed "Save" off the column's center – remove both, use a gap instead */
+.pf-v5-c-page__main form[data-tacek-cards] .pf-v5-c-form__group.pf-m-action,
+.pf-v5-c-page__main form[data-tacek-cards] .pf-v5-c-form__group.pf-m-action .pf-v5-c-form__group-control {
+  width: 100%;
+  margin-inline: 0 !important;
+  padding-inline: 0 !important;
+}
+
+.pf-v5-c-page__main form[data-tacek-cards] .pf-v5-c-form__actions {
+  width: 100% !important;
+  margin: 0 !important;
+  gap: .75rem;
+}
+
+.pf-v5-c-page__main form[data-tacek-cards] .pf-v5-c-form__actions > * {
+  margin: 0 !important;
+}
+
+/* "Save" a bit wider than its text */
+.pf-v5-c-page__main form[data-tacek-cards] .pf-v5-c-form__actions .pf-v5-c-button.pf-m-primary {
+  min-width: 9rem;
+  justify-content: center;
+}
+
+/* "Change password" under "Save": a plain text link (it leads to another page), centered */
+.tacek-password-link {
+  position: relative;
+  z-index: 1;
+  grid-column: 1;
+  grid-row: var(--tacek-row-m);
+  justify-self: center;
+  align-self: start;
+  margin-top: .875rem;
+  padding: .125rem .5rem;
+  border-radius: .375rem;
+  color: var(--t-primary) !important;
+  font-weight: 700;
+  text-decoration: none !important;
+}
+
+.tacek-password-link:hover {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+.tacek-password-link:focus-visible {
+  outline: 2px solid var(--t-primary);
+  outline-offset: 2px;
+}
+
+:root.pf-v5-theme-dark .tacek-password-link {
+  color: var(--t-on-primary) !important;
+}
+
+@media (min-width: 48rem) {
+  .tacek-password-link {
+    grid-column: 2;
+    grid-row: var(--tacek-row);
+    margin-top: -.125rem;
+  }
+}
+
+/* hide the empty "General" section heading (translation of "general" is empty) */
+.kc-form-panel__header,
+.pf-v5-c-card__header:has(.pf-v5-c-title:empty),
+.pf-v5-c-card__title:has(.pf-v5-c-title:empty),
+.pf-v5-c-page__main .pf-v5-c-title:empty {
+  display: none !important;
+}

@@ -12,11 +12,24 @@
         "themeDark": "Dunkel",
         "language": "Sprache",
         "mainMenu": "Hauptmenü",
-        "skipToContent": "Zum Inhalt springen"
+        "skipToContent": "Zum Inhalt springen",
+        "login": "Anmelden",
+        "menu": "Menü",
+        "mobileMenu": "Mobilmenü",
+        "changePassword": "Passwort ändern"
     },
     "error": {
         "1001": "Produkt {{ 0 }} ist im Lager {{ 1 }} nicht verfügbar.",
         "1002": "Produkt {{ 0 }} ist bereits vorhanden.",
-        "1003": "Dieses Produkt existiert nicht."
+        "1003": "Dieses Produkt existiert nicht.",
+        "unknown": "Unbekannter Fehler."
+    },
+    "errorDialog": {
+        "title": "Fehler",
+        "close": "Nachricht schließen"
+    },
+    "successNotice": {
+        "passwordChanged": "Ihr Passwort wurde geändert.",
+        "close": "Nachricht schließen"
     }
 }

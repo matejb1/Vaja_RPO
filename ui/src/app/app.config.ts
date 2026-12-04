@@ -8,6 +8,12 @@ import { provideTranslateService } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { RuleViolationInterceptor } from './core/errors/rule-violation-response.interceptor';
 import { bootstrapApplication } from '@angular/platform-browser';
+import { registerLocaleData } from '@angular/common';
+import localeSl from '@angular/common/locales/sl';
+import localeDe from '@angular/common/locales/de';
+
+registerLocaleData(localeSl);
+registerLocaleData(localeDe);
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -35,7 +41,7 @@ export const appConfig: ApplicationConfig = {
         clientId: 'frontend'
       },
       initOptions: {
-        onLoad: 'login-required',
+        onLoad: 'check-sso',
         checkLoginIframe: false,
         pkceMethod: 'S256'
       }
