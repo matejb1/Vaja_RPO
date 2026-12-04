@@ -6,7 +6,7 @@ import java.io.Serializable;
 import java.time.LocalDate;
 
 @Entity
-@Table(name = "NOTIFICATION")
+@Table(name = "[dbo].[NOTIFICATION]")
 public class Notification extends AbstractAuditingEntity<Long> implements Serializable {
 
     @Id

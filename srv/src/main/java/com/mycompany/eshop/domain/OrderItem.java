@@ -5,7 +5,7 @@ import java.io.Serializable;
 import java.math.BigDecimal;
 
 @Entity
-@Table(name = "ORDER_ITEM",
+@Table(name = "[dbo].[ORDER_ITEM]",
     uniqueConstraints = @UniqueConstraint(
     name = "uq_order_item",
     columnNames = {"ID_ORDER", "ID_ITEM"}
