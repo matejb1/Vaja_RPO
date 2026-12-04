@@ -9,4 +9,5 @@
 */
 export { DemoResourceService } from "./demoResource.service";
 export { OrderStatusResourceService } from "./orderStatusResource.service";
+export { SessionResourceService } from "./sessionResource.service";
 export { UserResourceService } from "./userResource.service";

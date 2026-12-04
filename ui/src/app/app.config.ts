@@ -7,10 +7,14 @@ import { createInterceptorCondition, INCLUDE_BEARER_TOKEN_INTERCEPTOR_CONFIG, In
 import { provideTranslateService } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { RuleViolationInterceptor } from './core/errors/rule-violation-response.interceptor';
+import { CredentialsInterceptor } from './core/http/credentials.interceptor';
+import { environment } from '../environments/environment';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { StartupService } from './core/services/startup.service';
 import Keycloak from 'keycloak-js';
 import { from, switchMap } from 'rxjs';
+
+const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -18,25 +22,21 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
 
     provideDefaultClient({
-      basePath: "http://localhost:8081",
+      basePath: environment.apiUrl,
     }),
 
-    provideHttpClient( withInterceptors([includeBearerTokenInterceptor, RuleViolationInterceptor]) ),
+    provideHttpClient( withInterceptors([CredentialsInterceptor, includeBearerTokenInterceptor, RuleViolationInterceptor]) ),
     {
       provide: INCLUDE_BEARER_TOKEN_INTERCEPTOR_CONFIG,
       useValue: [
         createInterceptorCondition<IncludeBearerTokenCondition>({
-          urlPattern: /^http:\/\/localhost:8081\/.*/
+          urlPattern: new RegExp('^' + escapeRegExp(environment.apiUrl) + '/.*')
         })
       ]
     },
 
     provideKeycloak({
-      config: {
-        url: 'http://localhost:8080',
-        realm: 'eshop',
-        clientId: 'frontend'
-      }
+      config: environment.keycloak.config
     }),
 
     provideTranslateService({
@@ -50,7 +50,7 @@ export const appConfig: ApplicationConfig = {
 
     provideAppInitializer(() => {
       const startup = inject(StartupService);
-      return from(inject(Keycloak).init({ onLoad: 'login-required', checkLoginIframe: false, pkceMethod: 'S256' }))
+      return from(inject(Keycloak).init(environment.keycloak.initOptions))
         .pipe(switchMap(() => startup.init()));
     }),
 
