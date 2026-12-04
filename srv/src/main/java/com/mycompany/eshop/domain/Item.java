@@ -1,0 +1,165 @@
+package com.mycompany.eshop.domain;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import jakarta.persistence.*;
+
+import java.io.Serializable;
+import java.math.BigDecimal;
+import java.util.HashSet;
+import java.util.Set;
+
+
+@Entity
+@Table(name = "[dbo].[ITEM]")
+public class Item extends AbstractAuditingEntity<Long> implements Serializable {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "ID")
+    private Long id;
+
+    @Column(name = "TITLE", length = 150)
+    private String title;
+
+    @Column(name = "DESCRIPTION")
+    private String description;
+
+    @Column(name = "STOCK")
+    private int stock;
+
+    @Column(name = "ITEM_PRICE_NO_VAT")
+    private BigDecimal itemPriceNoVat;
+
+    @Column(name = "ITEM_PRICE_VAT")
+    private BigDecimal itemPriceVat;
+
+    @Column(name = "VAT")
+    private BigDecimal vat;
+
+    @Column(name = "IMAGE_URL", nullable = false, length = 500)
+    private String imageUrl;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "ID_BRAND")
+    private Brand brand;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "ID_CATEGORY")
+    private Category category;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "ID_SUPPLIER")
+    private Supplier supplier;
+
+    @OneToMany(mappedBy = "item", fetch = FetchType.LAZY)
+    @JsonIgnoreProperties(value = { "item" }, allowSetters = true)
+    private Set<ShopItem> shopItems = new HashSet<>();
+
+    @OneToMany(mappedBy = "item")
+    private Set<Review> reviews = new HashSet<>();
+
+    @Override
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public int getStock() {
+        return stock;
+    }
+
+    public void setStock(int stock) {
+        this.stock = stock;
+    }
+
+    public BigDecimal getItemPriceNoVat() {
+        return itemPriceNoVat;
+    }
+
+    public void setItemPriceNoVat(BigDecimal itemPriceNoVat) {
+        this.itemPriceNoVat = itemPriceNoVat;
+    }
+
+    public BigDecimal getItemPriceVat() {
+        return itemPriceVat;
+    }
+
+    public void setItemPriceVat(BigDecimal itemPriceVat) {
+        this.itemPriceVat = itemPriceVat;
+    }
+
+    public BigDecimal getVat() {
+        return vat;
+    }
+
+    public void setVat(BigDecimal vat) {
+        this.vat = vat;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
+    }
+
+    public Brand getBrand() {
+        return brand;
+    }
+
+    public void setBrand(Brand brand) {
+        this.brand = brand;
+    }
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public void setCategory(Category category) {
+        this.category = category;
+    }
+
+    public Supplier getSupplier() {
+        return supplier;
+    }
+
+    public void setSupplier(Supplier supplier) {
+        this.supplier = supplier;
+    }
+
+    public Set<ShopItem> getShopItems() {
+        return shopItems;
+    }
+
+    public void setShopItems(Set<ShopItem> shopItems) {
+        this.shopItems = shopItems;
+    }
+
+    public Set<Review> getReviews() {
+        return reviews;
+    }
+
+    public void setReviews(Set<Review> reviews) {
+        this.reviews = reviews;
+    }
+}

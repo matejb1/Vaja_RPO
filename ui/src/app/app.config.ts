@@ -1,4 +1,4 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { ApplicationConfig, inject, provideAppInitializer, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 import { provideDefaultClient } from './api';
@@ -7,7 +7,12 @@ import { createInterceptorCondition, INCLUDE_BEARER_TOKEN_INTERCEPTOR_CONFIG, In
 import { provideTranslateService } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { RuleViolationInterceptor } from './core/errors/rule-violation-response.interceptor';
+import { CredentialsInterceptor } from './core/http/credentials.interceptor';
+import { environment } from '../environments/environment';
 import { bootstrapApplication } from '@angular/platform-browser';
+import { StartupService } from './core/services/startup.service';
+import Keycloak from 'keycloak-js';
+import { from, switchMap } from 'rxjs';
 import { registerLocaleData } from '@angular/common';
 import localeSl from '@angular/common/locales/sl';
 import localeDe from '@angular/common/locales/de';
@@ -15,36 +20,29 @@ import localeDe from '@angular/common/locales/de';
 registerLocaleData(localeSl);
 registerLocaleData(localeDe);
 
+const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
 
     provideDefaultClient({
-      basePath: "http://localhost:8081",
+      basePath: environment.apiUrl,
     }),
 
-    provideHttpClient( withInterceptors([includeBearerTokenInterceptor, RuleViolationInterceptor]) ),
+    provideHttpClient( withInterceptors([CredentialsInterceptor, includeBearerTokenInterceptor, RuleViolationInterceptor]) ),
     {
       provide: INCLUDE_BEARER_TOKEN_INTERCEPTOR_CONFIG,
       useValue: [
         createInterceptorCondition<IncludeBearerTokenCondition>({
-          urlPattern: /^http:\/\/localhost:8081\/.*/
+          urlPattern: new RegExp('^' + escapeRegExp(environment.apiUrl) + '/.*')
         })
       ]
     },
 
     provideKeycloak({
-      config: {
-        url: 'http://localhost:8080',
-        realm: 'eshop',
-        clientId: 'frontend'
-      },
-      initOptions: {
-        onLoad: 'check-sso',
-        checkLoginIframe: false,
-        pkceMethod: 'S256'
-      }
+      config: environment.keycloak.config
     }),
 
     provideTranslateService({
@@ -54,6 +52,12 @@ export const appConfig: ApplicationConfig = {
       }),
       lang: 'en',
       fallbackLang: 'en'
+    }),
+
+    provideAppInitializer(() => {
+      const startup = inject(StartupService);
+      return from(inject(Keycloak).init(environment.keycloak.initOptions))
+        .pipe(switchMap(() => startup.init()));
     }),
 
   ]

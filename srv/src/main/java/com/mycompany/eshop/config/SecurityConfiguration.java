@@ -6,7 +6,12 @@ import static org.springframework.security.oauth2.core.oidc.StandardClaimNames.P
 import com.mycompany.eshop.security.*;
 import com.mycompany.eshop.security.oauth2.AudienceValidator;
 import java.util.*;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.annotation.AnnotatedElementUtils;
+import org.springframework.security.config.annotation.web.configurers.AuthorizeHttpRequestsConfigurer;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.convert.converter.Converter;
@@ -46,13 +51,18 @@ public class SecurityConfiguration {
     }
 
     @Bean
-    public SecurityFilterChain filterChain(HttpSecurity http) {
+    public SecurityFilterChain filterChain(
+        HttpSecurity http,
+        @Qualifier("requestMappingHandlerMapping") RequestMappingHandlerMapping handlerMapping
+    ) {
         http
             .csrf(csrf -> csrf.disable())
             // .cors(cors -> cors.disable())
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             //.cors(withDefaults())
-            .authorizeHttpRequests(authz ->
+            .authorizeHttpRequests(authz -> {
+                // endpointi z anotacijo @PublicEndpoint so dostopni brez JWT
+                permitPublicEndpoints(authz, handlerMapping);
                 // prettier-ignore
                 authz
                     .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
@@ -66,9 +76,8 @@ public class SecurityConfiguration {
                     .requestMatchers("/management/info").permitAll()
                     .requestMatchers("/management/prometheus").permitAll()
                     .requestMatchers("/management/**").hasAuthority(AuthoritiesConstants.ADMIN)
-                    .requestMatchers("/swagger-ui/**").permitAll()
-
-            )
+                    .requestMatchers("/swagger-ui/**").permitAll();
+            })
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .exceptionHandling(exceptions ->
                 exceptions
@@ -78,6 +87,33 @@ public class SecurityConfiguration {
             .oauth2ResourceServer(oauth2 -> oauth2.jwt(withDefaults()));
         // .jwt(Customizer.withDefaults()));//oauth2.jwt(withDefaults()));
         return http.build();
+    }
+
+    /**
+     * Poišče vse REST metode, ki imajo (same ali njihov controller) anotacijo {@link PublicEndpoint},
+     * in njihove poti doda med {@code permitAll()}.
+     */
+    private void permitPublicEndpoints(
+        AuthorizeHttpRequestsConfigurer<HttpSecurity>.AuthorizationManagerRequestMatcherRegistry authz,
+        RequestMappingHandlerMapping handlerMapping
+    ) {
+        handlerMapping
+            .getHandlerMethods()
+            .forEach((info, handlerMethod) -> {
+                boolean isPublic =
+                    AnnotatedElementUtils.hasAnnotation(handlerMethod.getMethod(), PublicEndpoint.class) ||
+                    AnnotatedElementUtils.hasAnnotation(handlerMethod.getBeanType(), PublicEndpoint.class);
+                if (!isPublic) {
+                    return;
+                }
+                String[] paths = info.getPatternValues().toArray(String[]::new);
+                Set<RequestMethod> methods = info.getMethodsCondition().getMethods();
+                if (methods.isEmpty()) {
+                    authz.requestMatchers(paths).permitAll();
+                } else {
+                    methods.forEach(method -> authz.requestMatchers(method.asHttpMethod(), paths).permitAll());
+                }
+            });
     }
 
     @Bean

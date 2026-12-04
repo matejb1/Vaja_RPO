@@ -1,5 +1,6 @@
 import { Component, inject, OnInit, signal, WritableSignal } from '@angular/core';
 import { DemoDTO, DemoResourceService } from '../../api';
+import { StoreService } from '../../core/services/store.service';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageService } from '../../core/services/language.service';
 import { KeycloakService } from '../../core/services/keycloak.service';
@@ -17,6 +18,8 @@ export class HomePage implements OnInit {
   private readonly demoResourceService: DemoResourceService = inject(DemoResourceService);
   private readonly languageService: LanguageService = inject(LanguageService);
   private readonly keycloakService: KeycloakService = inject(KeycloakService);
+
+  readonly user = inject(StoreService).user;
 
   item: WritableSignal<DemoDTO | null> = signal<DemoDTO | null>(null);
 
