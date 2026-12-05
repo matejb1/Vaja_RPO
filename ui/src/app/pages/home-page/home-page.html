@@ -1,13 +1,14 @@
-
 <h1>{{ 'home' | translate }}</h1>
 
 @if (user()) {
     <p>{{ user()?.firstName }} {{ user()?.lastName }}</p>
 }
 
-
-@if(item()) {
+@if (item()) {
     <div class="container">
-        {{ item()?.id }} {{ item()?.name }} {{ item()?.date }}  {{ item()?.dateTime }}
+        <div>{{ item()?.id }}</div>
+        <div>{{ item()?.name }}</div>
+        <div>{{ item()?.date | localizedDate }}</div>
+        <div>{{ item()?.dateTime | localizedDateTime }}</div>
     </div>
 }

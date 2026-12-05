@@ -12,11 +12,24 @@
         "themeDark": "Temna",
         "language": "Jezik",
         "mainMenu": "Glavni meni",
-        "skipToContent": "Preskoči na vsebino"
+        "skipToContent": "Preskoči na vsebino",
+        "login": "Prijava",
+        "menu": "Meni",
+        "mobileMenu": "Mobilni meni",
+        "changePassword": "Spremeni geslo"
     },
     "error": {
         "1001": "Izdelek {{ 0 }} ni na voljo v skladišču {{ 1 }}.",
         "1002": "Izdelek {{ 0 }} že obstaja.",
-        "1003": "Ta izdelek ne obstaja."
+        "1003": "Ta izdelek ne obstaja.",
+        "unknown": "Neznana napaka."
+    },
+    "errorDialog": {
+        "title": "Napaka",
+        "close": "Zapri sporočilo"
+    },
+    "successNotice": {
+        "passwordChanged": "Geslo je spremenjeno.",
+        "close": "Zapri sporočilo"
     }
 }

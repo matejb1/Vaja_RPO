@@ -13,6 +13,12 @@ import { bootstrapApplication } from '@angular/platform-browser';
 import { StartupService } from './core/services/startup.service';
 import Keycloak from 'keycloak-js';
 import { from, switchMap } from 'rxjs';
+import { registerLocaleData } from '@angular/common';
+import localeSl from '@angular/common/locales/sl';
+import localeDe from '@angular/common/locales/de';
+
+registerLocaleData(localeSl);
+registerLocaleData(localeDe);
 
 const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
