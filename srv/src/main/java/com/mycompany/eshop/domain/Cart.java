@@ -3,6 +3,7 @@ package com.mycompany.eshop.domain;
 import jakarta.persistence.*;
 
 import java.io.Serializable;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,6 +22,9 @@ public class Cart extends AbstractAuditingEntity<Long> implements Serializable {
 
     @Column(name = "SESSION_KEY", nullable = false, length = 100)
     private String sessionKey;
+
+    @Column(name = "EXPIRES_AT", nullable = false)
+    private Instant expiresAt;
 
     @OneToMany(mappedBy = "cart")
     private List<CartItem> items = new ArrayList<>();
@@ -48,6 +52,14 @@ public class Cart extends AbstractAuditingEntity<Long> implements Serializable {
 
     public void setSessionKey(String sessionKey) {
         this.sessionKey = sessionKey;
+    }
+
+    public Instant getExpiresAt() {
+        return expiresAt;
+    }
+
+    public void setExpiresAt(Instant expiresAt) {
+        this.expiresAt = expiresAt;
     }
 
     public List<CartItem> getItems() {
