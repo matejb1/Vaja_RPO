@@ -15,6 +15,8 @@ public interface CartMapper {
 
     @Mapping(target = "user", ignore = true)
     @Mapping(target = "items", ignore = true)
+    @Mapping(target = "sessionKey", ignore = true)
+    @Mapping(target = "expiresAt", ignore = true)
     Cart toEntity(CartDTO dto);
 
     @InheritConfiguration(name = "toEntity")

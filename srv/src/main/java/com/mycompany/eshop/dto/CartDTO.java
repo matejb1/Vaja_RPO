@@ -1,10 +1,11 @@
 package com.mycompany.eshop.dto;
 
+import java.time.Instant;
+
 public class CartDTO {
     private Long id;
-    private int status;
-    private String sessionKey;
     private Long userId;
+    private Instant expiresAt;
 
     public Long getId() {
         return id;
@@ -14,27 +15,19 @@ public class CartDTO {
         this.id = id;
     }
 
-    public int getStatus() {
-        return status;
-    }
-
-    public void setStatus(int status) {
-        this.status = status;
-    }
-
-    public String getSessionKey() {
-        return sessionKey;
-    }
-
-    public void setSessionKey(String sessionKey) {
-        this.sessionKey = sessionKey;
-    }
-
     public Long getUserId() {
         return userId;
     }
 
     public void setUserId(Long userId) {
         this.userId = userId;
+    }
+
+    public Instant getExpiresAt() {
+        return expiresAt;
+    }
+
+    public void setExpiresAt(Instant expiresAt) {
+        this.expiresAt = expiresAt;
     }
 }
