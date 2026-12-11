@@ -43,7 +43,7 @@ Za pomoč pri uporabi spletne strani se uporabnik lahko obrne na razvojno ekipo:
 
 ```bash
 # Prenos projekta
-git pull https://github.com/matejb1/Vaja_RPO.git
+git clone https://github.com/matejb1/Vaja_RPO.git
 cd Vaja_RPO
 
 # Kopiraj .env.example in ga preimenuj v .env, ter popravi HOST_IP spremenljivko na IP tega računalnika.
