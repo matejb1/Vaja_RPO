@@ -1,0 +1,80 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2025-CU11-ubuntu-24.04
+    container_name: sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${DB_PASSWORD}
+      TZ: Europe/Ljubljana
+    volumes:
+      - sql_data:/var/opt/mssql
+      - ./srv/scripts/keycloak/keycloak.bak:/backup/keycloak.bak:ro
+
+  db-init:
+    image: mcr.microsoft.com/mssql/server:2025-CU11-ubuntu-24.04
+    container_name: db-init
+    entrypoint: ["bash", "/init/init-db.sh"]
+    environment:
+      MSSQL_SA_PASSWORD: ${DB_PASSWORD}
+      TZ: Europe/Ljubljana
+      #DEBUG: ${DEBUG:-0}
+    volumes:
+      - ./docker/db-init:/init:ro
+      - ./srv/scripts/sql:/sql:ro
+    depends_on:
+      - sqlserver
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.7.3
+    container_name: keycloak
+    command:
+      - start-dev
+    ports:
+      - "8080:8080"
+    environment:
+      TZ: Europe/Ljubljana
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_ADMIN_USERNAME}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD}
+      KC_DB: mssql
+      KC_DB_URL: ${KC_DB_URL}
+      KC_DB_USERNAME: ${DB_USER}
+      KC_DB_PASSWORD: ${DB_PASSWORD}
+      KC_HEALTH_ENABLED: "true"
+    volumes:
+      - ./srv/keycloak/themes:/opt/keycloak/themes:ro
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/localhost/9000 && printf 'GET /health/ready HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q UP <&3"]
+      interval: 5s
+      retries: 60
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+
+  srv:
+    build: ./srv
+    container_name: srv
+    ports:
+      - "8081:8081"
+    environment:
+      TZ: Europe/Ljubljana
+      SPRING_DATASOURCE_URL: ${DB_URL}
+      SPRING_SECURITY_OAUTH2_CLIENT_PROVIDER_OIDC_ISSUER_URI: http://${HOST_IP}:8080/realms/eshop
+    depends_on:
+      keycloak:
+        condition: service_healthy
+
+  ui:
+    build:
+      context: ./ui
+      args:
+        KEYCLOAK_URL: http://${HOST_IP}:8080
+    container_name: ui
+    ports:
+      - "4200:80"
+    environment:
+      TZ: Europe/Ljubljana
+    depends_on:
+      - srv
+
+volumes:
+  sql_data:
