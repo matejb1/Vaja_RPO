@@ -1,8 +1,7 @@
-CREATE DATABASE [keycloak];
-
 DROP DATABASE IF EXISTS [eshop];
 
 CREATE DATABASE [eshop];
+GO
 
 USE [eshop];
 

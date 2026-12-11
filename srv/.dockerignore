@@ -1,0 +1,9 @@
+target
+.idea
+.devcontainer
+.husky
+.env
+scripts
+keycloak
+node_modules
+docker-compose.yaml

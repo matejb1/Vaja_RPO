@@ -41,7 +41,23 @@ Za pomoč pri uporabi spletne strani se uporabnik lahko obrne na razvojno ekipo:
 
 ### UPORABA
 
-TODO
+```bash
+# Prenos projekta
+git pull https://github.com/matejb1/Vaja_RPO.git
+cd Vaja_RPO
+
+# Kopiraj .env.example in ga preimenuj v .env, ter popravi HOST_IP spremenljivko na IP tega računalnika.
+
+# Ko imaš konfiguracijo v .env datoteki urejno, projekt zaženeš in ugasneš, tako:
+
+# zaženi stack
+docker compose up -d
+
+# Odpri browser na http://locahost
+
+# ugasni stack
+docker compose down  
+```
 
 ### ZASLONSKI POSNETKI
 
