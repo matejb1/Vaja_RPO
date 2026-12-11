@@ -53,7 +53,7 @@ cd Vaja_RPO
 # zaženi stack
 docker compose up -d
 
-# Odpri browser na http://locahost:4200
+# Odpri browser na http://locahost
 
 # ugasni stack
 docker compose down  

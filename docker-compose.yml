@@ -53,8 +53,6 @@ services:
   srv:
     build: ./srv
     container_name: srv
-    ports:
-      - "8081:8081"
     environment:
       TZ: Europe/Ljubljana
       SPRING_DATASOURCE_URL: ${DB_URL}
@@ -69,12 +67,23 @@ services:
       args:
         KEYCLOAK_URL: http://${HOST_IP}:8080
     container_name: ui
-    ports:
-      - "4200:80"
     environment:
       TZ: Europe/Ljubljana
     depends_on:
       - srv
+
+  proxy:
+    image: nginx:1.31.9-alpine3.24-slim
+    container_name: proxy
+    ports:
+      - "80:80"
+    environment:
+      TZ: Europe/Ljubljana
+    volumes:
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - srv
+      - ui
 
 volumes:
   sql_data:
