@@ -16,7 +16,12 @@
         "login": "Prijava",
         "menu": "Meni",
         "mobileMenu": "Mobilni meni",
-        "changePassword": "Spremeni geslo"
+        "changePassword": "Spremeni geslo",
+        "shops": "Poslovalnice",
+        "contact": "Kontakt",
+        "orders": "Naročila",
+        "notifications": "Obvestila",
+        "terms": "Pogoji poslovanja"
     },
     "error": {
         "1001": "Izdelek {{ 0 }} ni na voljo v skladišču {{ 1 }}.",

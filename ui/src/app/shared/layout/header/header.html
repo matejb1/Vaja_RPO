@@ -30,6 +30,20 @@
       <i class="ti ti-shopping-bag text-xl" aria-hidden="true"></i>
       {{ 'navigation.products' | translate }}
     </a>
+    <a routerLink="/shops" routerLinkActive="nav-glass"
+       ariaCurrentWhenActive="page"
+       class="hidden items-center gap-2 rounded-full px-4 py-2 font-semibold transition hover:bg-white/15 motion-safe:hover:scale-105 focus-visible:outline-2 focus-visible:outline-cream md:flex">
+      <i class="ti ti-building-store text-xl" aria-hidden="true"></i>
+      {{ 'navigation.shops' | translate }}
+    </a>
+    @if (isLoggedIn()) {
+      <a routerLink="/orders" routerLinkActive="nav-glass"
+         ariaCurrentWhenActive="page"
+         class="hidden items-center gap-2 rounded-full px-4 py-2 font-semibold transition hover:bg-white/15 motion-safe:hover:scale-105 focus-visible:outline-2 focus-visible:outline-cream md:flex">
+        <i class="ti ti-package text-xl" aria-hidden="true"></i>
+        {{ 'navigation.orders' | translate }}
+      </a>
+    }
 
     <!-- profile and settings -->
     <div class="ml-auto flex items-center gap-1">
@@ -80,6 +94,26 @@
             {{ 'navigation.products' | translate }}
           </a>
         </li>
+        <li>
+          <a routerLink="/shops" routerLinkActive="nav-glass"
+             ariaCurrentWhenActive="page"
+             (click)="closeMobileMenu()"
+             class="flex items-center gap-3 rounded-full px-4 py-3 text-lg font-semibold transition hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-cream">
+            <i class="ti ti-building-store text-2xl" aria-hidden="true"></i>
+            {{ 'navigation.shops' | translate }}
+          </a>
+        </li>
+        @if (isLoggedIn()) {
+          <li>
+            <a routerLink="/orders" routerLinkActive="nav-glass"
+               ariaCurrentWhenActive="page"
+               (click)="closeMobileMenu()"
+               class="flex items-center gap-3 rounded-full px-4 py-3 text-lg font-semibold transition hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-cream">
+              <i class="ti ti-package text-2xl" aria-hidden="true"></i>
+              {{ 'navigation.orders' | translate }}
+            </a>
+          </li>
+        }
       </ul>
     </nav>
   }
