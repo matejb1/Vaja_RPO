@@ -41,8 +41,9 @@ public class Shop extends AbstractAuditingEntity<Long> implements Serializable {
     @Column(name = "LONGITUDE", nullable = false, precision = 9, scale = 6)
     private BigDecimal longitude;
 
-    @Column(name = "IMAGE_URL", length = 500)
-    private String imageUrl;
+    @Lob
+    @Column(name = "IMAGE", columnDefinition = "VARBINARY(MAX)")
+    private byte[] image;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "ID_ADDRESS")
@@ -135,12 +136,12 @@ public class Shop extends AbstractAuditingEntity<Long> implements Serializable {
         this.longitude = longitude;
     }
 
-    public String getImageUrl() {
-        return imageUrl;
+    public byte[] getImage() {
+        return image;
     }
 
-    public void setImageUrl(String imageUrl) {
-        this.imageUrl = imageUrl;
+    public void setImage(byte[] image) {
+        this.image = image;
     }
 
     public Address getAddress() {

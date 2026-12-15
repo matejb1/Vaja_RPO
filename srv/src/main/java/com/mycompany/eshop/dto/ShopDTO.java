@@ -13,7 +13,7 @@ public class ShopDTO {
     private String workingHoursDe;
     private BigDecimal latitude;
     private BigDecimal longitude;
-    private String imageUrl;
+    private byte[] image;
     private Long addressId;
 
     public Long getId() {
@@ -96,12 +96,12 @@ public class ShopDTO {
         this.longitude = longitude;
     }
 
-    public String getImageUrl() {
-        return imageUrl;
+    public byte[] getImage() {
+        return image;
     }
 
-    public void setImageUrl(String imageUrl) {
-        this.imageUrl = imageUrl;
+    public void setImage(byte[] image) {
+        this.image = image;
     }
 
     public Long getAddressId() {

@@ -31,7 +31,7 @@ CREATE TABLE [dbo].[USER] (
 CREATE TABLE [dbo].[BRAND] (
   [ID]                 BIGINT IDENTITY(1,1) NOT NULL PRIMARY KEY,
   [NAME]               NVARCHAR(100)        NOT NULL,
-  [LOGO_URL]           NVARCHAR(500)        NOT NULL,
+  [LOGO]               VARBINARY(MAX)       NULL,
   [LAST_MODIFIED_BY]   NVARCHAR(50)         NOT NULL,
   [LAST_MODIFIED_DATE] DATETIME2            NOT NULL,
   [CREATED_DATE]       DATETIME2            NOT NULL,
@@ -88,23 +88,23 @@ CREATE TABLE [dbo].[ADDRESS] (
   [CREATED_BY]         NVARCHAR(50)         NOT NULL
 );
 
-CREATE TABLE [dbo].[ITEM] (
-  [ID]                 BIGINT IDENTITY(1,1) NOT NULL PRIMARY KEY,
-  [TITLE]              NVARCHAR(150)         NOT NULL,
-  [DESCRIPTION]        NVARCHAR(MAX)        NOT NULL,
-  [STOCK]              INTEGER              NOT NULL,
-  [ID_BRAND]           BIGINT               NOT NULL CONSTRAINT [FK_ITEM_BRAND] FOREIGN KEY REFERENCES [dbo].[BRAND]([ID]),
-  [ID_CATEGORY]        BIGINT               NOT NULL CONSTRAINT [FK_ITEM_CATEGORY] FOREIGN KEY REFERENCES [dbo].[CATEGORY]([ID]),
-  [ID_SUPPLIER]        BIGINT               NOT NULL CONSTRAINT [FK_ITEM_SUPPLIER] FOREIGN KEY REFERENCES [dbo].[SUPPLIER]([ID]),
-  [ITEM_PRICE_NO_VAT]  DECIMAL(10,2)        NULL,
-  [ITEM_PRICE_VAT]     DECIMAL(10,2)        NULL,
-  [VAT]                DECIMAL(5,2)         NULL,
-  [IMAGE_URL]          NVARCHAR(500)        NOT NULL,
-  [LAST_MODIFIED_BY]   NVARCHAR(50)         NOT NULL,
-  [LAST_MODIFIED_DATE] DATETIME2            NOT NULL,
-  [CREATED_DATE]       DATETIME2            NOT NULL,
-  [CREATED_BY]         NVARCHAR(50)         NOT NULL
-);
+  CREATE TABLE [dbo].[ITEM] (
+    [ID]                 BIGINT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+    [TITLE]              NVARCHAR(150)         NOT NULL,
+    [DESCRIPTION]        NVARCHAR(MAX)        NOT NULL,
+    [STOCK]              INTEGER              NOT NULL,
+    [ID_BRAND]           BIGINT               NOT NULL CONSTRAINT [FK_ITEM_BRAND] FOREIGN KEY REFERENCES [dbo].[BRAND]([ID]),
+    [ID_CATEGORY]        BIGINT               NOT NULL CONSTRAINT [FK_ITEM_CATEGORY] FOREIGN KEY REFERENCES [dbo].[CATEGORY]([ID]),
+    [ID_SUPPLIER]        BIGINT               NOT NULL CONSTRAINT [FK_ITEM_SUPPLIER] FOREIGN KEY REFERENCES [dbo].[SUPPLIER]([ID]),
+    [ITEM_PRICE_NO_VAT]  DECIMAL(10,2)        NULL,
+    [ITEM_PRICE_VAT]     DECIMAL(10,2)        NULL,
+    [VAT]                DECIMAL(5,2)         NULL,
+    [IMAGE]              VARBINARY(MAX)       NULL,
+    [LAST_MODIFIED_BY]   NVARCHAR(50)         NOT NULL,
+    [LAST_MODIFIED_DATE] DATETIME2            NOT NULL,
+    [CREATED_DATE]       DATETIME2            NOT NULL,
+    [CREATED_BY]         NVARCHAR(50)         NOT NULL
+  );
 
 CREATE TABLE [dbo].[CART] (
   [ID]                 BIGINT IDENTITY(1,1) NOT NULL PRIMARY KEY,
@@ -181,7 +181,7 @@ CREATE TABLE [dbo].[SHOP] (
   [WORKING_HOURS_DE]   NVARCHAR(100)        NOT NULL,
   [LATITUDE]           DECIMAL(8,6)         NOT NULL,
   [LONGITUDE]          DECIMAL(9,6)         NOT NULL,
-  [IMAGE_URL]          NVARCHAR(500)        NULL,
+  [IMAGE]              VARBINARY(MAX)       NULL,
   [LAST_MODIFIED_BY]   NVARCHAR(50)         NOT NULL,
   [LAST_MODIFIED_DATE] DATETIME2            NOT NULL,
   [CREATED_DATE]       DATETIME2            NOT NULL,
