@@ -7,6 +7,7 @@ import { filter } from 'rxjs';
 import { ThemeService } from '../../../core/services/theme.service';
 import { LanguageService } from '../../../core/services/language.service';
 import { KeycloakService, ThemeName } from '../../../core/services/keycloak.service';
+import { StoreService } from '../../../core/services/store.service';
 
 interface LanguageOption {
   code: string;
@@ -24,6 +25,7 @@ export class Header {
   private themeService: ThemeService = inject(ThemeService);
   private languageService: LanguageService = inject(LanguageService);
   private keycloakService: KeycloakService = inject(KeycloakService);
+  private store: StoreService = inject(StoreService);
   private router: Router = inject(Router);
   private mobileMenuOpen = signal<boolean>(false);
   private menuButton = viewChild<ElementRef<HTMLButtonElement>>('menuButton');
@@ -84,7 +86,7 @@ export class Header {
   }
 
   givenName(): string {
-    return this.keycloakService.getGivenName();
+    return this.store.user()?.firstName ?? '';
   }
 
   login(): void {
