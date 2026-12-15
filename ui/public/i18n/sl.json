@@ -36,5 +36,13 @@
     "successNotice": {
         "passwordChanged": "Geslo je spremenjeno.",
         "close": "Zapri sporočilo"
+    },
+    "footer": {
+        "description": "Vse za vaše hišne ljubljenčke – hrana, oprema in igrače na enem mestu.",
+        "myAccount": "Moj račun",
+        "info": "Informacije",
+        "contactUs": "Kontaktirajte nas",
+        "paymentMethods": "Načini plačila: Visa, Mastercard, PayPal",
+        "backToTop": "Nazaj na vrh"
     }
 }

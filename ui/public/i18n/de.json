@@ -36,5 +36,13 @@
     "successNotice": {
         "passwordChanged": "Ihr Passwort wurde geändert.",
         "close": "Nachricht schließen"
+    },
+    "footer": {
+        "description": "Alles für Ihre Haustiere – Futter, Zubehör und Spielzeug an einem Ort.",
+        "myAccount": "Mein Konto",
+        "info": "Informationen",
+        "contactUs": "Kontakt",
+        "paymentMethods": "Zahlungsarten: Visa, Mastercard, PayPal",
+        "backToTop": "Nach oben"
     }
 }
