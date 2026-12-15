@@ -1,3 +1,36 @@
 import { Routes } from '@angular/router';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+    {
+        path:'',
+        loadComponent: () => import('./pages/home-page/home-page').then(m => m.HomePage),
+    },
+    {
+        path: 'products',
+        loadComponent: () => import('./pages/products-page/products-page').then(m => m.ProductsPage),
+    },
+    {
+        path: 'shops',
+        loadComponent: () => import('./pages/shops-page/shops-page').then(m => m.ShopsPage),
+    },
+    {
+        path: 'contact',
+        loadComponent: () => import('./pages/contact-page/contact-page').then(m => m.ContactPage),
+    },
+    {
+        path: 'shops/:shopId/notifications',
+        loadComponent: () => import('./pages/notifications-page/notifications-page').then(m => m.NotificationsPage),
+    },
+    {
+        path: 'orders',
+        loadComponent: () => import('./pages/orders-page/orders-page').then(m => m.OrdersPage),
+    },
+    {
+        path: 'terms',
+        loadComponent: () => import('./pages/terms-page/terms-page').then(m => m.TermsPage),
+    },
+    {
+        path: '**',
+        redirectTo: '',
+    }
+];

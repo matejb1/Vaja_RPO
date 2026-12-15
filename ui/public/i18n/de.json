@@ -16,7 +16,12 @@
         "login": "Anmelden",
         "menu": "Menü",
         "mobileMenu": "Mobilmenü",
-        "changePassword": "Passwort ändern"
+        "changePassword": "Passwort ändern",
+        "shops": "Shops",
+        "contact": "Kontakt",
+        "orders": "Bestellungen",
+        "notifications": "Benachrichtigungen",
+        "terms": "Nutzungsbedingungen"
     },
     "error": {
         "1001": "Produkt {{ 0 }} ist im Lager {{ 1 }} nicht verfügbar.",

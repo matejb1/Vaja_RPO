@@ -16,7 +16,12 @@
         "login": "Log in",
         "menu": "Menu",
         "mobileMenu": "Mobile menu",
-        "changePassword": "Change password"
+        "changePassword": "Change password",
+        "shops": "Shops",
+        "contact": "Contact",
+        "orders": "Orders",
+        "notifications": "Notifications",
+        "terms": "Terms and conditions"
     },
     "error": {
         "1001": "Product {{ 0 }} is not available in warehouse {{ 1 }}.",
