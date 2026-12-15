@@ -45,12 +45,6 @@ export class KeycloakService {
         return this.keycloak.authenticated ?? false;
     }
 
-    // Gets given name, else get username, else return empty string
-    getGivenName(): string {
-        const token = this.keycloak.tokenParsed;
-        return token?.['given_name'] ?? token?.['preferred_username'] ?? '';
-    }
-
     // get lang (locale) from token else null
     getLocale(): string | null {
         return this.keycloak.tokenParsed?.['locale'] ?? null;

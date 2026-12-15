@@ -13,38 +13,24 @@
   var ACCOUNT_URL_PATTERN = /\/realms\/[^/]+\/account\/?(\?|$)/;
   var SCRIPT_SRC = document.currentScript ? document.currentScript.src : '';
 
-  var TEXTS = {
-    sl: {
-      home: 'Domov', products: 'Vsi izdelki', profile: 'Profil', myProfile: 'Moj profil',
-      changePassword: 'Spremeni geslo', logout: 'Odjava', settings: 'Nastavitve', theme: 'Tema',
-      themeLight: 'Svetla', themeDark: 'Temna', language: 'Jezik', mainMenu: 'Glavni meni',
-      menu: 'Meni', mobileMenu: 'Mobilni meni',
-      saved: 'Podatki so posodobljeni.', close: 'Zapri sporočilo',
-      cardPersonal: 'Račun in kontakt', cardAddress: 'Naslov za dostavo',
-      changePasswordPrompt: 'Želite spremeniti geslo?',
-      passwordChanged: 'Geslo je spremenjeno.'
-    },
-    en: {
-      home: 'Home', products: 'All products', profile: 'Profile', myProfile: 'My profile',
-      changePassword: 'Change password', logout: 'Log out', settings: 'Settings', theme: 'Theme',
-      themeLight: 'Light', themeDark: 'Dark', language: 'Language', mainMenu: 'Main menu',
-      menu: 'Menu', mobileMenu: 'Mobile menu',
-      saved: 'Your details have been updated.', close: 'Close message',
-      cardPersonal: 'Account & contact', cardAddress: 'Delivery address',
-      changePasswordPrompt: 'Want to change your password?',
-      passwordChanged: 'Your password has been changed.'
-    },
-    de: {
-      home: 'Startseite', products: 'Alle Produkte', profile: 'Profil', myProfile: 'Mein Profil',
-      changePassword: 'Passwort ändern', logout: 'Abmelden', settings: 'Einstellungen', theme: 'Design',
-      themeLight: 'Hell', themeDark: 'Dunkel', language: 'Sprache', mainMenu: 'Hauptmenü',
-      menu: 'Menü', mobileMenu: 'Mobilmenü',
-      saved: 'Ihre Daten wurden aktualisiert.', close: 'Nachricht schließen',
-      cardPersonal: 'Konto & Kontakt', cardAddress: 'Lieferadresse',
-      changePasswordPrompt: 'Möchten Sie Ihr Passwort ändern?',
-      passwordChanged: 'Ihr Passwort wurde geändert.'
-    }
-  };
+  // Translations come from the theme's messages_*.properties (keys "tacek.*"),
+  // served by Keycloak at /resources/{realm}/account/{locale}
+  var TEXTS = { sl: {}, en: {}, de: {} };
+  var TEXT_PREFIX = 'tacek.';
+
+  function loadTexts(environment, code) {
+    var url = environment.serverBaseUrl + '/resources/' + environment.realm + '/account/' + code;
+    return fetch(url)
+      .then(function (response) { return response.json(); })
+      .then(function (messages) {
+        messages.forEach(function (message) {
+          if (message.key.indexOf(TEXT_PREFIX) === 0) {
+            TEXTS[code][message.key.slice(TEXT_PREFIX.length)] = message.value;
+          }
+        });
+      })
+      .catch(function () { /* no translations: texts stay empty */ });
+  }
 
   var LANGUAGES = [
     { code: 'sl', label: 'Slovenščina', flag: 'si' },
@@ -89,6 +75,12 @@
     return String(value).replace(/[&<>"']/g, function (character) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character];
     });
+  }
+
+  function removeElement(element) {
+    if (element && element.parentNode) {
+      element.parentNode.removeChild(element);
+    }
   }
 
   function readStorage(key) {
@@ -277,6 +269,9 @@
   })();
 
   // ===== data from Keycloak =====
+  // Keycloak's account console (keycloak.v3, index.ftl) puts its settings into
+  // <script id="environment" type="application/json">. Keycloak's own React app
+  // reads it the same way (keycloak-ui-shared, getInjectedEnvironment).
   function readEnvironment() {
     var element = document.getElementById('environment');
     if (!element) {
@@ -802,9 +797,14 @@
       window.setTimeout(updateCancelButton, 50);
     }, true);
 
-    // "Signing in" page: click the password's "Update" button for the user. The console then
-    // opens Keycloak's update-password form (login theme) – the same form the app's
-    // "Change password" opens – and comes back to the profile afterwards.
+    // "Change password" from our header:
+    // 1. The header opens the account console with ?tacek_action=password and we save
+    //    PASSWORD_KEY in sessionStorage (see the top of this file).
+    // 2. On the "Signing in" page this script clicks Keycloak's "Update" button for the
+    //    password, which opens the same update-password form as the app's "Change password".
+    // 3. After saving/cancelling, Keycloak returns to the profile (not to "Signing in").
+    // If the button does not appear within 8 s, we stop waiting (stopPasswordRedirect),
+    // so the user is never stuck on the "redirecting" screen.
     var PASSWORD_TIMEOUT_MS = 8000;
 
     function stopPasswordRedirect() {
@@ -872,9 +872,7 @@
 
     function showSavedNotice(textKey) {
       textKey = textKey || 'saved';
-      if (currentNotice && currentNotice.parentNode) {
-        currentNotice.parentNode.removeChild(currentNotice);
-      }
+      removeElement(currentNotice);
 
       var notice = document.createElement('div');
       currentNotice = notice;
@@ -891,11 +889,7 @@
       var closeButton = notice.querySelector('.th-notice-close');
       closeButton.setAttribute('aria-label', texts().close);
 
-      function hideNotice() {
-        if (notice.parentNode) {
-          notice.parentNode.removeChild(notice);
-        }
-      }
+      var hideNotice = removeElement.bind(null, notice);
 
       closeButton.addEventListener('click', hideNotice);
       window.setTimeout(hideNotice, NOTICE_TIME_MS);
@@ -931,14 +925,17 @@
 
     onAccountUser = updateName;
     // Language saved in the profile form: switch header + Keycloak page to it
-    onLocaleSaved = function (code) {
+    function handleLocaleSaved(code) {
       if (isSupportedLocale(code) && code !== locale) {
         setLocale(code);
       }
-    };
-    applyTexts();
+    }
+    onLocaleSaved = handleLocaleSaved;
     renderTheme();
     onAppChange();
+    Promise.all(LANGUAGES.map(function (language) {
+      return loadTexts(environment, language.code);
+    })).then(applyTexts);
   }
 
   if (document.readyState === 'loading') {
