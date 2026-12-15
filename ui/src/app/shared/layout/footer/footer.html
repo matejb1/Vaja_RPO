@@ -1,5 +1,112 @@
 <footer class="bg-primary text-on-primary">
-  <p class="mx-auto max-w-7xl px-4 py-3 text-center text-sm">
-    © {{ year }} Luka, Romana, Matej
-  </p>
+  <div class="mx-auto grid max-w-7xl gap-8 px-4 pt-6 pb-2 sm:grid-cols-2 lg:grid-cols-4">
+
+    <!-- shop description and social media -->
+    <div class="space-y-3">
+      <a routerLink="/" class="flex items-center gap-2 font-display text-2xl font-extrabold">
+        <i class="ti ti-paw text-3xl" aria-hidden="true"></i>
+        Taček
+      </a>
+      <p class="text-sm opacity-90">{{ 'footer.description' | translate }}</p>
+      <div class="flex gap-2">
+        <a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram"
+           class="rounded-full p-2 transition hover:bg-white/15 motion-safe:hover:scale-105 focus-visible:outline-2 focus-visible:outline-cream">
+          <i class="ti ti-brand-instagram text-2xl" aria-hidden="true"></i>
+        </a>
+        <a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook"
+           class="rounded-full p-2 transition hover:bg-white/15 motion-safe:hover:scale-105 focus-visible:outline-2 focus-visible:outline-cream">
+          <i class="ti ti-brand-facebook text-2xl" aria-hidden="true"></i>
+        </a>
+        <a href="https://www.tiktok.com" target="_blank" rel="noopener" aria-label="TikTok"
+           class="rounded-full p-2 transition hover:bg-white/15 motion-safe:hover:scale-105 focus-visible:outline-2 focus-visible:outline-cream">
+          <i class="ti ti-brand-tiktok text-2xl" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- my account -->
+    <nav [attr.aria-label]="'footer.myAccount' | translate">
+      <h2 class="mb-3 font-display text-lg font-bold">{{ 'footer.myAccount' | translate }}</h2>
+      <ul class="space-y-2 text-sm">
+        <li>
+          <a routerLink="/products" class="hover:underline focus-visible:outline-2 focus-visible:outline-cream">
+            {{ 'navigation.products' | translate }}
+          </a>
+        </li>
+        @if (isLoggedIn()) {
+          <li>
+            <a routerLink="/orders" class="hover:underline focus-visible:outline-2 focus-visible:outline-cream">
+              {{ 'navigation.orders' | translate }}
+            </a>
+          </li>
+          <li>
+            <button type="button" (click)="openProfile()"
+                    class="hover:underline focus-visible:outline-2 focus-visible:outline-cream">
+              {{ 'navigation.profile' | translate }}
+            </button>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <!-- information -->
+    <nav [attr.aria-label]="'footer.info' | translate">
+      <h2 class="mb-3 font-display text-lg font-bold">{{ 'footer.info' | translate }}</h2>
+      <ul class="space-y-2 text-sm">
+        <li>
+          <a routerLink="/shops" class="hover:underline focus-visible:outline-2 focus-visible:outline-cream">
+            {{ 'navigation.shops' | translate }}
+          </a>
+        </li>
+        <li>
+          <a routerLink="/contact" class="hover:underline focus-visible:outline-2 focus-visible:outline-cream">
+            {{ 'navigation.contact' | translate }}
+          </a>
+        </li>
+        <li>
+          <a routerLink="/terms" class="hover:underline focus-visible:outline-2 focus-visible:outline-cream">
+            {{ 'navigation.terms' | translate }}
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- contact details -->
+    <div>
+      <h2 class="mb-3 font-display text-lg font-bold">{{ 'footer.contactUs' | translate }}</h2>
+      <ul class="space-y-2 text-sm">
+        <li>
+          <a href="mailto:info@tacek.si" class="flex items-center gap-2 hover:underline focus-visible:outline-2 focus-visible:outline-cream">
+            <i class="ti ti-mail text-lg" aria-hidden="true"></i>
+            info&#64;tacek.si
+          </a>
+        </li>
+        <li>
+          <a href="tel:+38612345678" class="flex items-center gap-2 hover:underline focus-visible:outline-2 focus-visible:outline-cream">
+            <i class="ti ti-phone text-lg" aria-hidden="true"></i>
+            01 234 56 78
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- bottom bar: copyright, payment methods, back to top -->
+  <div class="border-t border-white/20">
+    <div class="mx-auto flex max-w-7xl flex-col items-center gap-3 px-4 py-2 text-sm sm:flex-row sm:justify-between">
+      <p>© {{ year }} Luka, Romana, Matej</p>
+
+      <div class="flex items-center gap-2" [attr.aria-label]="'footer.paymentMethods' | translate" role="img">
+        <i class="ti ti-brand-visa text-3xl" aria-hidden="true"></i>
+        <i class="ti ti-brand-mastercard text-3xl" aria-hidden="true"></i>
+        <i class="ti ti-brand-paypal text-3xl" aria-hidden="true"></i>
+      </div>
+
+      <button type="button" (click)="scrollToTop()"
+              class="flex items-center gap-1 rounded-full px-3 py-1 transition hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-cream">
+        {{ 'footer.backToTop' | translate }}
+        <i class="ti ti-arrow-up" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
 </footer>

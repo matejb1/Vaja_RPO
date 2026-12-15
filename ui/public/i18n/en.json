@@ -36,5 +36,13 @@
     "successNotice": {
         "passwordChanged": "Your password has been changed.",
         "close": "Close message"
+    },
+    "footer": {
+        "description": "Everything for your pets – food, gear and toys in one place.",
+        "myAccount": "My account",
+        "info": "Information",
+        "contactUs": "Contact us",
+        "paymentMethods": "Payment methods: Visa, Mastercard, PayPal",
+        "backToTop": "Back to top"
     }
 }
