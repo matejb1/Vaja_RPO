@@ -36,8 +36,9 @@ public class Item extends AbstractAuditingEntity<Long> implements Serializable {
     @Column(name = "VAT")
     private BigDecimal vat;
 
-    @Column(name = "IMAGE_URL", nullable = false, length = 500)
-    private String imageUrl;
+    @Lob
+    @Column(name = "IMAGE", columnDefinition = "VARBINARY(MAX)")
+    private byte[] image;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "ID_BRAND")
@@ -115,13 +116,9 @@ public class Item extends AbstractAuditingEntity<Long> implements Serializable {
         this.vat = vat;
     }
 
-    public String getImageUrl() {
-        return imageUrl;
-    }
+    public byte[] getImage() { return image;}
 
-    public void setImageUrl(String imageUrl) {
-        this.imageUrl = imageUrl;
-    }
+    public void setImage(byte[] image) { this.image = image; }
 
     public Brand getBrand() {
         return brand;

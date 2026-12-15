@@ -3,7 +3,7 @@ package com.mycompany.eshop.dto;
 public class BrandDTO {
     private Long id;
     private String name;
-    private String logoUrl;
+    private byte[] logo;
 
     public Long getId() {
         return id;
@@ -21,11 +21,7 @@ public class BrandDTO {
         this.name = name;
     }
 
-    public String getLogoUrl() {
-        return logoUrl;
-    }
+    public byte[] getLogo() { return logo; }
 
-    public void setLogoUrl(String logoUrl) {
-        this.logoUrl = logoUrl;
-    }
+    public void setLogo(byte[] logo) { this.logo = logo; }
 }

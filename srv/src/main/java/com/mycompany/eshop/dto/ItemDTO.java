@@ -10,7 +10,7 @@ public class ItemDTO {
     private BigDecimal itemPriceNoVat;
     private BigDecimal itemPriceVat;
     private BigDecimal vat;
-    private String imageUrl;
+    private byte[] image;
     private Long brandId;
     private Long categoryId;
     private Long supplierId;
@@ -71,12 +71,12 @@ public class ItemDTO {
         this.vat = vat;
     }
 
-    public String getImageUrl() {
-        return imageUrl;
+    public byte[] getImage() {
+        return image;
     }
 
-    public void setImageUrl(String imageUrl) {
-        this.imageUrl = imageUrl;
+    public void setImage(byte[] image) {
+        this.image = image;
     }
 
     public Long getBrandId() {

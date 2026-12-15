@@ -16,8 +16,9 @@ public class Brand extends AbstractAuditingEntity<Long> implements Serializable 
     @Column(name = "NAME")
     private String name;
 
-    @Column(name = "LOGO_URL", length = 500)
-    private String LogoUrl;
+    @Lob
+    @Column(name = "LOGO", columnDefinition = "VARBINARY(MAX)")
+    private byte[] logo;
 
     @Override
     public Long getId() {
@@ -36,11 +37,7 @@ public class Brand extends AbstractAuditingEntity<Long> implements Serializable 
         this.name = name;
     }
 
-    public String getLogoUrl() {
-        return LogoUrl;
-    }
+    public byte[] getLogo() { return logo; }
 
-    public void setLogoUrl(String logoUrl) {
-        LogoUrl = logoUrl;
-    }
+    public void setLogo(byte[] logo) { this.logo = logo; }
 }
