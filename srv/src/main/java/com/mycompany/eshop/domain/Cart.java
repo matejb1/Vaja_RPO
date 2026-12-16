@@ -26,7 +26,7 @@ public class Cart extends AbstractAuditingEntity<Long> implements Serializable {
     @Column(name = "EXPIRES_AT", nullable = false)
     private Instant expiresAt;
 
-    @OneToMany(mappedBy = "cart")
+    @OneToMany(mappedBy = "cart", cascade = CascadeType.REMOVE)
     private List<CartItem> items = new ArrayList<>();
 
     @Override
