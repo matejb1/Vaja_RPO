@@ -1,4 +1,5 @@
-import { Routes } from '@angular/router';
+import {Routes } from '@angular/router';
+import { authGuard } from './core/guards/auth-guard';
 
 export const routes: Routes = [
     {
@@ -24,6 +25,7 @@ export const routes: Routes = [
     {
         path: 'orders',
         loadComponent: () => import('./pages/orders-page/orders-page').then(m => m.OrdersPage),
+        canActivate: [authGuard],
     },
     {
         path: 'terms',
