@@ -30,6 +30,9 @@ export class Header {
   private mobileMenuOpen = signal<boolean>(false);
   private menuButton = viewChild<ElementRef<HTMLButtonElement>>('menuButton');
 
+  //code for logo animation
+  readonly logoPlaying = signal<boolean>(false);
+
   readonly languages: LanguageOption[] = [
     { code: 'sl', label: 'Slovenščina', flag: 'si' },
     { code: 'en', label: 'English', flag: 'gb' },
@@ -44,6 +47,12 @@ export class Header {
       )
       .subscribe(() => this.closeMobileMenu());
   }
+
+  // logo animation: wiggle the paw on hover or click
+  playLogo(): void {
+    this.logoPlaying.set(true);
+  }
+
 
   isMobileMenuOpen(): boolean {
     return this.mobileMenuOpen();

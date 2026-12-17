@@ -1,4 +1,4 @@
-<header class="bg-primary text-on-primary shadow-sm">
+<header class="relative bg-primary text-on-primary shadow-sm">
   <nav class="mx-auto flex max-w-7xl items-center gap-1 px-3 py-3 sm:px-4 md:gap-2"
        [attr.aria-label]="'navigation.mainMenu' | translate">
 
@@ -8,12 +8,14 @@
             aria-controls="mobile-menu"
             [attr.aria-label]="'navigation.menu' | translate"
             class="rounded-full p-2 transition hover:bg-white/15 motion-safe:hover:scale-105 focus-visible:outline-2 focus-visible:outline-cream md:hidden">
-      <i class="ti text-2xl" [class.ti-menu-2]="!isMobileMenuOpen()" [class.ti-x]="isMobileMenuOpen()" aria-hidden="true"></i>
-    </button>
+      <i class="ti menu-icon text-2xl" [class.ti-menu-2]="!isMobileMenuOpen()" [class.ti-x]="isMobileMenuOpen()" [class.menu-icon-open]="isMobileMenuOpen()" aria-hidden="true"></i>    </button>
 
     <!-- logo -->
-    <a routerLink="/" class="mr-2 flex items-center gap-2 font-display text-xl font-extrabold md:mr-6 md:text-2xl">
-      <i class="ti ti-paw text-2xl md:text-3xl" aria-hidden="true"></i>
+    <a routerLink="/" (mouseenter)="playLogo()" (click)="playLogo()"
+       class="mr-2 flex items-center gap-2 font-display text-xl font-extrabold md:mr-6 md:text-2xl">
+      <i class="ti ti-paw text-2xl md:text-3xl" aria-hidden="true"
+         [class.paw-wiggle]="logoPlaying()"
+         (animationend)="logoPlaying.set(false)"></i>
       Taček
     </a>
 
@@ -74,7 +76,8 @@
   <!-- mobile menu panel -->
   @if (isMobileMenuOpen()) {
     <nav id="mobile-menu" [attr.aria-label]="'navigation.mobileMenu' | translate"
-         class="border-t border-primary-dark md:hidden" animate.enter="menu-enter">
+         class="absolute inset-x-0 top-full border-t border-primary-dark bg-primary shadow-lg md:hidden"
+         animate.enter="menu-enter" animate.leave="menu-leave">
       <ul class="mx-auto max-w-7xl space-y-1 px-3 py-3">
         <li>
           <a routerLink="/" routerLinkActive="nav-glass" [routerLinkActiveOptions]="{ exact: true }"
