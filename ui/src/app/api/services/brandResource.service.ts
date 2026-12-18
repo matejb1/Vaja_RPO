@@ -25,10 +25,10 @@ export class BrandResourceService {
         return context.set(this.clientContextToken, 'default');
     }
 
-    getBrands(observe?: 'body', options?: RequestOptions<'blob'>): Observable<Array<BrandCodeDTO>>;
-    getBrands(observe?: 'response', options?: RequestOptions<'blob'>): Observable<HttpResponse<Array<BrandCodeDTO>>>;
-    getBrands(observe?: 'events', options?: RequestOptions<'blob'>): Observable<HttpEvent<Array<BrandCodeDTO>>>;
-    getBrands(observe?: 'body' | 'events' | 'response', options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>): Observable<any> {
+    getBrandsCodes(observe?: 'body', options?: RequestOptions<'blob'>): Observable<Array<BrandCodeDTO>>;
+    getBrandsCodes(observe?: 'response', options?: RequestOptions<'blob'>): Observable<HttpResponse<Array<BrandCodeDTO>>>;
+    getBrandsCodes(observe?: 'events', options?: RequestOptions<'blob'>): Observable<HttpEvent<Array<BrandCodeDTO>>>;
+    getBrandsCodes(observe?: 'body' | 'events' | 'response', options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>): Observable<any> {
         const url = `${this.basePath}/api/brands/codes`;
 
         let headers: HttpHeaders;

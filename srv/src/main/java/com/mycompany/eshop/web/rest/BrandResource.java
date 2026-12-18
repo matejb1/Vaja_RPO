@@ -22,7 +22,7 @@ public class BrandResource {
     }
 
     @GetMapping("/codes")
-    public ResponseEntity<List<BrandCodeDTO>> getBrands() {
+    public ResponseEntity<List<BrandCodeDTO>> getBrandsCodes() {
         return ResponseEntity.ok(brandRepository.findAllBy());
     }
 }
