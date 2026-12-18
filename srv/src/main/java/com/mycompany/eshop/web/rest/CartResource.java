@@ -69,7 +69,7 @@ public class CartResource {
 
     @DeleteMapping
     @ApiResponse(responseCode = "204", description = "Empty current cart")
-    public ResponseEntity<Void> cancel() {
+    public ResponseEntity<Void> cancelOrder() {
         cartService.cancelOrder();
         return ResponseEntity.noContent().build();
     }

@@ -162,10 +162,10 @@ export class CartResourceService {
         });
     }
 
-    cancel(observe?: 'body', options?: RequestOptions<'json'>): Observable<any>;
-    cancel(observe?: 'response', options?: RequestOptions<'json'>): Observable<HttpResponse<any>>;
-    cancel(observe?: 'events', options?: RequestOptions<'json'>): Observable<HttpEvent<any>>;
-    cancel(observe?: 'body' | 'events' | 'response', options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>): Observable<any> {
+    cancelOrder(observe?: 'body', options?: RequestOptions<'json'>): Observable<any>;
+    cancelOrder(observe?: 'response', options?: RequestOptions<'json'>): Observable<HttpResponse<any>>;
+    cancelOrder(observe?: 'events', options?: RequestOptions<'json'>): Observable<HttpEvent<any>>;
+    cancelOrder(observe?: 'body' | 'events' | 'response', options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>): Observable<any> {
         const url = `${this.basePath}/api/cart`;
 
         let headers: HttpHeaders;
