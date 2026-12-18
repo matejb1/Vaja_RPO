@@ -60,6 +60,18 @@ public class UserServiceImpl implements UserService {
         return userMapper.toDto(user);
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public User getCurrentUser() {
+        String username = SecurityUtils.getCurrentUserLogin()
+            .orElseThrow(() -> new RuleViolationException(BusinessErrorCode.USERNAME_REQUIRED));
+        if (username.isBlank()) {
+            throw new RuleViolationException(BusinessErrorCode.USERNAME_CANNOT_BE_EMPTY);
+        }
+        return userRepository.findByUsername(username)
+            .orElseThrow(() -> new RuleViolationException(BusinessErrorCode.USER_NOT_EXISTS, username));
+    }
+
     private void mapUserPropertiesFromToken(User user, Address address) {
         Map<String, Object> claims = SecurityUtils.getCurrentUserClaims();
 

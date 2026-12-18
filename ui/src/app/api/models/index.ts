@@ -51,6 +51,50 @@ export interface SupplierDTO {
     websiteUrl?: string;
 }
 
+export interface OrderDetailDTO {
+    id?: number;
+    statusId?: number;
+    totalPriceVat?: number;
+    vat?: number;
+    totalPriceNoVat?: number;
+    streetName?: string;
+    streetNumber?: string;
+    postalCode?: string;
+    city?: string;
+    firstName?: string;
+    lastName?: string;
+    email?: string;
+    card?: boolean;
+    userId?: number;
+    cartId?: number;
+    createdDate?: Date;
+    items?: Array<OrderItemDetailDTO>;
+}
+
+export interface OrderItemDetailDTO {
+    id?: number;
+    quantity?: number;
+    itemPriceVat?: number;
+    itemPriceNoVat?: number;
+    vat?: number;
+    orderId?: number;
+    itemId?: number;
+    title?: string;
+    image?: string;
+}
+
+export interface PageMetadata {
+    size: number;
+    number: number;
+    totalElements: number;
+    totalPages: number;
+}
+
+export interface PagedModelOrderDetailDTO {
+    content: Array<OrderDetailDTO>;
+    page: PageMetadata;
+}
+
 export interface OrderStatusDTO {
     id?: number;
     code?: string;
@@ -72,13 +116,6 @@ export interface ItemDTO {
     brandId?: number;
     categoryId?: number;
     supplierId?: number;
-}
-
-export interface PageMetadata {
-    size: number;
-    number: number;
-    totalElements: number;
-    totalPages: number;
 }
 
 export interface PagedModelItemDTO {

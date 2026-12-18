@@ -2,6 +2,7 @@ package com.mycompany.eshop.service.mapper;
 
 import com.mycompany.eshop.domain.Order;
 import com.mycompany.eshop.dto.OrderDTO;
+import com.mycompany.eshop.dto.OrderDetailDTO;
 import org.mapstruct.InheritConfiguration;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -14,6 +15,10 @@ public interface OrderMapper {
     @Mapping(target = "userId", source = "user.id")
     @Mapping(target = "cartId", source = "cart.id")
     OrderDTO toDto(Order entity);
+
+    @InheritConfiguration(name = "toDto")
+    @Mapping(target = "items", ignore = true)
+    OrderDetailDTO toDetailDto(Order entity);
 
     @Mapping(target = "status", ignore = true)
     @Mapping(target = "user", ignore = true)
