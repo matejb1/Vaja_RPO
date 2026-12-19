@@ -24,6 +24,16 @@
         "terms": "Terms and conditions"
     },
     "error": {
+        "1": "Username is required.",
+        "2": "Username cannot be empty.",
+        "3": "User {{ 0 }} does not exist.",
+        "5": "Product number {{ 0 }} does not exist.",
+        "6": "There is not enough stock for {{ 0 }}.",
+        "7": "The cart does not exist.",
+        "8": "Product number {{ 0 }} is not in the cart.",
+        "9": "The cart is empty.",
+        "10": "Orders cannot be placed at the moment.",
+        "11": "The rating is not valid. Choose a rating from 0 to 5.",
         "1001": "Product {{ 0 }} is not available in warehouse {{ 1 }}.",
         "1002": "Product {{ 0 }} already exists.",
         "1003": "This product does not exist.",
@@ -45,7 +55,13 @@
         "paymentMethods": "Payment methods: Visa, Mastercard, PayPal",
         "backToTop": "Back to top"
     },
+    "pagination": {
+        "label": "Pages",
+        "previous": "Previous page",
+        "next": "Next page"
+    },
     "products": {
+        "priceWithVat": "Price incl. VAT",
         "inStock": "In stock",
         "outOfStock": "Out of stock",
         "addToCart": "Add to cart",

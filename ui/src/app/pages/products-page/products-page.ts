@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, linkedSignal } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { TranslatePipe } from '@ngx-translate/core';
 import { catchError, of, switchMap, tap } from 'rxjs';
@@ -7,7 +7,10 @@ import { LanguageService } from '../../core/services/language.service';
 import { StoreService } from '../../core/services/store.service';
 import { FilterOption, FilterPills } from '../../shared/filter-pills/filter-pills';
 import { ProductCard } from '../../shared/product-card/product-card';
+import { Pagination } from '../../shared/pagination/pagination';
 
+// 12 fills whole rows with 2, 3 or 4 columns ne glede na velikost zaslona
+const PAGE_SIZE = 12;
 // value is sent to the backend, label is a translation key
 const SORT_OPTIONS = [
   { value: '', label: 'products.sortDefault' },
@@ -18,7 +21,7 @@ const SORT_OPTIONS = [
 ];
 
 @Component({
-  imports: [TranslatePipe, ProductCard, FilterPills],
+  imports: [TranslatePipe, ProductCard, FilterPills, Pagination],
   selector: 'app-products-page',
   styleUrl: './products-page.css',
   templateUrl: './products-page.html',
@@ -53,23 +56,35 @@ export class ProductsPage {
   private readonly filters = computed(() => ({
     brandIdIn: this.selectedBrands(),
     categoryIdIn: this.selectedCategories(),
-    // id keeps the order stable when two items have the same price
-    sort: this.selectedSort() ? [this.selectedSort(), 'id,asc'] : undefined,
+    // id keeps the order stable, so no item is repeated or skipped between pages
+    sort: this.selectedSort() ? [this.selectedSort(), 'id,asc'] : ['id,asc'],
   }));
 
+  readonly totalPages = signal<number>(0);
+  // goes back to the first page whenever filters or sorting change
+  readonly page = linkedSignal({ source: this.filters, computation: () => 0 });
+
+  private readonly request = computed(() => ({ ...this.filters(), page: this.page(), size: PAGE_SIZE }));
+
   constructor() {
-    // loads items when the page opens and again after every filter change
-    toObservable(this.filters)
+    // loads items when the page opens and again after every filter, sort or page change
+    toObservable(this.request)
       .pipe(
         tap(() => this.refreshing.set(true)),
-        switchMap(filters => this.itemResourceService.getItems(filters).pipe(catchError(() => of(null)))),
+        switchMap(request => this.itemResourceService.getItems(request).pipe(catchError(() => of(null)))),
         takeUntilDestroyed(),
       )
-      .subscribe(page => {
-        this.items.set(page?.content ?? []);
+      .subscribe(result => {
+        this.items.set(result?.content ?? []);
+        this.totalPages.set(result?.page.totalPages ?? 0);
         this.loading.set(false);
         this.refreshing.set(false);
       });
+  }
+
+  onPageChange(page: number): void {
+    this.page.set(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   onSortChange(event: Event): void {
