@@ -14,6 +14,7 @@ export { DemoResourceService } from "./demoResource.service";
 export { ItemResourceService } from "./itemResource.service";
 export { OrderResourceService } from "./orderResource.service";
 export { OrderStatusResourceService } from "./orderStatusResource.service";
+export { ReviewResourceService } from "./reviewResource.service";
 export { SessionResourceService } from "./sessionResource.service";
 export { SupplierResourceService } from "./supplierResource.service";
 export { UserResourceService } from "./userResource.service";
