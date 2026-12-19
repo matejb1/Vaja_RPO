@@ -44,5 +44,11 @@
         "contactUs": "Kontaktirajte nas",
         "paymentMethods": "Načini plačila: Visa, Mastercard, PayPal",
         "backToTop": "Nazaj na vrh"
-    }
+    },
+    "products": {
+        "inStock": "Na zalogi",
+        "outOfStock": "Ni na zalogi",
+        "addToCart": "Dodaj v košarico",
+        "noItems": "Ni izdelkov za prikaz."
+  }
 }

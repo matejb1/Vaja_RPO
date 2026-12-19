@@ -25,6 +25,12 @@
   --color-secondary: var(--secondary);
   --color-secondary-strong: var(--secondary-strong);
   --color-cream: var(--cream);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-on-action: var(--on-action);
+  --color-action-border: var(--action-border);
+  --color-card: var(--card);
+  --color-card-border: var(--card-border);
 
   --color-danger: var(--danger);
   --color-danger-bg: var(--danger-bg);
@@ -48,6 +54,12 @@
   --secondary: #7A9A6A;
   --secondary-strong: #5A7A4C;
   --cream: #F3E9DF;
+  --action: #e6c7a9;
+  --action-hover: #daa16b;
+  --on-action: #2B1A12;
+  --action-border: #CFA57C;
+  --card: #F6EDE3;
+  --card-border: #E3D3C1;
 
   --danger: #A1361C;
   --danger-bg: #FBE1D6;
@@ -71,6 +83,12 @@
   --secondary: #9DBB8D;
   --secondary-strong: #9DBB8D;
   --cream: #3E3026;
+  --action: #D6AE85;
+  --action-hover: #f1deca;
+  --on-action: #2B1A12;
+  --action-border: transparent;
+  --card: #553B28;
+  --card-border: #7A5A41;
 
   --danger: #FFB4A1;
   --danger-bg: #40180F;

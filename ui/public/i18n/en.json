@@ -44,5 +44,11 @@
         "contactUs": "Contact us",
         "paymentMethods": "Payment methods: Visa, Mastercard, PayPal",
         "backToTop": "Back to top"
-    }
+    },
+    "products": {
+        "inStock": "In stock",
+        "outOfStock": "Out of stock",
+        "addToCart": "Add to cart",
+        "noItems": "No products to show."
+  }
 }

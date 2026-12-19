@@ -12,6 +12,7 @@ import org.springframework.data.web.PagedModel;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.MediaType;
 
 @RestController
 @RequestMapping("/api/items")
@@ -31,7 +32,7 @@ public class ItemResource {
      * <p>
      * Odgovor: {@code { "content": [...], "page": { "size", "number", "totalElements", "totalPages" } }}
      */
-    @GetMapping
+    @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     @ApiResponse(responseCode = "200", description = "Filtrirana stran itemov")
     public PagedModel<ItemDTO> getItems(
         @ParameterObject ItemCriteria criteria,
