@@ -12,7 +12,7 @@ import { inject, Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { BASE_PATH_DEFAULT, CLIENT_CONTEXT_TOKEN_DEFAULT } from "../tokens";
 import { HttpParamsBuilder } from "../utils/http-params-builder";
-import { GetItemsParams, RequestOptions, PagedModelItemDTO } from "../models";
+import { GetItemsParams, RequestOptions, PagedModelItemDTO, GetItemParams, ItemDetailDTO } from "../models";
 
 @Injectable({ providedIn: "root" })
 export class ItemResourceService {
@@ -346,6 +346,33 @@ export class ItemResourceService {
             observe,
             headers,
             params,
+            reportProgress: options?.reportProgress,
+            withCredentials: options?.withCredentials,
+            context: this.createContextWithClientId(options?.context)
+        });
+    }
+
+    getItem(request: GetItemParams, observe?: 'body', options?: RequestOptions<'json'>): Observable<ItemDetailDTO>;
+    getItem(request: GetItemParams, observe?: 'response', options?: RequestOptions<'json'>): Observable<HttpResponse<ItemDetailDTO>>;
+    getItem(request: GetItemParams, observe?: 'events', options?: RequestOptions<'json'>): Observable<HttpEvent<ItemDetailDTO>>;
+    getItem(request: GetItemParams, observe?: 'body' | 'events' | 'response', options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>): Observable<any> {
+        const { id } = request;
+        const url = `${this.basePath}/api/items/${id}`;
+
+        let headers: HttpHeaders;
+        if (options?.headers instanceof HttpHeaders) {
+            headers = options.headers;
+        } else {
+            headers = new HttpHeaders(options?.headers);
+        }
+        // Advertise the response content type declared in the spec
+        if (!headers.has('Accept')) {
+            headers = headers.set('Accept', 'application/json');
+        }
+
+        return this.httpClient.request('get', url, {
+            observe,
+            headers,
             reportProgress: options?.reportProgress,
             withCredentials: options?.withCredentials,
             context: this.createContextWithClientId(options?.context)

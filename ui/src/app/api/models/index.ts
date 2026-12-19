@@ -123,6 +123,21 @@ export interface PagedModelItemDTO {
     page: PageMetadata;
 }
 
+export interface ItemDetailDTO {
+    id?: number;
+    title?: string;
+    description?: string;
+    stock?: number;
+    itemPriceNoVat?: number;
+    itemPriceVat?: number;
+    vat?: number;
+    image?: string;
+    brandId?: number;
+    categoryId?: number;
+    supplierId?: number;
+    brandLogo?: string;
+}
+
 export interface DemoDTO {
     id?: number;
     name?: string;

@@ -2,6 +2,7 @@ package com.mycompany.eshop.service.mapper;
 
 import com.mycompany.eshop.domain.Item;
 import com.mycompany.eshop.dto.ItemDTO;
+import com.mycompany.eshop.dto.ItemDetailDTO;
 import org.mapstruct.InheritConfiguration;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -14,6 +15,12 @@ public interface ItemMapper {
     @Mapping(target = "categoryId", source = "category.id")
     @Mapping(target = "supplierId", source = "supplier.id")
     ItemDTO toDto(Item entity);
+
+    @Mapping(target = "brandId", source = "brand.id")
+    @Mapping(target = "categoryId", source = "category.id")
+    @Mapping(target = "supplierId", source = "supplier.id")
+    @Mapping(target = "brandLogo", source = "brand.logo")
+    ItemDetailDTO toDetailDto(Item entity);
 
     @Mapping(target = "brand", ignore = true)
     @Mapping(target = "category", ignore = true)
