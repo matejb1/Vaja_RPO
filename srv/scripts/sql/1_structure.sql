@@ -99,6 +99,7 @@ CREATE TABLE [dbo].[ADDRESS] (
     [ITEM_PRICE_VAT]     DECIMAL(10,2)        NULL,
     [VAT]                DECIMAL(5,2)         NULL,
     [IMAGE]              VARBINARY(MAX)       NULL,
+    [IS_FAVORITE]        BIT                  NOT NULL DEFAULT 0,
     [LAST_MODIFIED_BY]   NVARCHAR(50)         NOT NULL,
     [LAST_MODIFIED_DATE] DATETIME2            NOT NULL,
     [CREATED_DATE]       DATETIME2            NOT NULL,
