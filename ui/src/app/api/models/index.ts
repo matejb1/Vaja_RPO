@@ -23,6 +23,18 @@ export interface CartItemDetailDTO {
     stock?: number;
 }
 
+export interface CreateReviewDTO {
+    rating?: number;
+    description?: string;
+}
+
+export interface ItemReviewDTO {
+    id?: number;
+    rating?: number;
+    description?: string;
+    createdDate?: Date;
+}
+
 export interface ConfirmOrderDTO {
     firstName?: string;
     lastName?: string;
@@ -49,6 +61,18 @@ export interface SupplierDTO {
     email?: string;
     phone?: string;
     websiteUrl?: string;
+}
+
+export interface PageMetadata {
+    size: number;
+    number: number;
+    totalElements: number;
+    totalPages: number;
+}
+
+export interface PagedModelItemReviewDTO {
+    content: Array<ItemReviewDTO>;
+    page: PageMetadata;
 }
 
 export interface OrderDetailDTO {
@@ -81,13 +105,6 @@ export interface OrderItemDetailDTO {
     itemId?: number;
     title?: string;
     image?: string;
-}
-
-export interface PageMetadata {
-    size: number;
-    number: number;
-    totalElements: number;
-    totalPages: number;
 }
 
 export interface PagedModelOrderDetailDTO {
