@@ -12,7 +12,7 @@ import { inject, Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { BASE_PATH_DEFAULT, CLIENT_CONTEXT_TOKEN_DEFAULT } from "../tokens";
 import { HttpParamsBuilder } from "../utils/http-params-builder";
-import { RequestOptions, PagedModelOrderDetailDTO } from "../models";
+import { GetMyOrdersParams, RequestOptions, PagedModelOrderDetailDTO } from "../models";
 
 @Injectable({ providedIn: "root" })
 export class OrderResourceService {
@@ -25,10 +25,11 @@ export class OrderResourceService {
         return context.set(this.clientContextToken, 'default');
     }
 
-    getMyOrders(page?: number, size?: number, sort?: Array<string>, observe?: 'body', options?: RequestOptions<'blob'>): Observable<PagedModelOrderDetailDTO>;
-    getMyOrders(page?: number, size?: number, sort?: Array<string>, observe?: 'response', options?: RequestOptions<'blob'>): Observable<HttpResponse<PagedModelOrderDetailDTO>>;
-    getMyOrders(page?: number, size?: number, sort?: Array<string>, observe?: 'events', options?: RequestOptions<'blob'>): Observable<HttpEvent<PagedModelOrderDetailDTO>>;
-    getMyOrders(page?: number, size?: number, sort?: Array<string>, observe?: 'body' | 'events' | 'response', options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>): Observable<any> {
+    getMyOrders(request?: GetMyOrdersParams, observe?: 'body', options?: RequestOptions<'blob'>): Observable<PagedModelOrderDetailDTO>;
+    getMyOrders(request?: GetMyOrdersParams, observe?: 'response', options?: RequestOptions<'blob'>): Observable<HttpResponse<PagedModelOrderDetailDTO>>;
+    getMyOrders(request?: GetMyOrdersParams, observe?: 'events', options?: RequestOptions<'blob'>): Observable<HttpEvent<PagedModelOrderDetailDTO>>;
+    getMyOrders(request?: GetMyOrdersParams, observe?: 'body' | 'events' | 'response', options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>): Observable<any> {
+        const { page, size, sort } = request ?? {};
         const url = `${this.basePath}/api/orders`;
 
         let params = new HttpParams();

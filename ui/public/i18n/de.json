@@ -49,6 +49,15 @@
         "inStock": "Auf Lager",
         "outOfStock": "Nicht auf Lager",
         "addToCart": "In den Warenkorb",
-        "noItems": "Keine Produkte vorhanden."
+        "sort": "Sortieren",
+        "sortDefault": "Standard",
+        "sortPriceAsc": "Preis: aufsteigend",
+        "sortPriceDesc": "Preis: absteigend",
+        "sortTitleAsc": "Name: A–Z",
+        "sortTitleDesc": "Name: Z–A",
+        "noItems": "Keine Produkte vorhanden.",
+        "brands": "Marken",
+        "categories": "Kategorien",
+        "clearFilters": "Filter zurücksetzen"    
     }
 }

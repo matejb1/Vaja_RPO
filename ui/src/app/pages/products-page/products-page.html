@@ -1,13 +1,48 @@
 <h1 class="mb-6 font-display text-3xl font-extrabold">{{ 'navigation.products' | translate }}</h1>
 
-<div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+<section class="mb-8">
+  <div class="flex flex-col items-start gap-3">
+    <app-filter-pills [label]="'products.brands' | translate" [options]="brandOptions()" [(selected)]="selectedBrands" />
+    <app-filter-pills [label]="'products.categories' | translate" [options]="categoryOptions()" [(selected)]="selectedCategories" />
+  </div>
+
+  <!-- the row opens and closes smoothly, so the cards below do not jump -->
+  <div class="grid ease-out motion-safe:transition-[grid-template-rows] motion-safe:duration-300"
+       [style.grid-template-rows]="hasFilters() ? '1fr' : '0fr'">
+    <div class="min-h-0">
+      @if (hasFilters()) {
+        <button type="button" (click)="clearFilters()" animate.enter="clear-enter" animate.leave="clear-leave"
+                class="mt-3 ml-24 flex items-center gap-1.5 rounded-full border border-danger bg-danger px-4 py-1.5 text-sm font-semibold text-surface transition motion-safe:hover:scale-105 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-fg dark:border-danger-border dark:bg-danger-border dark:text-fg">
+          <i class="ti ti-x" aria-hidden="true"></i> {{ 'products.clearFilters' | translate }}
+        </button>
+      }
+    </div>
+  </div>
+</section>
+
+<div class="mb-4 flex items-center gap-2">
+  <label for="sort" class="w-22 shrink-0 text-sm font-semibold text-muted">{{ 'products.sort' | translate }}</label>
+  <div class="relative">
+    <select id="sort" (change)="onSortChange($event)"
+            class="cursor-pointer appearance-none rounded-full border border-card-border bg-card py-1.5 pl-4 pr-9 text-sm font-semibold text-fg transition hover:border-action focus-visible:outline-2 focus-visible:outline-fg">
+      @for (option of sortOptions; track option.value) {
+        <option [value]="option.value">{{ option.label | translate }}</option>
+      }
+    </select>
+    <i class="ti ti-chevron-down pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true"></i>
+  </div>
+</div>
+
+<div class="grid min-h-[60vh] grid-cols-2 content-start gap-4 transition-opacity duration-200 sm:grid-cols-3 lg:grid-cols-4"
+     [class.opacity-50]="refreshing() && !loading()" [attr.aria-busy]="refreshing()">
   @if (loading()) {
-    <!-- skeleton cards while loading -->
+    <!-- skeleton cards only on the first load -->
     @for (placeholder of [1, 2, 3, 4, 5, 6, 7, 8]; track placeholder) {
-      <div class="h-80 rounded-2xl bg-card motion-safe:animate-pulse" aria-hidden="true"></div>    }
+      <div class="h-80 rounded-2xl bg-card motion-safe:animate-pulse" aria-hidden="true"></div>
+    }
   } @else {
     @for (item of items(); track item.id) {
-      <app-product-card [item]="item" />
+      <app-product-card [item]="item" animate.enter="card-enter" [style.animation-delay.ms]="($index % 8) * 40" />
     } @empty {
       <p class="col-span-full text-muted">{{ 'products.noItems' | translate }}</p>
     }

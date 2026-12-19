@@ -6,6 +6,7 @@ const config: GeneratorConfig = {
     options: {
         dateType: "Date",
         enumStyle: "enum",
+        useSingleRequestParameter: true,
     },
 };
 

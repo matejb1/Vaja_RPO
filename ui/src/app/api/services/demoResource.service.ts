@@ -12,7 +12,7 @@ import { inject, Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { BASE_PATH_DEFAULT, CLIENT_CONTEXT_TOKEN_DEFAULT } from "../tokens";
 import { HttpParamsBuilder } from "../utils/http-params-builder";
-import { RequestOptions, DemoDTO } from "../models";
+import { GetDemoFromDBDTOParams, RequestOptions, DemoDTO, GetDemoFromExtDBDTOParams } from "../models";
 
 @Injectable({ providedIn: "root" })
 export class DemoResourceService {
@@ -25,10 +25,11 @@ export class DemoResourceService {
         return context.set(this.clientContextToken, 'default');
     }
 
-    getDemoFromDBDTO(id: number, observe?: 'body', options?: RequestOptions<'json'>): Observable<DemoDTO>;
-    getDemoFromDBDTO(id: number, observe?: 'response', options?: RequestOptions<'json'>): Observable<HttpResponse<DemoDTO>>;
-    getDemoFromDBDTO(id: number, observe?: 'events', options?: RequestOptions<'json'>): Observable<HttpEvent<DemoDTO>>;
-    getDemoFromDBDTO(id: number, observe?: 'body' | 'events' | 'response', options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>): Observable<any> {
+    getDemoFromDBDTO(request: GetDemoFromDBDTOParams, observe?: 'body', options?: RequestOptions<'json'>): Observable<DemoDTO>;
+    getDemoFromDBDTO(request: GetDemoFromDBDTOParams, observe?: 'response', options?: RequestOptions<'json'>): Observable<HttpResponse<DemoDTO>>;
+    getDemoFromDBDTO(request: GetDemoFromDBDTOParams, observe?: 'events', options?: RequestOptions<'json'>): Observable<HttpEvent<DemoDTO>>;
+    getDemoFromDBDTO(request: GetDemoFromDBDTOParams, observe?: 'body' | 'events' | 'response', options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>): Observable<any> {
+        const { id } = request;
         const url = `${this.basePath}/api/demo/testdb/${id}`;
 
         let headers: HttpHeaders;
@@ -77,10 +78,11 @@ export class DemoResourceService {
         });
     }
 
-    getDemoFromExtDBDTO(id: number, observe?: 'body', options?: RequestOptions<'json'>): Observable<DemoDTO>;
-    getDemoFromExtDBDTO(id: number, observe?: 'response', options?: RequestOptions<'json'>): Observable<HttpResponse<DemoDTO>>;
-    getDemoFromExtDBDTO(id: number, observe?: 'events', options?: RequestOptions<'json'>): Observable<HttpEvent<DemoDTO>>;
-    getDemoFromExtDBDTO(id: number, observe?: 'body' | 'events' | 'response', options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>): Observable<any> {
+    getDemoFromExtDBDTO(request: GetDemoFromExtDBDTOParams, observe?: 'body', options?: RequestOptions<'json'>): Observable<DemoDTO>;
+    getDemoFromExtDBDTO(request: GetDemoFromExtDBDTOParams, observe?: 'response', options?: RequestOptions<'json'>): Observable<HttpResponse<DemoDTO>>;
+    getDemoFromExtDBDTO(request: GetDemoFromExtDBDTOParams, observe?: 'events', options?: RequestOptions<'json'>): Observable<HttpEvent<DemoDTO>>;
+    getDemoFromExtDBDTO(request: GetDemoFromExtDBDTOParams, observe?: 'body' | 'events' | 'response', options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>): Observable<any> {
+        const { id } = request;
         const url = `${this.basePath}/api/demo/ext/${id}`;
 
         let headers: HttpHeaders;

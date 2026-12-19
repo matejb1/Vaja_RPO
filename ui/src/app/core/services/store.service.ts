@@ -1,21 +1,42 @@
 import { Service, signal } from "@angular/core";
-import { OrderStatusDTO, UserDTO } from "../../api";
+import { BrandCodeDTO, CategoryDTO, OrderStatusDTO, SupplierDTO, UserDTO } from "../../api";
 
 @Service()
 export class StoreService {
     private readonly _user = signal<UserDTO | null>(null);
     private readonly _orderStatuses = signal<OrderStatusDTO[]>([]);
-    
-    get user() { 
-        return this._user.asReadonly(); 
+    private readonly _brands = signal<BrandCodeDTO[]>([]);
+    private readonly _categories = signal<CategoryDTO[]>([]);
+    private readonly _suppliers = signal<SupplierDTO[]>([]);
+
+    get user() {
+        return this._user.asReadonly();
     }
-    get orderStatuses() { 
-        return this._orderStatuses.asReadonly(); 
+    get orderStatuses() {
+        return this._orderStatuses.asReadonly();
     }
-    setUser(user: UserDTO) { 
-        this._user.set(user); 
+    get brands() {
+        return this._brands.asReadonly();
     }
-    setOrderStatuses(list: OrderStatusDTO[]) { 
-        this._orderStatuses.set(list); 
+    get categories() {
+        return this._categories.asReadonly();
+    }
+    get suppliers() {
+        return this._suppliers.asReadonly();
+    }
+    setUser(user: UserDTO) {
+        this._user.set(user);
+    }
+    setOrderStatuses(list: OrderStatusDTO[]) {
+        this._orderStatuses.set(list);
+    }
+    setBrands(list: BrandCodeDTO[]) {
+        this._brands.set(list);
+    }
+    setCategories(list: CategoryDTO[]) {
+        this._categories.set(list);
+    }
+    setSuppliers(list: SupplierDTO[]) {
+        this._suppliers.set(list);
     }
 }

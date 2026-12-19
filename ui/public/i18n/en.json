@@ -49,6 +49,15 @@
         "inStock": "In stock",
         "outOfStock": "Out of stock",
         "addToCart": "Add to cart",
-        "noItems": "No products to show."
+        "sort": "Sort by",
+        "sortDefault": "Default",
+        "sortPriceAsc": "Price: low to high",
+        "sortPriceDesc": "Price: high to low",
+        "sortTitleAsc": "Name: A–Z",
+        "sortTitleDesc": "Name: Z–A",
+        "noItems": "No products to show.",
+        "brands": "Brands",
+        "categories": "Categories",
+        "clearFilters": "Clear filters"
   }
 }
