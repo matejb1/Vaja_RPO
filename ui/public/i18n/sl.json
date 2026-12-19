@@ -49,6 +49,15 @@
         "inStock": "Na zalogi",
         "outOfStock": "Ni na zalogi",
         "addToCart": "Dodaj v košarico",
-        "noItems": "Ni izdelkov za prikaz."
+        "sort": "Razvrsti",
+        "sortDefault": "Privzeto",
+        "sortPriceAsc": "Cena: najprej nižja",
+        "sortPriceDesc": "Cena: najprej višja",
+        "sortTitleAsc": "Naziv: A–Ž",
+        "sortTitleDesc": "Naziv: Ž–A",
+        "noItems": "Ni izdelkov za prikaz.",
+        "brands": "Znamke",
+        "categories": "Kategorije",
+        "clearFilters": "Počisti filtre"
   }
 }

@@ -1,0 +1,23 @@
+/* short bounce when a pill gets selected or cleared */
+@media (prefers-reduced-motion: no-preference) {
+  .pill[aria-pressed='true'] {
+    animation: pill-bounce 350ms ease-out;
+  }
+
+  .pill.was-selected[aria-pressed='false'] {
+    animation: pill-bounce-clear 350ms ease-out;
+  }
+}
+
+@keyframes pill-bounce {
+  30% { scale: 1.15; }
+  60% { scale: 0.94; }
+  80% { scale: 1.07; }
+}
+
+/* same effect, but a different name so the browser plays it again */
+@keyframes pill-bounce-clear {
+  30% { scale: 1.15; }
+  60% { scale: 0.94; }
+  80% { scale: 1.07; }
+}
