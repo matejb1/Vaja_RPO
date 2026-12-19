@@ -24,6 +24,16 @@
         "terms": "Nutzungsbedingungen"
     },
     "error": {
+        "1": "Der Benutzername ist erforderlich.",
+        "2": "Der Benutzername darf nicht leer sein.",
+        "3": "Der Benutzer {{ 0 }} existiert nicht.",
+        "5": "Das Produkt mit der Nummer {{ 0 }} existiert nicht.",
+        "6": "Von {{ 0 }} ist nicht genug auf Lager.",
+        "7": "Der Warenkorb existiert nicht.",
+        "8": "Das Produkt mit der Nummer {{ 0 }} ist nicht im Warenkorb.",
+        "9": "Der Warenkorb ist leer.",
+        "10": "Bestellungen sind derzeit nicht möglich.",
+        "11": "Die Bewertung ist ungültig. Wähle eine Bewertung von 0 bis 5.",
         "1001": "Produkt {{ 0 }} ist im Lager {{ 1 }} nicht verfügbar.",
         "1002": "Produkt {{ 0 }} ist bereits vorhanden.",
         "1003": "Dieses Produkt existiert nicht.",
@@ -45,7 +55,13 @@
         "paymentMethods": "Zahlungsarten: Visa, Mastercard, PayPal",
         "backToTop": "Nach oben"
     },
+    "pagination": {
+        "label": "Seiten",
+        "previous": "Vorherige Seite",
+        "next": "Nächste Seite"
+    },
     "products": {
+        "priceWithVat": "Preis inkl. MwSt.",
         "inStock": "Auf Lager",
         "outOfStock": "Nicht auf Lager",
         "addToCart": "In den Warenkorb",

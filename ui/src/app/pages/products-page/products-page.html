@@ -24,10 +24,10 @@
   <label for="sort" class="w-22 shrink-0 text-sm font-semibold text-muted">{{ 'products.sort' | translate }}</label>
   <div class="relative">
     <select id="sort" (change)="onSortChange($event)"
-            class="cursor-pointer appearance-none rounded-full border border-card-border bg-card py-1.5 pl-4 pr-9 text-sm font-semibold text-fg transition hover:border-action focus-visible:outline-2 focus-visible:outline-fg">
-      @for (option of sortOptions; track option.value) {
-        <option [value]="option.value">{{ option.label | translate }}</option>
-      }
+            class="cursor-pointer appearance-none rounded-full border border-pill-border bg-card py-1.5 pl-4 pr-9 text-sm font-semibold text-fg transition hover:border-pill-border-hover focus-visible:outline-2 focus-visible:outline-fg">      
+            @for (option of sortOptions; track option.value) {
+                <option [value]="option.value">{{ option.label | translate }}</option>
+            }
     </select>
     <i class="ti ti-chevron-down pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true"></i>
   </div>
@@ -48,3 +48,4 @@
     }
   }
 </div>
+<app-pagination [totalPages]="totalPages()" [page]="page()" (pageChange)="onPageChange($event)" />

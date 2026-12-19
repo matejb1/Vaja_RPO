@@ -24,6 +24,16 @@
         "terms": "Pogoji poslovanja"
     },
     "error": {
+        "1": "Uporabniško ime je obvezno.",
+        "2": "Uporabniško ime ne sme biti prazno.",
+        "3": "Uporabnik {{ 0 }} ne obstaja.",
+        "5": "Izdelek s številko {{ 0 }} ne obstaja.",
+        "6": "Izdelka {{ 0 }} ni dovolj na zalogi.",
+        "7": "Košarica ne obstaja.",
+        "8": "Izdelka s številko {{ 0 }} ni v košarici.",
+        "9": "Košarica je prazna.",
+        "10": "Naročila trenutno ni mogoče oddati.",
+        "11": "Ocena ni veljavna. Izberi oceno od 0 do 5.",
         "1001": "Izdelek {{ 0 }} ni na voljo v skladišču {{ 1 }}.",
         "1002": "Izdelek {{ 0 }} že obstaja.",
         "1003": "Ta izdelek ne obstaja.",
@@ -45,7 +55,13 @@
         "paymentMethods": "Načini plačila: Visa, Mastercard, PayPal",
         "backToTop": "Nazaj na vrh"
     },
+    "pagination": {
+        "label": "Strani",
+        "previous": "Prejšnja stran",
+        "next": "Naslednja stran"
+    },
     "products": {
+        "priceWithVat": "Cena z DDV",
         "inStock": "Na zalogi",
         "outOfStock": "Ni na zalogi",
         "addToCart": "Dodaj v košarico",

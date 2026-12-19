@@ -27,8 +27,10 @@
 
     <!-- price and add to cart -->
     <div class="space-y-2">
-      <p class="font-display text-xl font-extrabold">{{ item().itemPriceVat | localizedNumber }} €</p>
-
+      <p class="flex flex-wrap items-baseline gap-x-2">
+        <span class="text-sm text-fg/80">{{ 'products.priceWithVat' | translate }}:</span>
+        <span class="whitespace-nowrap font-display text-xl font-extrabold">{{ item().itemPriceVat | localizedNumber }} €</span>
+      </p>
       @if (inStock()) {
         <button type="button" (click)="addToCart.emit(item())"
                 class="add-btn border border-action-border mx-auto flex w-[70%] min-w-fit items-center justify-center gap-2 overflow-hidden rounded-full bg-action px-4 py-2.5 text-sm font-semibold text-on-action transition hover:bg-action-hover motion-safe:active:scale-95 focus-visible:outline-2 focus-visible:outline-fg">
