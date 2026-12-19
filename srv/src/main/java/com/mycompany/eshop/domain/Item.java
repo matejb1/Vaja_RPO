@@ -40,6 +40,9 @@ public class Item extends AbstractAuditingEntity<Long> implements Serializable {
     @Column(name = "IMAGE", columnDefinition = "VARBINARY(MAX)")
     private byte[] image;
 
+    @Column(name = "IS_FAVORITE", nullable = false)
+    private boolean favorite = false;
+
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "ID_BRAND")
     private Brand brand;
@@ -119,6 +122,14 @@ public class Item extends AbstractAuditingEntity<Long> implements Serializable {
     public byte[] getImage() { return image;}
 
     public void setImage(byte[] image) { this.image = image; }
+
+    public boolean isFavorite() {
+        return favorite;
+    }
+
+    public void setFavorite(boolean favorite) {
+        this.favorite = favorite;
+    }
 
     public Brand getBrand() {
         return brand;

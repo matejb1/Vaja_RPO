@@ -1,6 +1,8 @@
 package com.mycompany.eshop.service.impl;
 
+import com.mycompany.eshop.dto.ItemDTO;
 import com.mycompany.eshop.dto.ItemDetailDTO;
+import java.util.List;
 import com.mycompany.eshop.exception.BusinessErrorCode;
 import com.mycompany.eshop.exception.RuleViolationException;
 import com.mycompany.eshop.repository.ItemRepository;
@@ -27,5 +29,10 @@ public class ItemServiceImpl implements ItemService {
             .findWithBrandById(id)
             .map(itemMapper::toDetailDto)
             .orElseThrow(() -> new RuleViolationException(BusinessErrorCode.ITEM_NOT_EXISTS, Long.toString(id)));
+    }
+
+    @Override
+    public List<ItemDTO> getFavoriteItems() {
+        return itemRepository.findByFavoriteTrueOrderByIdAsc().stream().map(itemMapper::toDto).toList();
     }
 }

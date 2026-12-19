@@ -12,7 +12,7 @@ import { inject, Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { BASE_PATH_DEFAULT, CLIENT_CONTEXT_TOKEN_DEFAULT } from "../tokens";
 import { HttpParamsBuilder } from "../utils/http-params-builder";
-import { GetItemsParams, RequestOptions, PagedModelItemDTO, GetItemParams, ItemDetailDTO } from "../models";
+import { GetItemsParams, RequestOptions, PagedModelItemDTO, GetItemParams, ItemDetailDTO, ItemDTO } from "../models";
 
 @Injectable({ providedIn: "root" })
 export class ItemResourceService {
@@ -358,6 +358,32 @@ export class ItemResourceService {
     getItem(request: GetItemParams, observe?: 'body' | 'events' | 'response', options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>): Observable<any> {
         const { id } = request;
         const url = `${this.basePath}/api/items/${id}`;
+
+        let headers: HttpHeaders;
+        if (options?.headers instanceof HttpHeaders) {
+            headers = options.headers;
+        } else {
+            headers = new HttpHeaders(options?.headers);
+        }
+        // Advertise the response content type declared in the spec
+        if (!headers.has('Accept')) {
+            headers = headers.set('Accept', 'application/json');
+        }
+
+        return this.httpClient.request('get', url, {
+            observe,
+            headers,
+            reportProgress: options?.reportProgress,
+            withCredentials: options?.withCredentials,
+            context: this.createContextWithClientId(options?.context)
+        });
+    }
+
+    getFavoriteItems(observe?: 'body', options?: RequestOptions<'json'>): Observable<Array<ItemDTO>>;
+    getFavoriteItems(observe?: 'response', options?: RequestOptions<'json'>): Observable<HttpResponse<Array<ItemDTO>>>;
+    getFavoriteItems(observe?: 'events', options?: RequestOptions<'json'>): Observable<HttpEvent<Array<ItemDTO>>>;
+    getFavoriteItems(observe?: 'body' | 'events' | 'response', options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>): Observable<any> {
+        const url = `${this.basePath}/api/items/favorites`;
 
         let headers: HttpHeaders;
         if (options?.headers instanceof HttpHeaders) {

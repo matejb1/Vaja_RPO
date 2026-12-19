@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.http.MediaType;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/items")
@@ -45,6 +46,17 @@ public class ItemResource {
         @ParameterObject @PageableDefault(size = 20, sort = "id") Pageable pageable
     ) {
         return new PagedModel<>(itemQueryService.findByCriteria(criteria, pageable));
+    }
+
+    /**
+     * Izpostavljeni (favorite) itemi, npr. za domačo stran.
+     * <p>
+     * Primer: {@code GET /api/items/favorites}
+     */
+    @GetMapping(value = "/favorites", produces = MediaType.APPLICATION_JSON_VALUE)
+    @ApiResponse(responseCode = "200", description = "Izpostavljeni (favorite) itemi")
+    public ResponseEntity<List<ItemDTO>> getFavoriteItems() {
+        return ResponseEntity.ok(itemService.getFavoriteItems());
     }
 
     /**
