@@ -1,6 +1,13 @@
 import { inject, Service } from "@angular/core";
 import { StoreService } from "./store.service";
-import { OrderStatusResourceService, SessionResourceService, UserResourceService } from "../../api";
+import {
+  BrandResourceService,
+  CategoryResourceService,
+  OrderStatusResourceService,
+  SessionResourceService,
+  SupplierResourceService,
+  UserResourceService,
+} from "../../api";
 import { forkJoin, Observable, of, switchMap, tap } from "rxjs";
 import { KeycloakService } from "./keycloak.service";
 
@@ -11,12 +18,19 @@ export class StartupService {
   private readonly userResource = inject(UserResourceService);
   private readonly orderStatusResource = inject(OrderStatusResourceService);
   private readonly sessionResourceService = inject(SessionResourceService);
+  private readonly brandResource = inject(BrandResourceService);
+  private readonly categoryResource = inject(CategoryResourceService);
+  private readonly supplierResource = inject(SupplierResourceService);
+
   init(): Observable<unknown> {
     // najprej en sam klic, ki nastavi cookie session_key, šele nato ostali (vzporedni) klici
     return this.sessionResourceService.initSession().pipe(
       switchMap(() => forkJoin([
         this.keycloakService.keycloak.authenticated ? this.userResource.syncUser().pipe(tap(u => this.store.setUser(u))) : of(null),
         this.orderStatusResource.getAllOrderStatus().pipe(tap(l => this.store.setOrderStatuses(l))),
+        this.brandResource.getBrandsCodes().pipe(tap(l => this.store.setBrands(l))),
+        this.categoryResource.getAllCategories().pipe(tap(l => this.store.setCategories(l))),
+        this.supplierResource.getAllSuppliers().pipe(tap(l => this.store.setSuppliers(l))),
       ]))
     );
   }

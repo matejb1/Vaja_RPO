@@ -12,7 +12,7 @@ import { inject, Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { BASE_PATH_DEFAULT, CLIENT_CONTEXT_TOKEN_DEFAULT } from "../tokens";
 import { HttpParamsBuilder } from "../utils/http-params-builder";
-import { RequestOptions, CartItemDetailDTO, ConfirmOrderDTO } from "../models";
+import { IncreaseQuantityParams, RequestOptions, CartItemDetailDTO, DecreaseQuantityParams, AddToCartParams, ConfirmOrderParams } from "../models";
 
 @Injectable({ providedIn: "root" })
 export class CartResourceService {
@@ -25,10 +25,11 @@ export class CartResourceService {
         return context.set(this.clientContextToken, 'default');
     }
 
-    increaseQuantity(idItem: number, observe?: 'body', options?: RequestOptions<'blob'>): Observable<CartItemDetailDTO>;
-    increaseQuantity(idItem: number, observe?: 'response', options?: RequestOptions<'blob'>): Observable<HttpResponse<CartItemDetailDTO>>;
-    increaseQuantity(idItem: number, observe?: 'events', options?: RequestOptions<'blob'>): Observable<HttpEvent<CartItemDetailDTO>>;
-    increaseQuantity(idItem: number, observe?: 'body' | 'events' | 'response', options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>): Observable<any> {
+    increaseQuantity(request: IncreaseQuantityParams, observe?: 'body', options?: RequestOptions<'blob'>): Observable<CartItemDetailDTO>;
+    increaseQuantity(request: IncreaseQuantityParams, observe?: 'response', options?: RequestOptions<'blob'>): Observable<HttpResponse<CartItemDetailDTO>>;
+    increaseQuantity(request: IncreaseQuantityParams, observe?: 'events', options?: RequestOptions<'blob'>): Observable<HttpEvent<CartItemDetailDTO>>;
+    increaseQuantity(request: IncreaseQuantityParams, observe?: 'body' | 'events' | 'response', options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>): Observable<any> {
+        const { idItem } = request;
         const url = `${this.basePath}/api/cart/items/${idItem}/increase`;
 
         let headers: HttpHeaders;
@@ -53,10 +54,11 @@ export class CartResourceService {
         });
     }
 
-    decreaseQuantity(idItem: number, observe?: 'body', options?: RequestOptions<'blob'>): Observable<CartItemDetailDTO>;
-    decreaseQuantity(idItem: number, observe?: 'response', options?: RequestOptions<'blob'>): Observable<HttpResponse<CartItemDetailDTO>>;
-    decreaseQuantity(idItem: number, observe?: 'events', options?: RequestOptions<'blob'>): Observable<HttpEvent<CartItemDetailDTO>>;
-    decreaseQuantity(idItem: number, observe?: 'body' | 'events' | 'response', options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>): Observable<any> {
+    decreaseQuantity(request: DecreaseQuantityParams, observe?: 'body', options?: RequestOptions<'blob'>): Observable<CartItemDetailDTO>;
+    decreaseQuantity(request: DecreaseQuantityParams, observe?: 'response', options?: RequestOptions<'blob'>): Observable<HttpResponse<CartItemDetailDTO>>;
+    decreaseQuantity(request: DecreaseQuantityParams, observe?: 'events', options?: RequestOptions<'blob'>): Observable<HttpEvent<CartItemDetailDTO>>;
+    decreaseQuantity(request: DecreaseQuantityParams, observe?: 'body' | 'events' | 'response', options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>): Observable<any> {
+        const { idItem } = request;
         const url = `${this.basePath}/api/cart/items/${idItem}/decrease`;
 
         let headers: HttpHeaders;
@@ -81,10 +83,11 @@ export class CartResourceService {
         });
     }
 
-    addToCart(idItem: number, observe?: 'body', options?: RequestOptions<'blob'>): Observable<CartItemDetailDTO>;
-    addToCart(idItem: number, observe?: 'response', options?: RequestOptions<'blob'>): Observable<HttpResponse<CartItemDetailDTO>>;
-    addToCart(idItem: number, observe?: 'events', options?: RequestOptions<'blob'>): Observable<HttpEvent<CartItemDetailDTO>>;
-    addToCart(idItem: number, observe?: 'body' | 'events' | 'response', options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>): Observable<any> {
+    addToCart(request: AddToCartParams, observe?: 'body', options?: RequestOptions<'blob'>): Observable<CartItemDetailDTO>;
+    addToCart(request: AddToCartParams, observe?: 'response', options?: RequestOptions<'blob'>): Observable<HttpResponse<CartItemDetailDTO>>;
+    addToCart(request: AddToCartParams, observe?: 'events', options?: RequestOptions<'blob'>): Observable<HttpEvent<CartItemDetailDTO>>;
+    addToCart(request: AddToCartParams, observe?: 'body' | 'events' | 'response', options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>): Observable<any> {
+        const { idItem } = request;
         const url = `${this.basePath}/api/cart/items/${idItem}`;
 
         let headers: HttpHeaders;
@@ -109,10 +112,11 @@ export class CartResourceService {
         });
     }
 
-    confirmOrder(confirmOrderDTO: ConfirmOrderDTO, observe?: 'body', options?: RequestOptions<'json'>): Observable<any>;
-    confirmOrder(confirmOrderDTO: ConfirmOrderDTO, observe?: 'response', options?: RequestOptions<'json'>): Observable<HttpResponse<any>>;
-    confirmOrder(confirmOrderDTO: ConfirmOrderDTO, observe?: 'events', options?: RequestOptions<'json'>): Observable<HttpEvent<any>>;
-    confirmOrder(confirmOrderDTO: ConfirmOrderDTO, observe?: 'body' | 'events' | 'response', options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>): Observable<any> {
+    confirmOrder(request: ConfirmOrderParams, observe?: 'body', options?: RequestOptions<'json'>): Observable<any>;
+    confirmOrder(request: ConfirmOrderParams, observe?: 'response', options?: RequestOptions<'json'>): Observable<HttpResponse<any>>;
+    confirmOrder(request: ConfirmOrderParams, observe?: 'events', options?: RequestOptions<'json'>): Observable<HttpEvent<any>>;
+    confirmOrder(request: ConfirmOrderParams, observe?: 'body' | 'events' | 'response', options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>): Observable<any> {
+        const { confirmOrderDTO } = request;
         const url = `${this.basePath}/api/cart/confirm`;
 
         let headers: HttpHeaders;

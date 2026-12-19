@@ -7,7 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
+import org.springframework.http.MediaType;
 import java.util.List;
 
 @PublicEndpoint
@@ -21,7 +21,7 @@ public class BrandResource {
         this.brandRepository = brandRepository;
     }
 
-    @GetMapping("/codes")
+    @GetMapping(value ="/codes", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<List<BrandCodeDTO>> getBrandsCodes() {
         return ResponseEntity.ok(brandRepository.findAllBy());
     }
