@@ -133,6 +133,10 @@ export interface GetItemsParams {
     sort?: Array<string>;
 }
 
+export interface GetItemParams {
+    id: number;
+}
+
 export interface GetDemoFromDBDTOParams {
     id: number;
 }

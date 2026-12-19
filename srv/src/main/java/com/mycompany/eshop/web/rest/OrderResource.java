@@ -7,6 +7,7 @@ import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.data.web.PagedModel;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -21,7 +22,7 @@ public class OrderResource {
         this.orderService = orderService;
     }
 
-    @GetMapping
+    @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     @ApiResponse(responseCode = "200", description = "Pretekla naročila prijavljenega uporabnika s postavkami")
     public PagedModel<OrderDetailDTO> getMyOrders(@ParameterObject @PageableDefault(size = 20) Pageable pageable) {
         return new PagedModel<>(orderService.getMyOrders(pageable));

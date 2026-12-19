@@ -25,9 +25,9 @@ export class OrderResourceService {
         return context.set(this.clientContextToken, 'default');
     }
 
-    getMyOrders(request?: GetMyOrdersParams, observe?: 'body', options?: RequestOptions<'blob'>): Observable<PagedModelOrderDetailDTO>;
-    getMyOrders(request?: GetMyOrdersParams, observe?: 'response', options?: RequestOptions<'blob'>): Observable<HttpResponse<PagedModelOrderDetailDTO>>;
-    getMyOrders(request?: GetMyOrdersParams, observe?: 'events', options?: RequestOptions<'blob'>): Observable<HttpEvent<PagedModelOrderDetailDTO>>;
+    getMyOrders(request?: GetMyOrdersParams, observe?: 'body', options?: RequestOptions<'json'>): Observable<PagedModelOrderDetailDTO>;
+    getMyOrders(request?: GetMyOrdersParams, observe?: 'response', options?: RequestOptions<'json'>): Observable<HttpResponse<PagedModelOrderDetailDTO>>;
+    getMyOrders(request?: GetMyOrdersParams, observe?: 'events', options?: RequestOptions<'json'>): Observable<HttpEvent<PagedModelOrderDetailDTO>>;
     getMyOrders(request?: GetMyOrdersParams, observe?: 'body' | 'events' | 'response', options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>): Observable<any> {
         const { page, size, sort } = request ?? {};
         const url = `${this.basePath}/api/orders`;
@@ -51,14 +51,13 @@ export class OrderResourceService {
         }
         // Advertise the response content type declared in the spec
         if (!headers.has('Accept')) {
-            headers = headers.set('Accept', '*/*');
+            headers = headers.set('Accept', 'application/json');
         }
 
         return this.httpClient.request('get', url, {
             observe,
             headers,
             params,
-            responseType: 'blob',
             reportProgress: options?.reportProgress,
             withCredentials: options?.withCredentials,
             context: this.createContextWithClientId(options?.context)
