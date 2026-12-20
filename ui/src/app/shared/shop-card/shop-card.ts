@@ -1,9 +1,11 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, computed, inject, input, output } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ShopDTO } from '../../api';
 import { LanguageService } from '../../core/services/language.service';
 import { toPngDataUrl } from '../../utils/image-utils';
+import { workingHoursIn } from '../../utils/shop-utils';
 
+// Card with a shop's photo, working hours, contacts and a button that shows it on the map
 @Component({
   selector: 'app-shop-card',
   imports: [TranslatePipe],
@@ -17,12 +19,11 @@ export class ShopCard {
   readonly imageSrc = computed(() => toPngDataUrl(this.shop().image));
 
   // working hours in the currently selected language
-  readonly workingHours = computed(() => {
-    const shop = this.shop();
-    switch (this.languageService.getCurrentLanguage()) {
-      case 'sl': return shop.workingHoursSi;
-      case 'de': return shop.workingHoursDe;
-      default: return shop.workingHoursEn;
-    }
-  });
+  readonly workingHours = computed(() => workingHoursIn(this.shop(), this.languageService.getCurrentLanguage()));
+
+  // phones call the number without spaces
+  readonly phoneLink = computed(() => 'tel:' + (this.shop().phone ?? '').replace(/\s/g, ''));
+
+  // the shops page moves its map to this shop
+  readonly showOnMap = output<void>();
 }

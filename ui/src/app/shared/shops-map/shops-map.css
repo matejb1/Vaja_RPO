@@ -1,0 +1,36 @@
+/* Leaflet draws the markers and popups itself, so these styles are global (ViewEncapsulation.None) */
+.shops-map { font: inherit; }
+
+/* paw in a brown pin, the same colors as the header */
+.shop-marker-pin {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--action-border);
+  border-radius: 50% 50% 50% 0;
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.3);
+  rotate: -45deg;
+  transition: scale 150ms;
+}
+.shop-marker-pin i { rotate: 45deg; font-size: 1.25rem; }
+.shop-marker:hover .shop-marker-pin, .shop-marker:focus-visible .shop-marker-pin { scale: 1.15; }
+.shop-marker:focus-visible { outline: none; }
+.shop-marker:focus-visible .shop-marker-pin { outline: 2px solid var(--fg); outline-offset: 2px; }
+
+/* popup in the colors of the cards */
+.shops-map .leaflet-popup-content-wrapper,
+.shops-map .leaflet-popup-tip { background: var(--card); color: var(--fg); }
+.shops-map .leaflet-popup-content { margin: 12px 16px; font-size: 0.875rem; line-height: 1.4; }
+.shop-popup { display: flex; flex-direction: column; gap: 2px; }
+.shop-popup strong { font-family: var(--font-display); font-size: 1rem; }
+.shop-popup a { color: inherit; font-weight: 600; }
+
+/* darker map in the dark theme */
+[data-theme="dark"] .shops-map .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.85); }
+[data-theme="dark"] .shops-map .leaflet-control-zoom a,
+[data-theme="dark"] .shops-map .leaflet-control-attribution { background: var(--card); color: var(--fg); }
+[data-theme="dark"] .shops-map .leaflet-control-attribution a { color: var(--fg); }
