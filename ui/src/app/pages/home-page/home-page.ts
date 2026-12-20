@@ -1,40 +1,48 @@
-import { Component, inject, OnInit, signal, WritableSignal } from '@angular/core';
-import { DemoDTO, DemoResourceService } from '../../api';
-import { StoreService } from '../../core/services/store.service';
+import { Component, computed, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { catchError, of } from 'rxjs';
+import { ItemResourceService } from '../../api';
 import { LanguageService } from '../../core/services/language.service';
-import { KeycloakService } from '../../core/services/keycloak.service';
-import { LocalizedDatePipe } from '../../utils/pipes/localized-date-pipe';
-import { LocalizedDateTimePipe } from '../../utils/pipes/localized-date-time-pipe';
-import { LocalizedNumberPipe } from '../../utils/pipes/localized-number-pipe';
+import { StoreService } from '../../core/services/store.service';
+import { ProductCarousel } from '../../shared/product-carousel/product-carousel';
+import { getCategoryName } from '../../utils/category-utils';
+
+// icon for each category id, other categories get a paw
+const CATEGORY_ICONS: Record<number, string> = {
+  3: 'ti-plant-2',
+  4: 'ti-cookie',
+  5: 'ti-fence',
+  6: 'ti-bowl',
+  7: 'ti-ball-tennis',
+};
 
 @Component({
-  imports: [TranslatePipe, LocalizedDatePipe, LocalizedDateTimePipe, LocalizedNumberPipe],
+  imports: [TranslatePipe, RouterLink, ProductCarousel],
   selector: 'app-home-page',
   styleUrl: './home-page.css',
   templateUrl: './home-page.html',
 })
-export class HomePage implements OnInit {
-
-  private readonly demoResourceService: DemoResourceService = inject(DemoResourceService);
+export class HomePage {
+  private readonly itemResourceService: ItemResourceService = inject(ItemResourceService);
   private readonly languageService: LanguageService = inject(LanguageService);
-  private readonly keycloakService: KeycloakService = inject(KeycloakService);
+  private readonly store: StoreService = inject(StoreService);
 
-  readonly user = inject(StoreService).user;
+  readonly user = this.store.user;
+  readonly brands = this.store.brands;
 
-  item: WritableSignal<DemoDTO | null> = signal<DemoDTO | null>(null);
+  // undefined while loading, empty when loading fails
+  readonly favorites = toSignal(this.itemResourceService.getFavoriteItems().pipe(catchError(() => of([]))));
 
-  ngOnInit(): void {
-    this.demoResourceService.getDemoDTO().subscribe(data => this.item.set(data));
-    // this.demoResourceService.getDemoFromExtDBDTO(1).subscribe(data => this.item.set(data));
-  }
-
-  changeLanguage(lang: string): void {
-    this.languageService.setLanguage(lang);
-  }
-
-  logout(): void {
-    this.keycloakService.logout();
-  }
-
+  // items belong only to subcategories, so main categories are left out
+  readonly categories = computed(() =>
+    this.store.categories()
+      .filter(category => category.parentId != null)
+      .map(category => ({
+        id: category.id ?? 0,
+        name: getCategoryName(category, this.languageService.getCurrentLanguage()),
+        icon: CATEGORY_ICONS[category.id ?? 0] ?? 'ti-paw',
+      })),
+  );
 }

@@ -1,5 +1,15 @@
 {
-    "home": "Home",
+    "home": {
+        "greeting": "Hi, {{ name }}!",
+        "title": "Everything for your pet",
+        "subtitle": "Food, treats and equipment for small and big paws.",
+        "viewProducts": "View products",
+        "recommended": "Recommended",
+        "previousItems": "Previous products",
+        "nextItems": "Next products",
+        "categories": "Shop by category",
+        "brands": "Our brands"
+    },
     "navigation": {
         "logout": "Log out",
         "home": "Home",

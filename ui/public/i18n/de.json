@@ -1,5 +1,15 @@
 {
-    "home": "Startseite",
+    "home": {
+        "greeting": "Hallo, {{ name }}!",
+        "title": "Alles für dein Haustier",
+        "subtitle": "Futter, Snacks und Zubehör für kleine und große Pfoten.",
+        "viewProducts": "Produkte ansehen",
+        "recommended": "Empfohlen",
+        "previousItems": "Vorherige Produkte",
+        "nextItems": "Nächste Produkte",
+        "categories": "Nach Kategorie einkaufen",
+        "brands": "Unsere Marken"
+    },
     "navigation": {
         "logout": "Abmelden",
         "home": "Startseite",

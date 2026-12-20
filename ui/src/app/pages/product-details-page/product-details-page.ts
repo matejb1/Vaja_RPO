@@ -1,6 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink, UrlTree, Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ItemDetailDTO, ItemResourceService } from '../../api';
 import { LanguageService } from '../../core/services/language.service';
@@ -11,7 +11,7 @@ import { toPngDataUrl } from '../../utils/image-utils';
 import { LocalizedNumberPipe } from '../../utils/pipes/localized-number-pipe';
 
 @Component({
-  imports: [TranslatePipe, RouterLink, LocalizedNumberPipe, AddToCartButton],
+  imports: [TranslatePipe, RouterLink, LocalizedNumberPipe, AddToCartButton],  
   selector: 'app-product-details-page',
   styleUrl: './product-details-page.css',
   templateUrl: './product-details-page.html',
@@ -21,6 +21,9 @@ export class ProductDetailsPage {
   private readonly itemResourceService: ItemResourceService = inject(ItemResourceService);
   private readonly languageService: LanguageService = inject(LanguageService);
   private readonly store: StoreService = inject(StoreService);
+
+  // back to the product list with the same filters, sorting and page
+  readonly backUrl: UrlTree = this.getBackUrl(inject(Router));
 
   readonly item = signal<ItemDetailDTO | null>(null);
   readonly loading = signal<boolean>(true);
@@ -49,5 +52,11 @@ export class ProductDetailsPage {
         },
         error: () => this.loading.set(false),
       });
+  }
+  
+  private getBackUrl(router: Router): UrlTree {
+    const previousUrl = router.currentNavigation()?.previousNavigation?.finalUrl;
+    const cameFromProducts = previousUrl?.toString().split('?')[0] === '/products';
+    return previousUrl && cameFromProducts ? previousUrl : router.createUrlTree(['/products']);
   }
 }

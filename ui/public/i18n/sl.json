@@ -1,5 +1,15 @@
 {
-    "home": "Doma",
+    "home": {
+        "greeting": "Živjo, {{ name }}!",
+        "title": "Vse za tvojega ljubljenčka",
+        "subtitle": "Hrana, priboljški in oprema za male in velike tačke.",
+        "viewProducts": "Poglej izdelke",
+        "recommended": "Priporočamo",
+        "previousItems": "Prejšnji izdelki",
+        "nextItems": "Naslednji izdelki",
+        "categories": "Nakupuj po kategorijah",
+        "brands": "Naše znamke"
+    },
     "navigation": {
         "logout": "Odjava",
         "home": "Domov",

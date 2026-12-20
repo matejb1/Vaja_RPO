@@ -1,0 +1,29 @@
+<section aria-labelledby="carousel-title">
+  <div class="mb-2 flex items-center justify-between gap-4">
+    <h2 id="carousel-title" class="font-display text-2xl font-extrabold">{{ heading() }}</h2>
+
+    <!-- hidden when all cards fit on the screen -->
+    @if (!atStart() || !atEnd()) {
+      <div class="flex shrink-0 gap-2">
+        <button type="button" (click)="scroll(-1)" [disabled]="atStart()" [attr.aria-label]="'home.previousItems' | translate"
+                class="flex size-10 items-center justify-center rounded-full border border-action-border bg-action text-on-action transition enabled:hover:bg-action-hover motion-safe:enabled:hover:scale-105 disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-fg">
+          <i class="ti ti-chevron-left text-xl" aria-hidden="true"></i>
+        </button>
+        <button type="button" (click)="scroll(1)" [disabled]="atEnd()" [attr.aria-label]="'home.nextItems' | translate"
+                class="flex size-10 items-center justify-center rounded-full border border-action-border bg-action text-on-action transition enabled:hover:bg-action-hover motion-safe:enabled:hover:scale-105 disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-fg">
+          <i class="ti ti-chevron-right text-xl" aria-hidden="true"></i>
+        </button>
+      </div>
+    }
+  </div>
+
+  <!-- part of the next card stays visible, so it is clear that there are more -->
+  <ul #track (scroll)="updateArrows()"
+      class="flex snap-x gap-4 overflow-x-auto py-2 [scrollbar-width:none] motion-safe:scroll-smooth">
+    @for (item of items(); track item.id) {
+      <li class="w-[44%] shrink-0 snap-start sm:w-[30%] lg:w-[23%]">
+        <app-product-card [item]="item" />
+      </li>
+    }
+  </ul>
+</section>

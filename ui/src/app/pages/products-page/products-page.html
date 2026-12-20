@@ -2,8 +2,8 @@
 
 <section class="mb-8">
   <div class="flex flex-col items-start gap-3">
-    <app-filter-pills [label]="'products.brands' | translate" [options]="brandOptions()" [(selected)]="selectedBrands" />
-    <app-filter-pills [label]="'products.categories' | translate" [options]="categoryOptions()" [(selected)]="selectedCategories" />
+        <app-filter-pills [label]="'products.brands' | translate" [options]="brandOptions()" [selected]="selectedBrands()" (selectedChange)="onBrandsChange($event)" />
+        <app-filter-pills [label]="'products.categories' | translate" [options]="categoryOptions()" [selected]="selectedCategories()" (selectedChange)="onCategoriesChange($event)" />
   </div>
 
   <!-- the row opens and closes smoothly, so the cards below do not jump -->
@@ -26,7 +26,7 @@
     <select id="sort" (change)="onSortChange($event)"
             class="cursor-pointer appearance-none rounded-full border border-pill-border bg-card py-1.5 pl-4 pr-9 text-sm font-semibold text-fg transition hover:border-pill-border-hover focus-visible:outline-2 focus-visible:outline-fg">      
             @for (option of sortOptions; track option.value) {
-                <option [value]="option.value">{{ option.label | translate }}</option>
+                <option [value]="option.value" [selected]="option.value === selectedSort()">{{ option.label | translate }}</option>
             }
     </select>
     <i class="ti ti-chevron-down pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true"></i>
