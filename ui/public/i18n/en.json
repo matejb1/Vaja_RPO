@@ -78,6 +78,21 @@
         "notFound": "This product cannot be shown.",
         "supplier": "Supplier"
     },
+    "cart": {
+        "title": "Cart",
+        "open": "Open cart",
+        "close": "Close cart",
+        "review": "Review cart",
+        "itemCount": "Number of items in cart: {{ count }}",
+        "totalVat": "Total incl. VAT",
+        "totalNoVat": "Total excl. VAT",
+        "increase": "Increase quantity",
+        "decrease": "Decrease quantity",
+        "remove": "Remove from cart",
+        "empty": "Your cart is empty.",
+        "order": "Order",
+        "back": "Back to shopping"
+    },
     "products": {
         "priceWithVat": "Price incl. VAT",
         "inStock": "In stock",

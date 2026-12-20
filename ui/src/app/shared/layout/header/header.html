@@ -7,7 +7,7 @@
             [attr.aria-expanded]="isMobileMenuOpen()"
             aria-controls="mobile-menu"
             [attr.aria-label]="'navigation.menu' | translate"
-            class="rounded-full p-2 transition hover:bg-white/15 motion-safe:hover:scale-105 focus-visible:outline-2 focus-visible:outline-cream md:hidden">
+            class="rounded-full p-2 transition hover:bg-white/15 motion-safe:hover:scale-105 focus-visible:outline-2 focus-visible:outline-cream lg:hidden">
       <i class="ti menu-icon text-2xl" [class.ti-menu-2]="!isMobileMenuOpen()" [class.ti-x]="isMobileMenuOpen()" [class.menu-icon-open]="isMobileMenuOpen()" aria-hidden="true"></i>    </button>
 
     <!-- logo -->
@@ -22,26 +22,26 @@
     <!-- main menu (hidden on mobile) -->
     <a routerLink="/" routerLinkActive="nav-glass" [routerLinkActiveOptions]="{ exact: true }"
        ariaCurrentWhenActive="page"
-       class="hidden items-center gap-2 rounded-full px-4 py-2 font-semibold transition hover:bg-white/15 motion-safe:hover:scale-105 focus-visible:outline-2 focus-visible:outline-cream md:flex">
+       class="hidden items-center gap-2 rounded-full px-4 py-2 font-semibold transition hover:bg-white/15 motion-safe:hover:scale-105 focus-visible:outline-2 focus-visible:outline-cream lg:flex">
       <i class="ti ti-home text-xl" aria-hidden="true"></i>
       {{ 'navigation.home' | translate }}
     </a>
     <a routerLink="/products" routerLinkActive="nav-glass"
        ariaCurrentWhenActive="page"
-       class="hidden items-center gap-2 rounded-full px-4 py-2 font-semibold transition hover:bg-white/15 motion-safe:hover:scale-105 focus-visible:outline-2 focus-visible:outline-cream md:flex">
+       class="hidden items-center gap-2 rounded-full px-4 py-2 font-semibold transition hover:bg-white/15 motion-safe:hover:scale-105 focus-visible:outline-2 focus-visible:outline-cream lg:flex">
       <i class="ti ti-shopping-bag text-xl" aria-hidden="true"></i>
       {{ 'navigation.products' | translate }}
     </a>
     <a routerLink="/shops" routerLinkActive="nav-glass"
        ariaCurrentWhenActive="page"
-       class="hidden items-center gap-2 rounded-full px-4 py-2 font-semibold transition hover:bg-white/15 motion-safe:hover:scale-105 focus-visible:outline-2 focus-visible:outline-cream md:flex">
+       class="hidden items-center gap-2 rounded-full px-4 py-2 font-semibold transition hover:bg-white/15 motion-safe:hover:scale-105 focus-visible:outline-2 focus-visible:outline-cream lg:flex">
       <i class="ti ti-building-store text-xl" aria-hidden="true"></i>
       {{ 'navigation.shops' | translate }}
     </a>
     @if (isLoggedIn()) {
       <a routerLink="/orders" routerLinkActive="nav-glass"
          ariaCurrentWhenActive="page"
-         class="hidden items-center gap-2 rounded-full px-4 py-2 font-semibold transition hover:bg-white/15 motion-safe:hover:scale-105 focus-visible:outline-2 focus-visible:outline-cream md:flex">
+         class="hidden items-center gap-2 rounded-full px-4 py-2 font-semibold transition hover:bg-white/15 motion-safe:hover:scale-105 focus-visible:outline-2 focus-visible:outline-cream lg:flex">
         <i class="ti ti-package text-xl" aria-hidden="true"></i>
         {{ 'navigation.orders' | translate }}
       </a>
@@ -76,7 +76,7 @@
   <!-- mobile menu panel -->
   @if (isMobileMenuOpen()) {
     <nav id="mobile-menu" [attr.aria-label]="'navigation.mobileMenu' | translate"
-         class="absolute inset-x-0 top-full border-t border-primary-dark bg-primary shadow-lg md:hidden"
+         class="absolute inset-x-0 top-full border-t border-primary-dark bg-primary shadow-lg lg:hidden"
          animate.enter="menu-enter" animate.leave="menu-leave">
       <ul class="mx-auto max-w-7xl space-y-1 px-3 py-3">
         <li>
