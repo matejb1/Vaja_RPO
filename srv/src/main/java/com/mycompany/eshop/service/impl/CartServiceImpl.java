@@ -85,7 +85,8 @@ public class CartServiceImpl implements CartService {
             }
             cartItem = addNewItemToCart(item, cart);
         }
-
+        cart.setExpiresAt(Instant.now().plusSeconds(EXPIRATION_DURATION_SECONDS));
+        cartRepository.save(cart);
         return cartItemMapper.toDetailDto(cartItem);
     }
 
@@ -99,6 +100,8 @@ public class CartServiceImpl implements CartService {
         }
         cartItem.setQuantity(cartItem.getQuantity() + 1);
         cartItem = cartItemRepository.save(cartItem);
+        cart.setExpiresAt(Instant.now().plusSeconds(EXPIRATION_DURATION_SECONDS));
+        cartRepository.save(cart);
 
         return cartItemMapper.toDetailDto(cartItem);
     }
@@ -108,8 +111,16 @@ public class CartServiceImpl implements CartService {
         Cart cart = cartRepository.findBySessionKey(SessionKeyUtils.requireCurrentSessionKey()).orElseThrow(() -> new RuleViolationException(BusinessErrorCode.CART_NOT_EXISTS));
         CartItem cartItem = cartItemRepository.findByCart_IdAndItem_Id(cart.getId(), idItem).orElseThrow(() -> new RuleViolationException(BusinessErrorCode.CART_ITEM_NOT_EXISTS, Long.toString(idItem)));
 
-        if (cartItem.getQuantity() <= 1) {
+        cart.setExpiresAt(Instant.now().plusSeconds(EXPIRATION_DURATION_SECONDS));
+        cartRepository.save(cart);
+
+        if (cartItem.getQuantity() - 1 <= 0) {
             cartItemRepository.delete(cartItem);
+
+            if (cartItemRepository.countByCart_Id(cart.getId()) <= 1) {
+                cartRepository.delete(cart);
+            }
+
             return null;
         }
 
@@ -129,6 +140,8 @@ public class CartServiceImpl implements CartService {
             cartRepository.delete(cart);
             return;
         }
+        cart.setExpiresAt(Instant.now().plusSeconds(EXPIRATION_DURATION_SECONDS));
+        cartRepository.save(cart);
 
         cartItemRepository.delete(cartItem);
     }
