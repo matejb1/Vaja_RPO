@@ -20,6 +20,7 @@ public interface ItemMapper {
     @Mapping(target = "categoryId", source = "category.id")
     @Mapping(target = "supplierId", source = "supplier.id")
     @Mapping(target = "brandLogo", source = "brand.logo")
+    @Mapping(target = "avgRating", ignore = true)
     ItemDetailDTO toDetailDto(Item entity);
 
     @Mapping(target = "brand", ignore = true)

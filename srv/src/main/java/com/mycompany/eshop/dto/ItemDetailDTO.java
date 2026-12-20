@@ -5,6 +5,15 @@ package com.mycompany.eshop.dto;
  */
 public class ItemDetailDTO extends ItemDTO {
     private byte[] brandLogo;
+    private Double avgRating;
+
+    public Double getAvgRating() {
+        return avgRating;
+    }
+
+    public void setAvgRating(Double avgRating) {
+        this.avgRating = avgRating;
+    }
 
     public byte[] getBrandLogo() {
         return brandLogo;

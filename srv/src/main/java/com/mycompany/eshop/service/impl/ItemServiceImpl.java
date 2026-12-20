@@ -6,6 +6,7 @@ import java.util.List;
 import com.mycompany.eshop.exception.BusinessErrorCode;
 import com.mycompany.eshop.exception.RuleViolationException;
 import com.mycompany.eshop.repository.ItemRepository;
+import com.mycompany.eshop.repository.ReviewRepository;
 import com.mycompany.eshop.service.ItemService;
 import com.mycompany.eshop.service.mapper.ItemMapper;
 import org.springframework.stereotype.Service;
@@ -17,18 +18,22 @@ public class ItemServiceImpl implements ItemService {
 
     private final ItemRepository itemRepository;
     private final ItemMapper itemMapper;
+    private final ReviewRepository reviewRepository;
 
-    ItemServiceImpl(ItemRepository itemRepository, ItemMapper itemMapper) {
+    ItemServiceImpl(ItemRepository itemRepository, ItemMapper itemMapper, ReviewRepository reviewRepository) {
         this.itemRepository = itemRepository;
         this.itemMapper = itemMapper;
+        this.reviewRepository = reviewRepository;
     }
 
     @Override
     public ItemDetailDTO getItemDetail(long id) {
-        return itemRepository
+        ItemDetailDTO dto = itemRepository
             .findWithBrandById(id)
             .map(itemMapper::toDetailDto)
             .orElseThrow(() -> new RuleViolationException(BusinessErrorCode.ITEM_NOT_EXISTS, Long.toString(id)));
+        dto.setAvgRating(reviewRepository.findAverageRatingByItemId(id));
+        return dto;
     }
 
     @Override
