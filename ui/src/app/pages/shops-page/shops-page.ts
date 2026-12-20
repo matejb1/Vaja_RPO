@@ -1,11 +1,21 @@
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router'; 
+import { Component, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { ShopDTO, ShopResourceService } from '../../api';
+import { ShopCard } from '../../shared/shop-card/shop-card';
 
 @Component({
-  imports: [RouterLink, TranslatePipe],
+  imports: [RouterLink, TranslatePipe, ShopCard],
   selector: 'app-shops-page',
   styleUrl: './shops-page.css',
   templateUrl: './shops-page.html',
 })
-export class ShopsPage {}
+export class ShopsPage {
+  private readonly shopResourceService = inject(ShopResourceService);
+
+  readonly shops = signal<ShopDTO[]>([]);
+
+  constructor() {
+    this.shopResourceService.getAllShops().subscribe(shops => this.shops.set(shops));
+  }
+}

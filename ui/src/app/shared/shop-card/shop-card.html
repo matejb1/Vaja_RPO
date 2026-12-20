@@ -1,0 +1,18 @@
+<article class="flex h-full flex-col overflow-hidden rounded-2xl border border-card-border bg-card shadow-sm">
+  <div class="aspect-video overflow-hidden bg-white">
+    @if (imageSrc()) {
+      <img [src]="imageSrc()" [alt]="shop().name" loading="lazy"
+           class="h-full w-full object-cover">
+    } @else {
+      <div class="flex h-full items-center justify-center text-muted">
+        <i class="ti ti-building-store text-5xl" aria-hidden="true"></i>
+      </div>
+    }
+  </div>
+  <div class="flex flex-1 flex-col gap-2 p-4">
+    <h2 class="font-display text-lg font-bold leading-snug">{{ shop().name }}</h2>
+    <p class="flex items-center gap-2 text-sm"><i class="ti ti-phone" aria-hidden="true"></i> {{ shop().phone }}</p>
+    <p class="flex items-center gap-2 text-sm"><i class="ti ti-user" aria-hidden="true"></i> {{ shop().managerName }}</p>
+    <p class="flex items-start gap-2 text-sm"><i class="ti ti-clock mt-0.5" aria-hidden="true"></i> <span class="whitespace-pre-line">{{ workingHours() }}</span></p>
+  </div>
+</article>
