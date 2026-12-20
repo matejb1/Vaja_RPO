@@ -134,16 +134,14 @@ public class CartServiceImpl implements CartService {
         Cart cart = cartRepository.findBySessionKey(SessionKeyUtils.requireCurrentSessionKey()).orElseThrow(() -> new RuleViolationException(BusinessErrorCode.CART_NOT_EXISTS));
         CartItem cartItem = cartItemRepository.findByCart_IdAndItem_Id(cart.getId(), idItem).orElseThrow(() -> new RuleViolationException(BusinessErrorCode.CART_ITEM_NOT_EXISTS, Long.toString(idItem)));
 
-        if (cartItemRepository.countByCart_Id(cart.getId()) <= 1) {
+        cartItemRepository.delete(cartItem);
+        if (cartItemRepository.countByCart_Id(cart.getId()) == 0) {
             // zadnji item v košarici -> pobrišemo celo košarico (isto kot cancelOrder)
-            cartItemRepository.deleteAllByCartId(cart.getId());
             cartRepository.delete(cart);
             return;
         }
         cart.setExpiresAt(Instant.now().plusSeconds(EXPIRATION_DURATION_SECONDS));
         cartRepository.save(cart);
-
-        cartItemRepository.delete(cartItem);
     }
 
     @Override
