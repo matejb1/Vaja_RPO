@@ -26,7 +26,7 @@ public class OrderStatusResource {
         this.orderStatusService = orderStatusService;
     }
 
-    @GetMapping
+    @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     @ApiResponse(responseCode = "200", description = "Get all order statuses", content = {
         @Content(array = @ArraySchema(schema= @Schema(implementation = OrderStatusDTO.class, description = "List of all order statuses")),
         mediaType = MediaType.APPLICATION_JSON_VALUE)

@@ -22,7 +22,7 @@ public class UserResource {
         this.userService = userService;
     }
 
-    @GetMapping(path = "/sync-user")
+    @GetMapping(path = "/sync-user", produces = MediaType.APPLICATION_JSON_VALUE)
     @ApiResponse(responseCode = "200", description = "Sync keycloak user to our db", content = {
         @Content( schema= @Schema(implementation = UserDTO.class, description = "User DTO"), mediaType =  MediaType.APPLICATION_JSON_VALUE )
     })

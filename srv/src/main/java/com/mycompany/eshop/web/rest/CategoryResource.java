@@ -26,7 +26,7 @@ public class CategoryResource {
         this.categoryService = categoryService;
     }
 
-    @GetMapping
+    @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     @ApiResponse(responseCode = "200", description = "Get all categories (flat list, tree is built on client via parentId)", content = {
         @Content(array = @ArraySchema(schema = @Schema(implementation = CategoryDTO.class, description = "List of all categories")),
         mediaType = MediaType.APPLICATION_JSON_VALUE)

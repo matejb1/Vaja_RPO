@@ -31,7 +31,7 @@ public class CartResource {
         this.cartService = cartService;
     }
 
-    @GetMapping
+    @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     @ApiResponse(responseCode = "200", description = "Get items in current cart", content = {
         @Content(array = @ArraySchema(schema = @Schema(implementation = CartItemDetailDTO.class)),
             mediaType = MediaType.APPLICATION_JSON_VALUE)
@@ -40,19 +40,19 @@ public class CartResource {
         return ResponseEntity.ok(cartService.getCurrentCartItems());
     }
 
-    @PostMapping("/items/{idItem}")
+    @PostMapping(value = "/items/{idItem}", produces = MediaType.APPLICATION_JSON_VALUE)
     @ApiResponse(responseCode = "200", description = "Add item to cart (or increase quantity if already in cart)")
     public ResponseEntity<CartItemDetailDTO> addToCart(@PathVariable("idItem") long idItem) {
         return ResponseEntity.ok(cartService.addToCart(idItem));
     }
 
-    @PutMapping("/items/{idItem}/increase")
+    @PutMapping(value = "/items/{idItem}/increase", produces = MediaType.APPLICATION_JSON_VALUE)
     @ApiResponse(responseCode = "200", description = "Increase quantity of item in cart")
     public ResponseEntity<CartItemDetailDTO> increaseQuantity(@PathVariable("idItem") long idItem) {
         return ResponseEntity.ok(cartService.increaseQuantity(idItem));
     }
 
-    @PutMapping("/items/{idItem}/decrease")
+    @PutMapping(value = "/items/{idItem}/decrease", produces = MediaType.APPLICATION_JSON_VALUE)
     @ApiResponse(responseCode = "200", description = "Decrease quantity of item in cart")
     @ApiResponse(responseCode = "204", description = "Item was removed from cart")
     public ResponseEntity<CartItemDetailDTO> decreaseQuantity(@PathVariable("idItem") long idItem) {
@@ -60,7 +60,7 @@ public class CartResource {
         return result == null ? ResponseEntity.noContent().build() : ResponseEntity.ok(result);
     }
 
-    @PostMapping("/confirm")
+    @PostMapping(value = "/confirm", consumes = MediaType.APPLICATION_JSON_VALUE)
     @ApiResponse(responseCode = "204", description = "Confirm order from current cart")
     public ResponseEntity<Void> confirmOrder(@RequestBody ConfirmOrderDTO confirmOrderDTO) {
         cartService.confirmOrder(confirmOrderDTO);

@@ -23,7 +23,7 @@ public class DemoResource {
         this.demoService = demoService;
     }
 
-    @GetMapping(path = "/test")
+    @GetMapping(path = "/test", produces = MediaType.APPLICATION_JSON_VALUE)
     @ApiResponse(responseCode = "200",
         description = "Test endpoint",
         content = {
@@ -37,7 +37,7 @@ public class DemoResource {
     }
 
 
-    @GetMapping(path = "/testdb/{id}")
+    @GetMapping(path = "/testdb/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     @ApiResponse(responseCode = "200",
         description = "Test endpoint fetch from db",
         content = {
@@ -50,7 +50,7 @@ public class DemoResource {
         return this.demoService.getDemoFromDBDTO(id);
     }
 
-    @GetMapping(path = "/ext/{id}")
+    @GetMapping(path = "/ext/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     @ApiResponse(responseCode = "200",
         description = "Test endpoint fetch from db fail",
         content = {

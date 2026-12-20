@@ -25,9 +25,9 @@ export class CartResourceService {
         return context.set(this.clientContextToken, 'default');
     }
 
-    increaseQuantity(request: IncreaseQuantityParams, observe?: 'body', options?: RequestOptions<'blob'>): Observable<CartItemDetailDTO>;
-    increaseQuantity(request: IncreaseQuantityParams, observe?: 'response', options?: RequestOptions<'blob'>): Observable<HttpResponse<CartItemDetailDTO>>;
-    increaseQuantity(request: IncreaseQuantityParams, observe?: 'events', options?: RequestOptions<'blob'>): Observable<HttpEvent<CartItemDetailDTO>>;
+    increaseQuantity(request: IncreaseQuantityParams, observe?: 'body', options?: RequestOptions<'json'>): Observable<CartItemDetailDTO>;
+    increaseQuantity(request: IncreaseQuantityParams, observe?: 'response', options?: RequestOptions<'json'>): Observable<HttpResponse<CartItemDetailDTO>>;
+    increaseQuantity(request: IncreaseQuantityParams, observe?: 'events', options?: RequestOptions<'json'>): Observable<HttpEvent<CartItemDetailDTO>>;
     increaseQuantity(request: IncreaseQuantityParams, observe?: 'body' | 'events' | 'response', options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>): Observable<any> {
         const { idItem } = request;
         const url = `${this.basePath}/api/cart/items/${idItem}/increase`;
@@ -40,23 +40,22 @@ export class CartResourceService {
         }
         // Advertise the response content type declared in the spec
         if (!headers.has('Accept')) {
-            headers = headers.set('Accept', '*/*');
+            headers = headers.set('Accept', 'application/json');
         }
 
         return this.httpClient.request('put', url, {
             body: null,
             observe,
             headers,
-            responseType: 'blob',
             reportProgress: options?.reportProgress,
             withCredentials: options?.withCredentials,
             context: this.createContextWithClientId(options?.context)
         });
     }
 
-    decreaseQuantity(request: DecreaseQuantityParams, observe?: 'body', options?: RequestOptions<'blob'>): Observable<CartItemDetailDTO>;
-    decreaseQuantity(request: DecreaseQuantityParams, observe?: 'response', options?: RequestOptions<'blob'>): Observable<HttpResponse<CartItemDetailDTO>>;
-    decreaseQuantity(request: DecreaseQuantityParams, observe?: 'events', options?: RequestOptions<'blob'>): Observable<HttpEvent<CartItemDetailDTO>>;
+    decreaseQuantity(request: DecreaseQuantityParams, observe?: 'body', options?: RequestOptions<'json'>): Observable<CartItemDetailDTO>;
+    decreaseQuantity(request: DecreaseQuantityParams, observe?: 'response', options?: RequestOptions<'json'>): Observable<HttpResponse<CartItemDetailDTO>>;
+    decreaseQuantity(request: DecreaseQuantityParams, observe?: 'events', options?: RequestOptions<'json'>): Observable<HttpEvent<CartItemDetailDTO>>;
     decreaseQuantity(request: DecreaseQuantityParams, observe?: 'body' | 'events' | 'response', options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>): Observable<any> {
         const { idItem } = request;
         const url = `${this.basePath}/api/cart/items/${idItem}/decrease`;
@@ -69,23 +68,22 @@ export class CartResourceService {
         }
         // Advertise the response content type declared in the spec
         if (!headers.has('Accept')) {
-            headers = headers.set('Accept', '*/*');
+            headers = headers.set('Accept', 'application/json');
         }
 
         return this.httpClient.request('put', url, {
             body: null,
             observe,
             headers,
-            responseType: 'blob',
             reportProgress: options?.reportProgress,
             withCredentials: options?.withCredentials,
             context: this.createContextWithClientId(options?.context)
         });
     }
 
-    addToCart(request: AddToCartParams, observe?: 'body', options?: RequestOptions<'blob'>): Observable<CartItemDetailDTO>;
-    addToCart(request: AddToCartParams, observe?: 'response', options?: RequestOptions<'blob'>): Observable<HttpResponse<CartItemDetailDTO>>;
-    addToCart(request: AddToCartParams, observe?: 'events', options?: RequestOptions<'blob'>): Observable<HttpEvent<CartItemDetailDTO>>;
+    addToCart(request: AddToCartParams, observe?: 'body', options?: RequestOptions<'json'>): Observable<CartItemDetailDTO>;
+    addToCart(request: AddToCartParams, observe?: 'response', options?: RequestOptions<'json'>): Observable<HttpResponse<CartItemDetailDTO>>;
+    addToCart(request: AddToCartParams, observe?: 'events', options?: RequestOptions<'json'>): Observable<HttpEvent<CartItemDetailDTO>>;
     addToCart(request: AddToCartParams, observe?: 'body' | 'events' | 'response', options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>): Observable<any> {
         const { idItem } = request;
         const url = `${this.basePath}/api/cart/items/${idItem}`;
@@ -98,14 +96,13 @@ export class CartResourceService {
         }
         // Advertise the response content type declared in the spec
         if (!headers.has('Accept')) {
-            headers = headers.set('Accept', '*/*');
+            headers = headers.set('Accept', 'application/json');
         }
 
         return this.httpClient.request('post', url, {
             body: null,
             observe,
             headers,
-            responseType: 'blob',
             reportProgress: options?.reportProgress,
             withCredentials: options?.withCredentials,
             context: this.createContextWithClientId(options?.context)

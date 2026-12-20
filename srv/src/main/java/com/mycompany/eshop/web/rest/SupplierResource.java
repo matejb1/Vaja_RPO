@@ -26,7 +26,7 @@ public class SupplierResource {
         this.supplierService = supplierService;
     }
 
-    @GetMapping
+    @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     @ApiResponse(responseCode = "200", description = "Get all suppliers", content = {
         @Content(array = @ArraySchema(schema = @Schema(implementation = SupplierDTO.class, description = "List of all suppliers")),
         mediaType = MediaType.APPLICATION_JSON_VALUE)
