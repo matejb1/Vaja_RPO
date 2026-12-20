@@ -31,13 +31,12 @@
 
     <!-- price and add to cart -->
     <div class="space-y-2">
-      <p class="flex flex-wrap items-baseline gap-x-2">
+      <p class="flex flex-col md:flex-row md:flex-wrap md:items-baseline md:gap-x-2">
         <span class="text-sm text-fg/80">{{ 'products.priceWithVat' | translate }}:</span>
         <span class="whitespace-nowrap font-display text-xl font-extrabold">{{ item().itemPriceVat | localizedNumber }} €</span>
       </p>
       @if (inStock()) {
-        <app-add-to-cart-button class="relative z-10 mx-auto block w-[70%] min-w-fit" (clicked)="addToCart.emit(item())" />
-      }
+        <app-add-to-cart-button class="relative z-10 mx-auto block w-[70%] min-w-fit" [itemId]="item().id ?? 0" />      }
     </div>
   </div>
 </article>

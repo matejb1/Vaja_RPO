@@ -78,6 +78,21 @@
         "notFound": "Dieses Produkt kann nicht angezeigt werden.",
         "supplier": "Lieferant"
     },
+    "cart": {
+        "title": "Warenkorb",
+        "open": "Warenkorb öffnen",
+        "close": "Warenkorb schließen",
+        "review": "Warenkorb ansehen",
+        "itemCount": "Anzahl der Artikel im Warenkorb: {{ count }}",
+        "totalVat": "Gesamt inkl. MwSt.",
+        "totalNoVat": "Gesamt exkl. MwSt.",
+        "increase": "Menge erhöhen",
+        "decrease": "Menge verringern",
+        "remove": "Aus dem Warenkorb entfernen",
+        "empty": "Ihr Warenkorb ist leer.",
+        "order": "Bestellung aufgeben",
+        "back": "Zurück zum Einkauf"
+    },
     "products": {
         "priceWithVat": "Preis inkl. MwSt.",
         "inStock": "Auf Lager",

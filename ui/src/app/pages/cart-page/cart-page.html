@@ -1,0 +1,49 @@
+<div class="mx-auto max-w-3xl">
+  <button type="button" (click)="goBack()"
+          class="group mb-6 inline-flex cursor-pointer items-center gap-2.5 rounded-full text-base font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg">
+    <span class="flex size-9 items-center justify-center rounded-full border border-primary bg-primary text-on-primary transition group-hover:bg-primary-dark motion-safe:group-hover:-translate-x-1 dark:border-pill-border-hover">
+      <i class="ti ti-arrow-left text-lg" aria-hidden="true"></i>
+    </span>
+    {{ 'cart.back' | translate }}
+  </button>
+  <h1 class="mb-6 font-display text-3xl font-extrabold">{{ 'cart.title' | translate }}</h1>
+
+  @if (!loaded()) {
+    <div class="h-48 rounded-2xl bg-card motion-safe:animate-pulse" aria-hidden="true"></div>
+  } @else if (items().length > 0) {
+    <div class="rounded-2xl border border-card-border bg-card px-6 py-3">
+      <ul class="divide-y divide-card-border">
+        @for (item of items(); track item.itemId) {
+          <li class="py-4"><app-cart-line [item]="item" [detailed]="true" /></li>
+        }
+      </ul>
+      <div class="border-t border-card-border py-4">
+        <p class="flex justify-between gap-4 text-muted">
+          <span>{{ 'cart.totalNoVat' | translate }}</span>
+          <span class="whitespace-nowrap">{{ totalNoVat() | localizedNumber }} €</span>
+        </p>
+        <p class="mt-1 flex items-baseline justify-between gap-4 text-lg font-bold">
+          <span>{{ 'cart.totalVat' | translate }}</span>
+          <span class="whitespace-nowrap font-display text-2xl font-extrabold">{{ totalVat() | localizedNumber }} €</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-6 flex justify-center sm:justify-end">
+      <button type="button"
+              class="cursor-pointer rounded-full border border-action-border bg-action px-6 py-2.5 text-base. font-semibold text-on-action transition hover:bg-action-hover motion-safe:active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg">        
+              {{ 'cart.order' | translate }}
+      </button>
+    </div>
+
+  } @else {
+    <div class="flex flex-col items-center gap-5 rounded-2xl border border-card-border bg-card p-10 text-center">
+      <i class="ti ti-shopping-cart text-6xl text-pill-border" aria-hidden="true"></i>
+      <p class="text-lg">{{ 'cart.empty' | translate }}</p>
+      <a routerLink="/products"
+         class="rounded-full border border-action-border bg-action px-6 py-3 font-semibold text-on-action transition hover:bg-action-hover motion-safe:active:scale-95 focus-visible:outline-2 focus-visible:outline-fg">
+        {{ 'home.viewProducts' | translate }}
+      </a>
+    </div>
+  }
+</div>

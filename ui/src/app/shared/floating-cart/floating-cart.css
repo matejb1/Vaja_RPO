@@ -1,0 +1,45 @@
+/* own layer, so the cart stays in place while pages change */
+.floating-cart { view-transition-name: floating-cart; }
+
+/* same color as the border of the add to cart buttons */
+.cart-border { border: 2px solid var(--action-border); }
+:host-context([data-theme="dark"]) .cart-border { border-color: var(--action); }
+
+/* no scrollbar, faded edges show that the list continues */
+.cart-list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to bottom, transparent, black 12px, black calc(100% - 24px), transparent);
+}
+
+.cart-panel { animation: cart-open 250ms cubic-bezier(0.22, 1, 0.36, 1); transform-origin: top right; }
+.count-enter { animation: count-bounce 350ms ease-out; }
+
+/* a kibble flies over the page into the cart, its path is set in the component */
+.kibble {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 6;
+  width: 40px;
+  height: 40px;
+  overflow: visible;
+  pointer-events: none;
+  offset-rotate: 0deg;
+  animation: kibble-fly 800ms cubic-bezier(0.45, 0, 0.55, 1) both;
+}
+.kibble path { fill: #D9A066; stroke: #6B4226; stroke-width: 1.5; }
+.kibble circle { fill: #8F5E36; }
+
+@keyframes kibble-fly {
+  from { offset-distance: 0%; transform: rotate(0deg) scale(1.2); }
+  80% { opacity: 1; }
+  to { offset-distance: 100%; transform: rotate(540deg) scale(0.4); opacity: 0.6; }
+}
+@keyframes cart-open { from { opacity: 0; transform: scale(0.85); } }
+@keyframes count-bounce { 40% { transform: scale(1.5); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cart-panel, .count-enter { animation: none; }
+}

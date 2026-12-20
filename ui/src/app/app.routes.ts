@@ -23,6 +23,10 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/contact-page/contact-page').then(m => m.ContactPage),
     },
     {
+        path: 'cart',
+        loadComponent: () => import('./pages/cart-page/cart-page').then(m => m.CartPage),
+    },    
+    {
         path: 'shops/:shopId/notifications',
         loadComponent: () => import('./pages/notifications-page/notifications-page').then(m => m.NotificationsPage),
     },

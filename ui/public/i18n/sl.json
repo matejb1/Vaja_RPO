@@ -78,6 +78,21 @@
         "notFound": "Tega izdelka ni mogoče prikazati.",
         "supplier": "Dobavitelj"
     },
+    "cart": {
+        "title": "Košarica",
+        "open": "Odpri košarico",
+        "close": "Zapri košarico",
+        "review": "Pregled košarice",
+        "itemCount": "Število izdelkov v košarici: {{ count }}",
+        "totalVat": "Skupaj z DDV",
+        "totalNoVat": "Skupaj brez DDV",
+        "increase": "Povečaj količino",
+        "decrease": "Zmanjšaj količino",
+        "remove": "Odstrani iz košarice",
+        "empty": "Tvoja košarica je prazna.",
+        "order": "Naroči",
+        "back": "Nazaj na nakupovanje"
+    },
     "products": {
         "priceWithVat": "Cena z DDV",
         "inStock": "Na zalogi",
