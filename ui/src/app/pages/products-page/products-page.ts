@@ -1,5 +1,6 @@
-import { Component, computed, inject, signal, linkedSignal } from '@angular/core';
-import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
+import { Component, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Params, Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { catchError, of, switchMap, tap } from 'rxjs';
 import { ItemDTO, ItemResourceService } from '../../api';
@@ -10,7 +11,7 @@ import { ProductCard } from '../../shared/product-card/product-card';
 import { Pagination } from '../../shared/pagination/pagination';
 import { getCategoryName } from '../../utils/category-utils';
 
-// 12 fills whole rows with 2, 3 or 4 columns ne glede na velikost zaslona
+// 12 fills whole rows with 2, 3 or 4 columns on every screen size
 const PAGE_SIZE = 12;
 // value is sent to the backend, label is a translation key
 const SORT_OPTIONS = [
@@ -31,13 +32,18 @@ export class ProductsPage {
   private readonly itemResourceService: ItemResourceService = inject(ItemResourceService);
   private readonly languageService: LanguageService = inject(LanguageService);
   private readonly store: StoreService = inject(StoreService);
+  private readonly route: ActivatedRoute = inject(ActivatedRoute);
+  private readonly router: Router = inject(Router);
 
   readonly items = signal<ItemDTO[]>([]);
   readonly loading = signal<boolean>(true);
   readonly refreshing = signal<boolean>(false);
 
-  readonly selectedBrands = signal<number[]>([]);
-  readonly selectedCategories = signal<number[]>([]);
+  // filters, sorting and page are kept in the URL, e.g. /products?brand=1&category=3&sort=title,asc&page=2
+  private readonly urlParams = toSignal(this.route.queryParamMap, { initialValue: this.route.snapshot.queryParamMap });
+
+  readonly selectedBrands = computed(() => this.idsFromUrl('brand'));
+  readonly selectedCategories = computed(() => this.idsFromUrl('category'));
   readonly hasFilters = computed(() => this.selectedBrands().length > 0 || this.selectedCategories().length > 0);
 
   readonly brandOptions = computed<FilterOption[]>(() =>
@@ -48,10 +54,14 @@ export class ProductsPage {
   readonly categoryOptions = computed<FilterOption[]>(() =>
     this.store.categories()
       .filter(category => category.parentId != null)
-      .map(category => ({ id: category.id ?? 0, label: getCategoryName(category, this.languageService.getCurrentLanguage()) })),  );
+      .map(category => ({ id: category.id ?? 0, label: getCategoryName(category, this.languageService.getCurrentLanguage()) })),
+  );
 
   readonly sortOptions = SORT_OPTIONS;
-  readonly selectedSort = signal<string>('');
+  readonly selectedSort = computed(() => {
+    const sort = this.urlParams().get('sort') ?? '';
+    return SORT_OPTIONS.some(option => option.value === sort) ? sort : '';
+  });
 
   private readonly filters = computed(() => ({
     brandIdIn: this.selectedBrands(),
@@ -61,8 +71,11 @@ export class ProductsPage {
   }));
 
   readonly totalPages = signal<number>(0);
-  // goes back to the first page whenever filters or sorting change
-  readonly page = linkedSignal({ source: this.filters, computation: () => 0 });
+  // the URL starts with page 1, the backend with page 0
+  readonly page = computed(() => {
+    const page = Number(this.urlParams().get('page'));
+    return Number.isInteger(page) && page > 1 ? page - 1 : 0;
+  });
 
   private readonly request = computed(() => ({ ...this.filters(), page: this.page(), size: PAGE_SIZE }));
 
@@ -82,19 +95,40 @@ export class ProductsPage {
       });
   }
 
+  private idsFromUrl(name: string): number[] {
+    return this.urlParams().getAll(name).map(Number).filter(id => Number.isInteger(id) && id > 0);
+  }
+
+  // changes only the given values in the URL, null removes a value
+  private updateUrl(queryParams: Params): void {
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams,
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+      scroll: 'manual',
+    });
+  }
+
+  // a new filter or sorting always starts on the first page
+  onBrandsChange(brand: number[]): void {
+    this.updateUrl({ brand, page: null });
+  }
+
+  onCategoriesChange(category: number[]): void {
+    this.updateUrl({ category, page: null });
+  }
+
   onPageChange(page: number): void {
-    this.page.set(page);
+    this.updateUrl({ page: page > 0 ? page + 1 : null });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   onSortChange(event: Event): void {
-    this.selectedSort.set((event.target as HTMLSelectElement).value);
+    this.updateUrl({ sort: (event.target as HTMLSelectElement).value || null, page: null });
   }
-  
+
   clearFilters(): void {
-    this.selectedBrands.set([]);
-    this.selectedCategories.set([]);
+    this.updateUrl({ brand: null, category: null, page: null });
   }
-
-
 }

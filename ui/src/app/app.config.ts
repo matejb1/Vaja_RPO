@@ -1,5 +1,5 @@
 import { ApplicationConfig, inject, provideAppInitializer, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter, withViewTransitions, withInMemoryScrolling } from '@angular/router';
+import { provideRouter, withPreloading, PreloadAllModules, withViewTransitions, withInMemoryScrolling, isActive, Router, ViewTransitionInfo } from '@angular/router';
 import { routes } from './app.routes';
 import { provideDefaultClient } from './api';
 import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptors } from '@angular/common/http';
@@ -22,11 +22,20 @@ registerLocaleData(localeSl);
 registerLocaleData(localeDe);
 
 const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// changing filters only changes the URL of the same page, so the page animation is not needed
+const skipForSamePage = ({ transition }: ViewTransitionInfo) => {
+  const router = inject(Router);
+  const targetUrl = router.currentNavigation()?.finalUrl;
+  if (targetUrl && isActive(targetUrl, router, { paths: 'exact', matrixParams: 'exact', fragment: 'ignored', queryParams: 'ignored' })()) {
+    transition.skipTransition();
+  }
+};
+
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes, withViewTransitions(), withInMemoryScrolling({ scrollPositionRestoration: 'top' })),
+    provideRouter(routes, withViewTransitions({ onViewTransitionCreated: skipForSamePage }), withPreloading(PreloadAllModules), withInMemoryScrolling({ scrollPositionRestoration: 'top' })),
     provideDefaultClient({
       basePath: environment.apiUrl,
     }),
