@@ -1,10 +1,16 @@
-<h1>{{ 'navigation.shops' | translate }}</h1>
-<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-  @for (shop of shops(); track shop.id) {
-    <app-shop-card [shop]="shop" />
+<h1 class="mb-2 font-display text-3xl font-extrabold">{{ 'navigation.shops' | translate }}</h1>
+<p class="mb-6 text-muted">{{ 'shops.subtitle' | translate }}</p>
+
+<app-shops-map #map [shops]="shops()" />
+
+<ul class="mt-8 grid gap-6 max-sm:mx-auto max-sm:w-[88%] sm:grid-cols-2 lg:grid-cols-3">
+@for (shop of shops(); track shop.id) {
+    <li><app-shop-card [shop]="shop" (showOnMap)="map.showShop(shop.id)" /></li>
   }
-</div>
+</ul>
+
+<!-- test link for the notifications page -->
 <a routerLink="/shops/1/notifications"
-   class="text-blue-600 underline hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300">
+   class="mt-8 inline-block text-sm font-semibold text-muted underline hover:text-fg focus-visible:outline-2 focus-visible:outline-fg">
   Test za obvestila Poslovalnice 1
 </a>

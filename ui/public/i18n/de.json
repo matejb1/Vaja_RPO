@@ -108,5 +108,14 @@
         "brands": "Marken",
         "categories": "Kategorien",
         "clearFilters": "Filter zurücksetzen"    
+    },
+    "shops": {
+        "subtitle": "Besuche uns in einer unserer Filialen, wir beraten dich gerne.",
+        "hours": "Öffnungszeiten",
+        "phone": "Telefon",
+        "manager": "Filialleitung",
+        "showOnMap": "Auf der Karte zeigen",
+        "newTab": "öffnet sich in einem neuen Tab",
+        "map": "Filialstandorte Karte"
     }
 }

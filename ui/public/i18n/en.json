@@ -108,5 +108,14 @@
         "brands": "Brands",
         "categories": "Categories",
         "clearFilters": "Clear filters"
-  }
+  },
+    "shops": {
+        "subtitle": "Visit us in one of our stores, we are happy to help.",
+        "hours": "Opening hours",
+        "phone": "Phone",
+        "manager": "Store manager",
+        "showOnMap": "Show on map",
+        "newTab": "opens in a new tab",
+        "map": "Store locations map"
+    }
 }
