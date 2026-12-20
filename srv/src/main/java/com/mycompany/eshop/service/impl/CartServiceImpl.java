@@ -117,7 +117,7 @@ public class CartServiceImpl implements CartService {
         if (cartItem.getQuantity() - 1 <= 0) {
             cartItemRepository.delete(cartItem);
 
-            if (cartItemRepository.countByCart_Id(cart.getId()) <= 1) {
+            if (cartItemRepository.countByCart_Id(cart.getId()) == 0) {
                 cartRepository.delete(cart);
             }
 
