@@ -60,6 +60,14 @@
         "previous": "Prejšnja stran",
         "next": "Naslednja stran"
     },
+    "productDetails": {
+        "back": "Nazaj na izdelke",
+        "priceWithoutVat": "Cena brez DDV",
+        "vat": "DDV",
+        "description": "Opis",
+        "notFound": "Tega izdelka ni mogoče prikazati.",
+        "supplier": "Dobavitelj"
+    },
     "products": {
         "priceWithVat": "Cena z DDV",
         "inStock": "Na zalogi",

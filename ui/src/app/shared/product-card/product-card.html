@@ -1,4 +1,4 @@
-<article class="group flex h-full flex-col overflow-hidden rounded-2xl border border-card-border bg-card shadow-sm transition hover:shadow-lg motion-safe:hover:-translate-y-1">
+<article class="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-card-border bg-card shadow-sm transition hover:shadow-lg motion-safe:hover:-translate-y-1">
   <!-- image -->
   <div class="aspect-square overflow-hidden bg-white">
     @if (imageSrc()) {
@@ -13,7 +13,11 @@
 
   <!-- info -->
   <div class="flex flex-1 flex-col gap-2 p-4">
-    <h2 class="line-clamp-2 min-h-[2lh] font-display text-lg font-bold leading-snug">{{ item().title }}</h2>
+    <h2 class="line-clamp-2 min-h-[2lh] font-display text-lg font-bold leading-snug">
+      <!-- the link covers the whole card -->
+      <a [routerLink]="['/products', item().id]"
+         class="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-fg">{{ item().title }}</a>
+    </h2>
 
     @if (inStock()) {
       <p class="flex items-center gap-1 text-sm text-success">
@@ -32,27 +36,7 @@
         <span class="whitespace-nowrap font-display text-xl font-extrabold">{{ item().itemPriceVat | localizedNumber }} €</span>
       </p>
       @if (inStock()) {
-        <button type="button" (click)="addToCart.emit(item())"
-                class="add-btn border border-action-border mx-auto flex w-[70%] min-w-fit items-center justify-center gap-2 overflow-hidden rounded-full bg-action px-4 py-2.5 text-sm font-semibold text-on-action transition hover:bg-action-hover motion-safe:active:scale-95 focus-visible:outline-2 focus-visible:outline-fg">
-          <span class="cart-icon" aria-hidden="true">
-            <!-- outline cart -->
-            <svg class="cart-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
-              <path d="M15 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
-              <path d="M17 17h-11v-14h-2" />
-              <path d="M6 5l14 1l-1 7h-13" />
-            </svg>
-            <!-- filled cart -->
-            <svg class="cart-filled" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M6 2a1 1 0 0 1 .993 .883l.007 .117v1.068l13.071 .935a1 1 0 0 1 .929 1.024l-.01 .114l-1 7a1 1 0 0 1 -.877 .853l-.113 .006h-12v2h10a3 3 0 1 1 -2.995 3.176l-.005 -.176l.005 -.176c.017 -.288 .074 -.564 .166 -.824h-5.342a3 3 0 1 1 -5.824 1.176l-.005 -.176l.005 -.176a3.002 3.002 0 0 1 1.995 -2.654v-12.17h-1a1 1 0 0 1 -.993 -.883l-.007 -.117a1 1 0 0 1 .883 -.993l.117 -.007h2zm0 16a1 1 0 1 0 0 2a1 1 0 0 0 0 -2m11 0a1 1 0 1 0 0 2a1 1 0 0 0 0 -2" />
-            </svg>
-            <!-- bone that drops into the cart -->
-            <svg class="cart-bone" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M15 2a4 4 0 0 1 3.881 3.03l.016 .072l.08 .019a4 4 0 0 1 2.83 2.65l.057 .193a4 4 0 0 1 -5.847 4.51l-.047 -.029l-3.525 3.525l.042 .07a4 4 0 0 1 .117 3.696l-.102 .197a4 4 0 0 1 -4.386 1.969a3.990 3.990 0 0 1 -2.982 -2.904l-.023 -.095l-.138 -.033a4 4 0 0 1 -2.820 -2.783l-.050 -.199a4 4 0 0 1 5.865 -4.368l.068 .040l3.524 -3.524l-.036 -.061a4 4 0 0 1 -.293 -3.295l.079 -.205a4 4 0 0 1 3.695 -2.470l-.139 .004l.020 -.003z" />
-            </svg>
-          </span>
-          {{ 'products.addToCart' | translate }}
-        </button>
+        <app-add-to-cart-button class="relative z-10 mx-auto block w-[70%] min-w-fit" (clicked)="addToCart.emit(item())" />
       }
     </div>
   </div>
