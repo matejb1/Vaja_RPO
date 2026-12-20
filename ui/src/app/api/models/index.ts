@@ -63,6 +63,21 @@ export interface SupplierDTO {
     websiteUrl?: string;
 }
 
+export interface ShopDTO {
+    id?: number;
+    name?: string;
+    phone?: string;
+    managerName?: string;
+    managerEmail?: string;
+    workingHoursSi?: string;
+    workingHoursEn?: string;
+    workingHoursDe?: string;
+    latitude?: number;
+    longitude?: number;
+    image?: string;
+    addressId?: number;
+}
+
 export interface PageMetadata {
     size: number;
     number: number;
