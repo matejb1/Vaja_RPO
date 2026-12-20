@@ -33,6 +33,16 @@
         "notifications": "Benachrichtigungen",
         "terms": "Nutzungsbedingungen"
     },
+  "termsPage": {
+    "updated": "Zuletzt aktualisiert: 20. Dezember 2026",
+    "s1": { "title": "1. Allgemeines", "text": "Der Online-Shop Taček wird von Luka, Romana und Matej betrieben. Mit dem Einkauf in unserem Shop akzeptieren Sie diese Bedingungen. Der Shop wurde im Rahmen eines Schulprojekts erstellt, daher sind die Bestellungen nicht echt." },
+    "s2": { "title": "2. Bestellung und Preise", "text": "Sie können als registrierter Nutzer oder als Gast bestellen, indem Sie eine Lieferadresse eingeben. Alle Preise sind in Euro angegeben und enthalten die Mehrwertsteuer (22 %). Eine Bestellung gilt als angenommen, sobald Sie eine Bestätigung erhalten." },
+    "s3": { "title": "3. Zahlung", "text": "Sie können mit Karte (Visa, Mastercard) oder über PayPal bezahlen. Wir bearbeiten die Bestellung nach erfolgreicher Zahlung." },
+    "s4": { "title": "4. Lieferung", "text": "Wir liefern die Bestellungen an die von Ihnen angegebene Adresse, oder Sie können sie in einer unserer Filialen abholen. Die Lieferkosten werden vor Abschluss des Kaufs im Warenkorb berechnet." },
+    "s5": { "title": "5. Rückgabe und Widerruf", "text": "Sie können innerhalb von 14 Tagen nach Erhalt des Produkts ohne Angabe von Gründen vom Vertrag zurücktreten. Senden Sie das Produkt unbenutzt und in der Originalverpackung zurück. Den Kaufpreis erstatten wir auf demselben Weg, auf dem Sie bezahlt haben." },
+    "s6": { "title": "6. Garantie", "text": "Für die Produkte gilt die beim Produkt angegebene Herstellergarantie. Bei einem Mangel kontaktieren Sie uns, und wir finden gemeinsam eine Lösung." },
+    "s7": { "title": "7. Datenschutz und Kontakt", "text": "Wir verwenden Ihre Daten nur zur Bearbeitung von Bestellungen und geben sie nicht an Dritte weiter. Senden Sie Ihre Fragen über das Kontaktformular oder an info@tacek.si." }
+},  
     "error": {
         "1": "Der Benutzername ist erforderlich.",
         "2": "Der Benutzername darf nicht leer sein.",

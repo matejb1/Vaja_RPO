@@ -33,6 +33,16 @@
         "notifications": "Notifications",
         "terms": "Terms and conditions"
     },
+    "termsPage": {
+    "updated": "Last updated: 20 December 2026",
+    "s1": { "title": "1. General", "text": "The Taček online shop is run by Luka, Romana and Matej. By shopping in our store you accept these terms. The shop was created as a school project, so orders are not real." },
+    "s2": { "title": "2. Ordering and prices", "text": "You can order as a registered user or as a guest by entering a delivery address. All prices are in euros and include VAT (22%). An order is accepted once you receive a confirmation." },
+    "s3": { "title": "3. Payment", "text": "You can pay by card (Visa, Mastercard) or via PayPal. We process the order after a successful payment." },
+    "s4": { "title": "4. Delivery", "text": "We deliver orders to the address you enter, or you can pick them up in one of our shops. The delivery cost is calculated in the cart before you finish your purchase." },
+    "s5": { "title": "5. Returns and withdrawal", "text": "You can withdraw from the contract within 14 days of receiving the product without giving a reason. Return the product unused and in its original packaging. We refund the purchase price in the same way you paid." },
+    "s6": { "title": "6. Warranty", "text": "Products are covered by the manufacturer's warranty stated on the product. If something is wrong, contact us and we will find a solution together." },
+    "s7": { "title": "7. Privacy and contact", "text": "We use your data only to process orders and do not pass it on to third parties. Send your questions through the contact form or to info@tacek.si." }
+},
     "error": {
         "1": "Username is required.",
         "2": "Username cannot be empty.",
