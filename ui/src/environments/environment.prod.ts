@@ -11,7 +11,8 @@ export const environment = {
       clientId: 'frontend',
     } satisfies KeycloakConfig,
     initOptions: {
-      onLoad: 'login-required',
+      onLoad: 'check-sso',
+      silentCheckSsoRedirectUri: window.location.origin + '/silent-check-sso.html',
       checkLoginIframe: false,
       pkceMethod: 'S256',
     } satisfies KeycloakInitOptions,

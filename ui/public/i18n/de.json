@@ -60,6 +60,14 @@
         "previous": "Vorherige Seite",
         "next": "Nächste Seite"
     },
+    "productDetails": {
+        "back": "Zurück zu den Produkten",
+        "priceWithoutVat": "Preis exkl. MwSt.",
+        "vat": "MwSt.",
+        "description": "Beschreibung",
+        "notFound": "Dieses Produkt kann nicht angezeigt werden.",
+        "supplier": "Lieferant"
+    },
     "products": {
         "priceWithVat": "Preis inkl. MwSt.",
         "inStock": "Auf Lager",

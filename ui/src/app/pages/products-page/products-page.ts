@@ -2,12 +2,13 @@ import { Component, computed, inject, signal, linkedSignal } from '@angular/core
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { TranslatePipe } from '@ngx-translate/core';
 import { catchError, of, switchMap, tap } from 'rxjs';
-import { CategoryDTO, ItemDTO, ItemResourceService } from '../../api';
+import { ItemDTO, ItemResourceService } from '../../api';
 import { LanguageService } from '../../core/services/language.service';
 import { StoreService } from '../../core/services/store.service';
 import { FilterOption, FilterPills } from '../../shared/filter-pills/filter-pills';
 import { ProductCard } from '../../shared/product-card/product-card';
 import { Pagination } from '../../shared/pagination/pagination';
+import { getCategoryName } from '../../utils/category-utils';
 
 // 12 fills whole rows with 2, 3 or 4 columns ne glede na velikost zaslona
 const PAGE_SIZE = 12;
@@ -47,8 +48,7 @@ export class ProductsPage {
   readonly categoryOptions = computed<FilterOption[]>(() =>
     this.store.categories()
       .filter(category => category.parentId != null)
-      .map(category => ({ id: category.id ?? 0, label: this.categoryName(category) })),
-  );
+      .map(category => ({ id: category.id ?? 0, label: getCategoryName(category, this.languageService.getCurrentLanguage()) })),  );
 
   readonly sortOptions = SORT_OPTIONS;
   readonly selectedSort = signal<string>('');
@@ -96,11 +96,5 @@ export class ProductsPage {
     this.selectedCategories.set([]);
   }
 
-  private categoryName(category: CategoryDTO): string {
-    switch (this.languageService.getCurrentLanguage()) {
-      case 'sl': return category.nameSi ?? '';
-      case 'de': return category.nameDe ?? '';
-      default: return category.nameEn ?? '';
-    }
-  }
+
 }

@@ -60,6 +60,14 @@
         "previous": "Previous page",
         "next": "Next page"
     },
+    "productDetails": {
+        "back": "Back to products",
+        "priceWithoutVat": "Price excl. VAT",
+        "vat": "VAT",
+        "description": "Description",
+        "notFound": "This product cannot be shown.",
+        "supplier": "Supplier"
+    },
     "products": {
         "priceWithVat": "Price incl. VAT",
         "inStock": "In stock",

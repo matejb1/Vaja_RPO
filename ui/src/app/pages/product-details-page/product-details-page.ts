@@ -1,0 +1,53 @@
+import { Component, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
+import { ItemDetailDTO, ItemResourceService } from '../../api';
+import { LanguageService } from '../../core/services/language.service';
+import { StoreService } from '../../core/services/store.service';
+import { AddToCartButton } from '../../shared/add-to-cart-button/add-to-cart-button';
+import { getCategoryName } from '../../utils/category-utils';
+import { toPngDataUrl } from '../../utils/image-utils';
+import { LocalizedNumberPipe } from '../../utils/pipes/localized-number-pipe';
+
+@Component({
+  imports: [TranslatePipe, RouterLink, LocalizedNumberPipe, AddToCartButton],
+  selector: 'app-product-details-page',
+  styleUrl: './product-details-page.css',
+  templateUrl: './product-details-page.html',
+})
+export class ProductDetailsPage {
+  private readonly route: ActivatedRoute = inject(ActivatedRoute);
+  private readonly itemResourceService: ItemResourceService = inject(ItemResourceService);
+  private readonly languageService: LanguageService = inject(LanguageService);
+  private readonly store: StoreService = inject(StoreService);
+
+  readonly item = signal<ItemDetailDTO | null>(null);
+  readonly loading = signal<boolean>(true);
+
+  readonly inStock = computed(() => (this.item()?.stock ?? 0) > 0);
+  readonly imageSrc = computed(() => toPngDataUrl(this.item()?.image));
+  readonly brandLogoSrc = computed(() => toPngDataUrl(this.item()?.brandLogo));
+
+  // names come from the store, the item has only their ids
+  readonly brandName = computed(() => this.store.brands().find(brand => brand.id === this.item()?.brandId)?.name ?? '');
+  readonly supplierName = computed(() => this.store.suppliers().find(supplier => supplier.id === this.item()?.supplierId)?.name ?? '');
+  readonly categoryName = computed(() => {
+    const category = this.store.categories().find(c => c.id === this.item()?.categoryId);
+    return category ? getCategoryName(category, this.languageService.getCurrentLanguage()) : '';
+  });
+
+  constructor() {
+    const id = Number(this.route.snapshot.paramMap.get('itemId'));
+
+    this.itemResourceService.getItem({ id })
+      .pipe(takeUntilDestroyed())
+      .subscribe({
+        next: item => {
+          this.item.set(item);
+          this.loading.set(false);
+        },
+        error: () => this.loading.set(false),
+      });
+  }
+}
