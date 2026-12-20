@@ -9,6 +9,7 @@ public interface CartService {
     CartItemDetailDTO addToCart(long idItem);
     CartItemDetailDTO increaseQuantity(long idItem);
     CartItemDetailDTO decreaseQuantity(long idItem);
+    void removeFromCart(long idItem);
     List<CartItemDetailDTO> getCurrentCartItems();
     void confirmOrder(ConfirmOrderDTO confirmOrderDTO);
     void cancelOrder();

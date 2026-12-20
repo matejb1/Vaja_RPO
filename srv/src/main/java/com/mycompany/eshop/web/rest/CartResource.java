@@ -60,6 +60,13 @@ public class CartResource {
         return result == null ? ResponseEntity.noContent().build() : ResponseEntity.ok(result);
     }
 
+    @DeleteMapping("/items/{idItem}")
+    @ApiResponse(responseCode = "204", description = "Remove item from cart (cart is deleted if it was the last item)")
+    public ResponseEntity<Void> removeFromCart(@PathVariable("idItem") long idItem) {
+        cartService.removeFromCart(idItem);
+        return ResponseEntity.noContent().build();
+    }
+
     @PostMapping(value = "/confirm", consumes = MediaType.APPLICATION_JSON_VALUE)
     @ApiResponse(responseCode = "204", description = "Confirm order from current cart")
     public ResponseEntity<Void> confirmOrder(@RequestBody ConfirmOrderDTO confirmOrderDTO) {

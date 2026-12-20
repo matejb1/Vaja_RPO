@@ -12,7 +12,7 @@ import { inject, Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { BASE_PATH_DEFAULT, CLIENT_CONTEXT_TOKEN_DEFAULT } from "../tokens";
 import { HttpParamsBuilder } from "../utils/http-params-builder";
-import { IncreaseQuantityParams, RequestOptions, CartItemDetailDTO, DecreaseQuantityParams, AddToCartParams, ConfirmOrderParams } from "../models";
+import { IncreaseQuantityParams, RequestOptions, CartItemDetailDTO, DecreaseQuantityParams, AddToCartParams, RemoveFromCartParams, ConfirmOrderParams } from "../models";
 
 @Injectable({ providedIn: "root" })
 export class CartResourceService {
@@ -101,6 +101,29 @@ export class CartResourceService {
 
         return this.httpClient.request('post', url, {
             body: null,
+            observe,
+            headers,
+            reportProgress: options?.reportProgress,
+            withCredentials: options?.withCredentials,
+            context: this.createContextWithClientId(options?.context)
+        });
+    }
+
+    removeFromCart(request: RemoveFromCartParams, observe?: 'body', options?: RequestOptions<'json'>): Observable<any>;
+    removeFromCart(request: RemoveFromCartParams, observe?: 'response', options?: RequestOptions<'json'>): Observable<HttpResponse<any>>;
+    removeFromCart(request: RemoveFromCartParams, observe?: 'events', options?: RequestOptions<'json'>): Observable<HttpEvent<any>>;
+    removeFromCart(request: RemoveFromCartParams, observe?: 'body' | 'events' | 'response', options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>): Observable<any> {
+        const { idItem } = request;
+        const url = `${this.basePath}/api/cart/items/${idItem}`;
+
+        let headers: HttpHeaders;
+        if (options?.headers instanceof HttpHeaders) {
+            headers = options.headers;
+        } else {
+            headers = new HttpHeaders(options?.headers);
+        }
+
+        return this.httpClient.request('delete', url, {
             observe,
             headers,
             reportProgress: options?.reportProgress,

@@ -119,6 +119,21 @@ public class CartServiceImpl implements CartService {
     }
 
     @Override
+    public void removeFromCart(long idItem) {
+        Cart cart = cartRepository.findBySessionKey(SessionKeyUtils.requireCurrentSessionKey()).orElseThrow(() -> new RuleViolationException(BusinessErrorCode.CART_NOT_EXISTS));
+        CartItem cartItem = cartItemRepository.findByCart_IdAndItem_Id(cart.getId(), idItem).orElseThrow(() -> new RuleViolationException(BusinessErrorCode.CART_ITEM_NOT_EXISTS, Long.toString(idItem)));
+
+        if (cartItemRepository.countByCart_Id(cart.getId()) <= 1) {
+            // zadnji item v košarici -> pobrišemo celo košarico (isto kot cancelOrder)
+            cartItemRepository.deleteAllByCartId(cart.getId());
+            cartRepository.delete(cart);
+            return;
+        }
+
+        cartItemRepository.delete(cartItem);
+    }
+
+    @Override
     @Transactional(readOnly = true)
     public List<CartItemDetailDTO> getCurrentCartItems() {
         return cartRepository.findBySessionKey(SessionKeyUtils.requireCurrentSessionKey())

@@ -21,6 +21,10 @@ export interface AddToCartParams {
     idItem: number;
 }
 
+export interface RemoveFromCartParams {
+    idItem: number;
+}
+
 export interface ConfirmOrderParams {
     confirmOrderDTO: ConfirmOrderDTO;
 }
