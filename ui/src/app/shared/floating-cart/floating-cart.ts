@@ -34,8 +34,8 @@ export class FloatingCart {
   readonly count = this.cart.count;
   readonly totalVat = this.cart.totalVat;
 
-  private readonly onCartPage = computed(() =>
-    this.router.lastSuccessfulNavigation()?.finalUrl?.toString().split('?')[0] === '/cart');
+  readonly onCartPage = computed(() =>
+        this.router.lastSuccessfulNavigation()?.finalUrl?.toString().split('?')[0] === '/cart');
   readonly visible = computed(() => this.count() > 0 && !this.onCartPage());
 
   // closed again every time the cart appears or disappears
@@ -75,7 +75,11 @@ export class FloatingCart {
   }
 
   // from the clicked button in a curve to the cart icon
-  private throwKibble(from: Point): void {
+  private async throwKibble(from: Point): Promise<void> {
+    // a cart that is just popping in is not in its final place yet
+    const cart = this.element.nativeElement.querySelector('aside');
+    await Promise.allSettled(cart?.getAnimations().map(animation => animation.finished) ?? []);
+
     const icon = this.findIcon();
     if (!icon || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return;

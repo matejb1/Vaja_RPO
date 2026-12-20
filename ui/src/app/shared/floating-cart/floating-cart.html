@@ -1,5 +1,7 @@
-@if (visible()) {
-  <aside [attr.aria-label]="'cart.title' | translate"
+<!-- pops in with the first item and out without items, on the cart page it is only hidden -->
+@if (count() > 0) {
+  <aside [attr.aria-label]="'cart.title' | translate" [hidden]="onCartPage()"
+         animate.enter="cart-enter" animate.leave="cart-leave"
          class="floating-cart fixed top-20 right-3 z-5 flex flex-col items-center gap-2 text-on-primary md:top-22">
     <!-- label above the cart, the open list has its own title -->
     <span aria-hidden="true" [class.md:hidden]="isOpen()"
