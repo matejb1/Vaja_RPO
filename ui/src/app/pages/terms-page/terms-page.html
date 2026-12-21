@@ -1,11 +1,20 @@
-<h1>{{ 'navigation.terms' | translate }}</h1>
-<p class="mt-1 text-sm opacity-80">{{ 'termsPage.updated' | translate }}</p>
+<div class="mx-auto max-w-3xl">
+  <h1 class="mb-2 font-display text-3xl font-extrabold">{{ 'navigation.terms' | translate }}</h1>
+  <p class="mb-8 flex items-center gap-2 text-sm text-muted">
+    <i class="ti ti-calendar" aria-hidden="true"></i> {{ 'termsPage.updated' | translate }}
+  </p>
 
-<div class="mt-6 max-w-3xl space-y-6">
-  @for (n of sections; track n) {
-    <section class="rounded-2xl border border-card-border bg-card p-4">
-      <h2 class="mb-2 font-display text-lg font-bold">{{ 'termsPage.s' + n + '.title' | translate }}</h2>
-      <p class="text-sm leading-relaxed">{{ 'termsPage.s' + n + '.text' | translate }}</p>
-    </section>
-  }
+  <div class="space-y-4">
+    @for (section of sections; track section.id) {
+      <section class="flex gap-4 rounded-2xl border border-card-border bg-card p-5 shadow-sm sm:p-6">
+        <span class="flex size-11 shrink-0 items-center justify-center rounded-full border border-action-border bg-action text-on-action" aria-hidden="true">
+          <i class="ti {{ section.icon }} text-2xl"></i>
+        </span>
+        <div>
+          <h2 class="mb-2 font-display text-lg font-bold">{{ 'termsPage.' + section.id + '.title' | translate }}</h2>
+          <p class="leading-relaxed">{{ 'termsPage.' + section.id + '.text' | translate }}</p>
+        </div>
+      </section>
+    }
+  </div>
 </div>
