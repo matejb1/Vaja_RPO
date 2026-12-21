@@ -117,7 +117,9 @@
         "noItems": "Ni izdelkov za prikaz.",
         "brands": "Znamke",
         "categories": "Kategorije",
-        "clearFilters": "Počisti filtre"
+        "clearFilters": "Počisti filtre",
+        "availability": "Zaloga",
+        "suppliers": "Dobavitelji"
   },
     "shops": {
         "subtitle": "Obišči nas v eni od naših trgovin, z veseljem ti svetujemo.",

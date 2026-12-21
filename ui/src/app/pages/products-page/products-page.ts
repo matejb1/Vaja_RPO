@@ -44,10 +44,21 @@ export class ProductsPage {
 
   readonly selectedBrands = computed(() => this.idsFromUrl('brand'));
   readonly selectedCategories = computed(() => this.idsFromUrl('category'));
-  readonly hasFilters = computed(() => this.selectedBrands().length > 0 || this.selectedCategories().length > 0);
+  // ?inStock=true shows only items that are in stock
+  readonly onlyInStock = computed(() => this.urlParams().get('inStock') === 'true');
+  readonly selectedSuppliers = computed(() => this.idsFromUrl('supplier'));
+  // the in-stock filter is a single pill, its id is always 1
+  readonly selectedInStock = computed(() => (this.onlyInStock() ? [1] : []));
+  readonly hasFilters = computed(() =>
+    this.selectedBrands().length > 0 || this.selectedCategories().length > 0 || this.onlyInStock() || this.selectedSuppliers().length > 0,
+  );
 
   readonly brandOptions = computed<FilterOption[]>(() =>
     this.store.brands().map(brand => ({ id: brand.id ?? 0, label: brand.name ?? '' })),
+  );
+
+  readonly supplierOptions = computed<FilterOption[]>(() =>
+    this.store.suppliers().map(supplier => ({ id: supplier.id ?? 0, label: supplier.name ?? '' })),
   );
 
   // items belong only to subcategories, so main categories are left out
@@ -66,6 +77,8 @@ export class ProductsPage {
   private readonly filters = computed(() => ({
     brandIdIn: this.selectedBrands(),
     categoryIdIn: this.selectedCategories(),
+    stockGreaterThan: this.onlyInStock() ? 0 : undefined,
+    supplierIdIn: this.selectedSuppliers(),
     // id keeps the order stable, so no item is repeated or skipped between pages
     sort: this.selectedSort() ? [this.selectedSort(), 'id,asc'] : ['id,asc'],
   }));
@@ -119,6 +132,10 @@ export class ProductsPage {
     this.updateUrl({ category, page: null });
   }
 
+  onSuppliersChange(supplier: number[]): void {
+    this.updateUrl({ supplier, page: null });
+  }
+
   onPageChange(page: number): void {
     this.updateUrl({ page: page > 0 ? page + 1 : null });
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -127,8 +144,12 @@ export class ProductsPage {
   onSortChange(event: Event): void {
     this.updateUrl({ sort: (event.target as HTMLSelectElement).value || null, page: null });
   }
+  
+  onInStockChange(selected: number[]): void {
+    this.updateUrl({ inStock: selected.length > 0 ? 'true' : null, page: null });
+  }
 
   clearFilters(): void {
-    this.updateUrl({ brand: null, category: null, page: null });
+    this.updateUrl({ brand: null, category: null, page: null, inStock: null, supplier: null });
   }
 }
