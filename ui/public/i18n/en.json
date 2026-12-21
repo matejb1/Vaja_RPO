@@ -117,7 +117,9 @@
         "noItems": "No products to show.",
         "brands": "Brands",
         "categories": "Categories",
-        "clearFilters": "Clear filters"
+        "clearFilters": "Clear filters",
+        "availability": "Availability",
+        "suppliers": "Suppliers"
   },
     "shops": {
         "subtitle": "Visit us in one of our stores, we are happy to help.",
