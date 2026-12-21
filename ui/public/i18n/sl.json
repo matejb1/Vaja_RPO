@@ -33,6 +33,16 @@
         "notifications": "Obvestila",
         "terms": "Pogoji poslovanja"
     },
+    "termsPage": {
+    "updated": "Zadnja posodobitev: 20. 12. 2026",
+    "s1": { "title": "1. Splošno", "text": "Spletno trgovino Taček upravljamo Luka, Romana in Matej. Z nakupom v naši trgovini sprejmete te pogoje. Trgovino smo ustvarili v okviru šolskega projekta, zato naročila niso resnična." },
+    "s2": { "title": "2. Naročanje in cene", "text": "Naročite lahko kot registriran uporabnik ali kot gost z vnosom naslova za dostavo. Vse cene so v evrih in vključujejo DDV (22 %). Naročilo je sprejeto, ko prejmete potrditev." },
+    "s3": { "title": "3. Plačilo", "text": "Plačate lahko s kartico (Visa, Mastercard) ali prek PayPala. Naročilo obdelamo po uspešnem plačilu." },
+    "s4": { "title": "4. Dostava", "text": "Naročila dostavimo na naslov, ki ga vpišete, ali jih prevzamete v eni od naših poslovalnic. Strošek dostave se izračuna v košarici pred zaključkom nakupa." },
+    "s5": { "title": "5. Vračilo in odstop od pogodbe", "text": "Od pogodbe lahko odstopite v 14 dneh od prejema izdelka brez navedbe razloga. Izdelek vrnite neuporabljen in v originalni embalaži. Kupnino vrnemo na isti način, kot ste plačali." },
+    "s6": { "title": "6. Garancija", "text": "Za izdelke velja garancija proizvajalca, navedena pri izdelku. Pri napaki nas kontaktirajte in skupaj poiščemo rešitev." },
+    "s7": { "title": "7. Zasebnost in kontakt", "text": "Vaše podatke uporabljamo samo za obdelavo naročil in jih ne posredujemo tretjim osebam. Vprašanja nam pošljite prek kontaktnega obrazca ali na info@tacek.si." }
+},
     "error": {
         "1": "Uporabniško ime je obvezno.",
         "2": "Uporabniško ime ne sme biti prazno.",

@@ -1,1 +1,11 @@
 <h1>{{ 'navigation.terms' | translate }}</h1>
+<p class="mt-1 text-sm opacity-80">{{ 'termsPage.updated' | translate }}</p>
+
+<div class="mt-6 max-w-3xl space-y-6">
+  @for (n of sections; track n) {
+    <section class="rounded-2xl border border-card-border bg-card p-4">
+      <h2 class="mb-2 font-display text-lg font-bold">{{ 'termsPage.s' + n + '.title' | translate }}</h2>
+      <p class="text-sm leading-relaxed">{{ 'termsPage.s' + n + '.text' | translate }}</p>
+    </section>
+  }
+</div>
