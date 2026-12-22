@@ -15,7 +15,7 @@ import tech.jhipster.service.filter.StringFilter;
  * <p>
  * Vsak filter, ki je {@code null}, se ignorira. Spring MVC iz query parametrov
  * nastavi samo podane filtre, npr.:
- * {@code /api/items?title.contains=phone&itemPriceVat.greaterThan=100&brandId.in=1,2}
+ * {@code /api/items?title.contains=phone&itemPriceVat.greaterThan=100&brandId.in=1,2&shopId.equals=3}
  */
 public class ItemCriteria implements Serializable, Criteria {
 
@@ -31,6 +31,7 @@ public class ItemCriteria implements Serializable, Criteria {
     private LongFilter brandId;
     private LongFilter categoryId;
     private LongFilter supplierId;
+    private LongFilter shopId;
     private InstantFilter createdDate;
     private Boolean distinct;
 
@@ -47,6 +48,7 @@ public class ItemCriteria implements Serializable, Criteria {
         this.brandId = other.optionalBrandId().map(LongFilter::copy).orElse(null);
         this.categoryId = other.optionalCategoryId().map(LongFilter::copy).orElse(null);
         this.supplierId = other.optionalSupplierId().map(LongFilter::copy).orElse(null);
+        this.shopId = other.optionalShopId().map(LongFilter::copy).orElse(null);
         this.createdDate = other.optionalCreatedDate().map(InstantFilter::copy).orElse(null);
         this.distinct = other.distinct;
     }
@@ -146,6 +148,15 @@ public class ItemCriteria implements Serializable, Criteria {
     }
     public void setSupplierId(LongFilter supplierId) { this.supplierId = supplierId; }
 
+    // --- shopId ---
+    public LongFilter getShopId() { return shopId; }
+    public Optional<LongFilter> optionalShopId() { return Optional.ofNullable(shopId); }
+    public LongFilter shopId() {
+        if (shopId == null) setShopId(new LongFilter());
+        return shopId;
+    }
+    public void setShopId(LongFilter shopId) { this.shopId = shopId; }
+
     // --- createdDate ---
     public InstantFilter getCreatedDate() { return createdDate; }
     public Optional<InstantFilter> optionalCreatedDate() { return Optional.ofNullable(createdDate); }
@@ -175,6 +186,7 @@ public class ItemCriteria implements Serializable, Criteria {
             Objects.equals(brandId, that.brandId) &&
             Objects.equals(categoryId, that.categoryId) &&
             Objects.equals(supplierId, that.supplierId) &&
+            Objects.equals(shopId, that.shopId) &&
             Objects.equals(createdDate, that.createdDate) &&
             Objects.equals(distinct, that.distinct)
         );
@@ -184,7 +196,7 @@ public class ItemCriteria implements Serializable, Criteria {
     public int hashCode() {
         return Objects.hash(
             id, title, description, stock, itemPriceNoVat, itemPriceVat, vat,
-            brandId, categoryId, supplierId, createdDate, distinct
+            brandId, categoryId, supplierId, shopId, createdDate, distinct
         );
     }
 
@@ -201,6 +213,7 @@ public class ItemCriteria implements Serializable, Criteria {
             optionalBrandId().map(f -> "brandId=" + f + ", ").orElse("") +
             optionalCategoryId().map(f -> "categoryId=" + f + ", ").orElse("") +
             optionalSupplierId().map(f -> "supplierId=" + f + ", ").orElse("") +
+            optionalShopId().map(f -> "shopId=" + f + ", ").orElse("") +
             optionalCreatedDate().map(f -> "createdDate=" + f + ", ").orElse("") +
             (distinct != null ? "distinct=" + distinct : "") +
             "}";

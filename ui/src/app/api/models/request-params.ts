@@ -134,6 +134,15 @@ export interface GetItemsParams {
     supplierIdSpecified?: boolean;
     supplierIdIn?: Array<number>;
     supplierIdNotIn?: Array<number>;
+    shopIdGreaterThan?: number;
+    shopIdLessThan?: number;
+    shopIdGreaterThanOrEqual?: number;
+    shopIdLessThanOrEqual?: number;
+    shopIdEquals?: number;
+    shopIdNotEquals?: number;
+    shopIdSpecified?: boolean;
+    shopIdIn?: Array<number>;
+    shopIdNotIn?: Array<number>;
     createdDateGreaterThan?: Date;
     createdDateLessThan?: Date;
     createdDateGreaterThanOrEqual?: Date;

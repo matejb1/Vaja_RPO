@@ -35,7 +35,7 @@ public class ItemResource {
     /**
      * Filtrirana in paginirana lista itemov.
      * <p>
-     * Primer: {@code GET /api/items?page=0&size=20&sort=itemPriceVat,desc&title.contains=phone&brandId.in=1,2}
+     * Primer: {@code GET /api/items?page=0&size=20&sort=itemPriceVat,desc&title.contains=phone&brandId.in=1,2&shopId.equals=3}
      * <p>
      * Odgovor: {@code { "content": [...], "page": { "size", "number", "totalElements", "totalPages" } }}
      */
