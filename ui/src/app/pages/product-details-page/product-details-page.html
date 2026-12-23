@@ -29,13 +29,18 @@
 
         <!-- info -->
         <div class="flex flex-col gap-5">
+          <!-- category, brand logo and rating -->
           <div class="flex flex-wrap items-center gap-3">
-            @if (brandLogoSrc()) {
-              <img [src]="brandLogoSrc()" [alt]="brandName()" class="h-28 w-auto rounded-xl border border-card-border bg-white p-3">
-            }
             @if (categoryName()) {
               <span class="rounded-full border border-pill-border bg-card px-4 py-1.5 text-sm font-semibold">{{ categoryName() }}</span>
             }
+            <!-- logo and rating stay together when there is no space for all three -->
+            <div class="flex gap-3">
+              @if (brandLogoSrc()) {
+                <img [src]="brandLogoSrc()" [alt]="brandName()" class="h-28 w-auto rounded-2xl border border-card-border bg-white p-3">
+              }
+              <app-product-rating [rating]="item.avgRating" />
+            </div>
           </div>
 
           <!-- name, description and supplier -->
@@ -66,7 +71,7 @@
               <p class="mt-3 flex items-center gap-1 text-success">
                 <i class="ti ti-circle-check" aria-hidden="true"></i> {{ 'products.inStock' | translate }}
               </p>
-                <app-add-to-cart-button [itemId]="item.id ?? 0" class="mx-auto mt-5 block w-56 max-w-full sm:w-64" />            
+              <app-add-to-cart-button [itemId]="item.id ?? 0" class="mx-auto mt-5 block w-56 max-w-full sm:w-64" />
             } @else {
               <p class="mt-3 flex items-center gap-1 text-danger">
                 <i class="ti ti-circle-x" aria-hidden="true"></i> {{ 'products.outOfStock' | translate }}
@@ -75,8 +80,10 @@
           </div>
         </div>
       </article>
-    } @else {
-      <p class="text-muted">{{ 'productDetails.notFound' | translate }}</p>
-    }
+      <!-- number of reviews and all reviews -->
+      <app-product-reviews [itemId]="item.id ?? 0" (reviewAdded)="loadItem()" class="mt-8 block" />    } 
+      @else {
+        <p class="text-muted">{{ 'productDetails.notFound' | translate }}</p>
+      }
   }
 </div>
