@@ -1,5 +1,6 @@
 package com.mycompany.eshop.web.rest;
 
+import com.mycompany.eshop.dto.ShopCodeDTO;
 import com.mycompany.eshop.dto.ShopDTO;
 import com.mycompany.eshop.security.PublicEndpoint;
 import com.mycompany.eshop.service.ShopService;
@@ -33,5 +34,14 @@ public class ShopResource {
     })
     public ResponseEntity<List<ShopDTO>> getAllShops() {
         return ResponseEntity.ok(this.shopService.getAllShops());
+    }
+
+    @GetMapping(value = "/codes", produces = MediaType.APPLICATION_JSON_VALUE)
+    @ApiResponse(responseCode = "200", description = "Get shop codes", content = {
+        @Content(array = @ArraySchema(schema = @Schema(implementation = ShopCodeDTO.class, description = "List of shop codes")),
+        mediaType = MediaType.APPLICATION_JSON_VALUE)
+    })
+    public ResponseEntity<List<ShopCodeDTO>> getShopCodes() {
+        return ResponseEntity.ok(this.shopService.getShopCodes());
     }
 }

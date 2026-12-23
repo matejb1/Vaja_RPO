@@ -5,6 +5,8 @@ import com.mycompany.eshop.domain.Brand_;
 import com.mycompany.eshop.domain.Category_;
 import com.mycompany.eshop.domain.Item;
 import com.mycompany.eshop.domain.Item_;
+import com.mycompany.eshop.domain.ShopItem_;
+import com.mycompany.eshop.domain.Shop_;
 import com.mycompany.eshop.domain.Supplier_;
 import com.mycompany.eshop.dto.ItemDTO;
 import com.mycompany.eshop.dto.criteria.ItemCriteria;
@@ -84,6 +86,15 @@ public class ItemQueryService extends QueryService<Item> {
         if (criteria.getSupplierId() != null) {
             spec = spec.and(
                 buildSpecification(criteria.getSupplierId(), root -> root.join(Item_.supplier, JoinType.LEFT).get(Supplier_.id))
+            );
+        }
+        if (criteria.getShopId() != null) {
+            // join na kolekcijo shopItems lahko podvoji iteme -> distinct
+            spec = spec.and(distinct(true));
+            spec = spec.and(
+                buildSpecification(criteria.getShopId(), root ->
+                    root.join(Item_.shopItems, JoinType.LEFT).join(ShopItem_.shop, JoinType.LEFT).get(Shop_.id)
+                )
             );
         }
         return spec;

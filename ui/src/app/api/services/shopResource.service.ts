@@ -12,7 +12,7 @@ import { inject, Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { BASE_PATH_DEFAULT, CLIENT_CONTEXT_TOKEN_DEFAULT } from "../tokens";
 import { HttpParamsBuilder } from "../utils/http-params-builder";
-import { RequestOptions, ShopDTO } from "../models";
+import { RequestOptions, ShopDTO, ShopCodeDTO } from "../models";
 
 @Injectable({ providedIn: "root" })
 export class ShopResourceService {
@@ -30,6 +30,32 @@ export class ShopResourceService {
     getAllShops(observe?: 'events', options?: RequestOptions<'json'>): Observable<HttpEvent<Array<ShopDTO>>>;
     getAllShops(observe?: 'body' | 'events' | 'response', options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>): Observable<any> {
         const url = `${this.basePath}/api/shops`;
+
+        let headers: HttpHeaders;
+        if (options?.headers instanceof HttpHeaders) {
+            headers = options.headers;
+        } else {
+            headers = new HttpHeaders(options?.headers);
+        }
+        // Advertise the response content type declared in the spec
+        if (!headers.has('Accept')) {
+            headers = headers.set('Accept', 'application/json');
+        }
+
+        return this.httpClient.request('get', url, {
+            observe,
+            headers,
+            reportProgress: options?.reportProgress,
+            withCredentials: options?.withCredentials,
+            context: this.createContextWithClientId(options?.context)
+        });
+    }
+
+    getShopCodes(observe?: 'body', options?: RequestOptions<'json'>): Observable<Array<ShopCodeDTO>>;
+    getShopCodes(observe?: 'response', options?: RequestOptions<'json'>): Observable<HttpResponse<Array<ShopCodeDTO>>>;
+    getShopCodes(observe?: 'events', options?: RequestOptions<'json'>): Observable<HttpEvent<Array<ShopCodeDTO>>>;
+    getShopCodes(observe?: 'body' | 'events' | 'response', options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>): Observable<any> {
+        const url = `${this.basePath}/api/shops/codes`;
 
         let headers: HttpHeaders;
         if (options?.headers instanceof HttpHeaders) {

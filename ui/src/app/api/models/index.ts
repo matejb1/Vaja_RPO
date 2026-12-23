@@ -78,6 +78,15 @@ export interface ShopDTO {
     addressId?: number;
 }
 
+export interface ShopCodeDTO {
+    id?: number;
+    name?: string;
+    streetName?: string;
+    streetNumber?: string;
+    postalCode?: string;
+    city?: string;
+}
+
 export interface PageMetadata {
     size: number;
     number: number;

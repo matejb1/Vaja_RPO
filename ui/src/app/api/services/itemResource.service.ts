@@ -29,7 +29,7 @@ export class ItemResourceService {
     getItems(request?: GetItemsParams, observe?: 'response', options?: RequestOptions<'json'>): Observable<HttpResponse<PagedModelItemDTO>>;
     getItems(request?: GetItemsParams, observe?: 'events', options?: RequestOptions<'json'>): Observable<HttpEvent<PagedModelItemDTO>>;
     getItems(request?: GetItemsParams, observe?: 'body' | 'events' | 'response', options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>): Observable<any> {
-        const { idGreaterThan, idLessThan, idGreaterThanOrEqual, idLessThanOrEqual, idEquals, idNotEquals, idSpecified, idIn, idNotIn, titleContains, titleDoesNotContain, titleEquals, titleNotEquals, titleSpecified, titleIn, titleNotIn, descriptionContains, descriptionDoesNotContain, descriptionEquals, descriptionNotEquals, descriptionSpecified, descriptionIn, descriptionNotIn, stockGreaterThan, stockLessThan, stockGreaterThanOrEqual, stockLessThanOrEqual, stockEquals, stockNotEquals, stockSpecified, stockIn, stockNotIn, itemPriceNoVatGreaterThan, itemPriceNoVatLessThan, itemPriceNoVatGreaterThanOrEqual, itemPriceNoVatLessThanOrEqual, itemPriceNoVatEquals, itemPriceNoVatNotEquals, itemPriceNoVatSpecified, itemPriceNoVatIn, itemPriceNoVatNotIn, itemPriceVatGreaterThan, itemPriceVatLessThan, itemPriceVatGreaterThanOrEqual, itemPriceVatLessThanOrEqual, itemPriceVatEquals, itemPriceVatNotEquals, itemPriceVatSpecified, itemPriceVatIn, itemPriceVatNotIn, vatGreaterThan, vatLessThan, vatGreaterThanOrEqual, vatLessThanOrEqual, vatEquals, vatNotEquals, vatSpecified, vatIn, vatNotIn, brandIdGreaterThan, brandIdLessThan, brandIdGreaterThanOrEqual, brandIdLessThanOrEqual, brandIdEquals, brandIdNotEquals, brandIdSpecified, brandIdIn, brandIdNotIn, categoryIdGreaterThan, categoryIdLessThan, categoryIdGreaterThanOrEqual, categoryIdLessThanOrEqual, categoryIdEquals, categoryIdNotEquals, categoryIdSpecified, categoryIdIn, categoryIdNotIn, supplierIdGreaterThan, supplierIdLessThan, supplierIdGreaterThanOrEqual, supplierIdLessThanOrEqual, supplierIdEquals, supplierIdNotEquals, supplierIdSpecified, supplierIdIn, supplierIdNotIn, createdDateGreaterThan, createdDateLessThan, createdDateGreaterThanOrEqual, createdDateLessThanOrEqual, createdDateEquals, createdDateNotEquals, createdDateSpecified, createdDateIn, createdDateNotIn, distinct, page, size, sort } = request ?? {};
+        const { idGreaterThan, idLessThan, idGreaterThanOrEqual, idLessThanOrEqual, idEquals, idNotEquals, idSpecified, idIn, idNotIn, titleContains, titleDoesNotContain, titleEquals, titleNotEquals, titleSpecified, titleIn, titleNotIn, descriptionContains, descriptionDoesNotContain, descriptionEquals, descriptionNotEquals, descriptionSpecified, descriptionIn, descriptionNotIn, stockGreaterThan, stockLessThan, stockGreaterThanOrEqual, stockLessThanOrEqual, stockEquals, stockNotEquals, stockSpecified, stockIn, stockNotIn, itemPriceNoVatGreaterThan, itemPriceNoVatLessThan, itemPriceNoVatGreaterThanOrEqual, itemPriceNoVatLessThanOrEqual, itemPriceNoVatEquals, itemPriceNoVatNotEquals, itemPriceNoVatSpecified, itemPriceNoVatIn, itemPriceNoVatNotIn, itemPriceVatGreaterThan, itemPriceVatLessThan, itemPriceVatGreaterThanOrEqual, itemPriceVatLessThanOrEqual, itemPriceVatEquals, itemPriceVatNotEquals, itemPriceVatSpecified, itemPriceVatIn, itemPriceVatNotIn, vatGreaterThan, vatLessThan, vatGreaterThanOrEqual, vatLessThanOrEqual, vatEquals, vatNotEquals, vatSpecified, vatIn, vatNotIn, brandIdGreaterThan, brandIdLessThan, brandIdGreaterThanOrEqual, brandIdLessThanOrEqual, brandIdEquals, brandIdNotEquals, brandIdSpecified, brandIdIn, brandIdNotIn, categoryIdGreaterThan, categoryIdLessThan, categoryIdGreaterThanOrEqual, categoryIdLessThanOrEqual, categoryIdEquals, categoryIdNotEquals, categoryIdSpecified, categoryIdIn, categoryIdNotIn, supplierIdGreaterThan, supplierIdLessThan, supplierIdGreaterThanOrEqual, supplierIdLessThanOrEqual, supplierIdEquals, supplierIdNotEquals, supplierIdSpecified, supplierIdIn, supplierIdNotIn, shopIdGreaterThan, shopIdLessThan, shopIdGreaterThanOrEqual, shopIdLessThanOrEqual, shopIdEquals, shopIdNotEquals, shopIdSpecified, shopIdIn, shopIdNotIn, createdDateGreaterThan, createdDateLessThan, createdDateGreaterThanOrEqual, createdDateLessThanOrEqual, createdDateEquals, createdDateNotEquals, createdDateSpecified, createdDateIn, createdDateNotIn, distinct, page, size, sort } = request ?? {};
         const url = `${this.basePath}/api/items`;
 
         let params = new HttpParams();
@@ -290,6 +290,33 @@ export class ItemResourceService {
         }
         if (supplierIdNotIn != null) {
             params = HttpParamsBuilder.addToHttpParams(params, supplierIdNotIn, 'supplierId.notIn');
+        }
+        if (shopIdGreaterThan != null) {
+            params = HttpParamsBuilder.addToHttpParams(params, shopIdGreaterThan, 'shopId.greaterThan');
+        }
+        if (shopIdLessThan != null) {
+            params = HttpParamsBuilder.addToHttpParams(params, shopIdLessThan, 'shopId.lessThan');
+        }
+        if (shopIdGreaterThanOrEqual != null) {
+            params = HttpParamsBuilder.addToHttpParams(params, shopIdGreaterThanOrEqual, 'shopId.greaterThanOrEqual');
+        }
+        if (shopIdLessThanOrEqual != null) {
+            params = HttpParamsBuilder.addToHttpParams(params, shopIdLessThanOrEqual, 'shopId.lessThanOrEqual');
+        }
+        if (shopIdEquals != null) {
+            params = HttpParamsBuilder.addToHttpParams(params, shopIdEquals, 'shopId.equals');
+        }
+        if (shopIdNotEquals != null) {
+            params = HttpParamsBuilder.addToHttpParams(params, shopIdNotEquals, 'shopId.notEquals');
+        }
+        if (shopIdSpecified != null) {
+            params = HttpParamsBuilder.addToHttpParams(params, shopIdSpecified, 'shopId.specified');
+        }
+        if (shopIdIn != null) {
+            params = HttpParamsBuilder.addToHttpParams(params, shopIdIn, 'shopId.in');
+        }
+        if (shopIdNotIn != null) {
+            params = HttpParamsBuilder.addToHttpParams(params, shopIdNotIn, 'shopId.notIn');
         }
         if (createdDateGreaterThan != null) {
             params = HttpParamsBuilder.addToHttpParams(params, createdDateGreaterThan, 'createdDate.greaterThan');
