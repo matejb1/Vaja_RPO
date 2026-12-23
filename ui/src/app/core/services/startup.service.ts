@@ -7,6 +7,7 @@ import {
   SessionResourceService,
   SupplierResourceService,
   UserResourceService,
+  ShopResourceService
 } from "../../api";
 import { forkJoin, Observable, of, switchMap, tap } from "rxjs";
 import { KeycloakService } from "./keycloak.service";
@@ -21,7 +22,7 @@ export class StartupService {
   private readonly brandResource = inject(BrandResourceService);
   private readonly categoryResource = inject(CategoryResourceService);
   private readonly supplierResource = inject(SupplierResourceService);
-
+  private readonly shopResource = inject(ShopResourceService);
   init(): Observable<unknown> {
     // najprej en sam klic, ki nastavi cookie session_key, šele nato ostali (vzporedni) klici
     return this.sessionResourceService.initSession().pipe(
@@ -31,6 +32,7 @@ export class StartupService {
         this.brandResource.getBrandsCodes().pipe(tap(l => this.store.setBrands(l))),
         this.categoryResource.getAllCategories().pipe(tap(l => this.store.setCategories(l))),
         this.supplierResource.getAllSuppliers().pipe(tap(l => this.store.setSuppliers(l))),
+        this.shopResource.getShopCodes().pipe(tap(l => this.store.setShops(l))),
       ]))
     );
   }

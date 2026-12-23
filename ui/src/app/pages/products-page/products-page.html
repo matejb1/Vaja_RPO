@@ -5,6 +5,7 @@
         <app-filter-pills [label]="'products.brands' | translate" [options]="brandOptions()" [selected]="selectedBrands()" (selectedChange)="onBrandsChange($event)" />
         <app-filter-pills [label]="'products.categories' | translate" [options]="categoryOptions()" [selected]="selectedCategories()" (selectedChange)="onCategoriesChange($event)" />
         <app-filter-pills [label]="'products.suppliers' | translate" [options]="supplierOptions()" [selected]="selectedSuppliers()" (selectedChange)="onSuppliersChange($event)" />
+        <app-filter-pills [label]="'navigation.shops' | translate" [options]="shopOptions()" [selected]="selectedShops()" (selectedChange)="onShopsChange($event)" />      
         <app-filter-pills [label]="'products.availability' | translate" [options]="[{ id: 1, label: 'products.inStock' | translate }]" [selected]="selectedInStock()" (selectedChange)="onInStockChange($event)" />
   </div>
 

@@ -47,10 +47,12 @@ export class ProductsPage {
   // ?inStock=true shows only items that are in stock
   readonly onlyInStock = computed(() => this.urlParams().get('inStock') === 'true');
   readonly selectedSuppliers = computed(() => this.idsFromUrl('supplier'));
+  readonly selectedShops = computed(() => this.idsFromUrl('shop'));
   // the in-stock filter is a single pill, its id is always 1
   readonly selectedInStock = computed(() => (this.onlyInStock() ? [1] : []));
   readonly hasFilters = computed(() =>
-    this.selectedBrands().length > 0 || this.selectedCategories().length > 0 || this.onlyInStock() || this.selectedSuppliers().length > 0,
+    this.selectedBrands().length > 0 || this.selectedCategories().length > 0 || this.onlyInStock() || this.selectedSuppliers().length > 0 ||
+    this.selectedShops().length > 0,
   );
 
   readonly brandOptions = computed<FilterOption[]>(() =>
@@ -59,6 +61,10 @@ export class ProductsPage {
 
   readonly supplierOptions = computed<FilterOption[]>(() =>
     this.store.suppliers().map(supplier => ({ id: supplier.id ?? 0, label: supplier.name ?? '' })),
+  );
+
+  readonly shopOptions = computed<FilterOption[]>(() =>
+    this.store.shops().map(shop => ({ id: shop.id ?? 0, label: shop.name ?? '' })),
   );
 
   // items belong only to subcategories, so main categories are left out
@@ -79,6 +85,7 @@ export class ProductsPage {
     categoryIdIn: this.selectedCategories(),
     stockGreaterThan: this.onlyInStock() ? 0 : undefined,
     supplierIdIn: this.selectedSuppliers(),
+    shopIdIn: this.selectedShops(),
     // id keeps the order stable, so no item is repeated or skipped between pages
     sort: this.selectedSort() ? [this.selectedSort(), 'id,asc'] : ['id,asc'],
   }));
@@ -136,6 +143,10 @@ export class ProductsPage {
     this.updateUrl({ supplier, page: null });
   }
 
+  onShopsChange(shop: number[]): void {
+    this.updateUrl({ shop, page: null });
+  }
+
   onPageChange(page: number): void {
     this.updateUrl({ page: page > 0 ? page + 1 : null });
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -150,6 +161,6 @@ export class ProductsPage {
   }
 
   clearFilters(): void {
-    this.updateUrl({ brand: null, category: null, page: null, inStock: null, supplier: null });
+    this.updateUrl({ brand: null, category: null, page: null, inStock: null, supplier: null, shop: null });  
   }
 }
