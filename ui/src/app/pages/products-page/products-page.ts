@@ -2,7 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { catchError, of, switchMap, tap } from 'rxjs';
+import { catchError, debounceTime, of, Subject, switchMap, tap } from 'rxjs';
 import { ItemDTO, ItemResourceService } from '../../api';
 import { LanguageService } from '../../core/services/language.service';
 import { StoreService } from '../../core/services/store.service';
@@ -13,6 +13,8 @@ import { getCategoryName } from '../../utils/category-utils';
 
 // 12 fills whole rows with 2, 3 or 4 columns on every screen size
 const PAGE_SIZE = 12;
+// waits until the user stops typing, so not every letter is sent to the backend
+const SEARCH_DELAY_MS = 300;
 // value is sent to the backend, label is a translation key
 const SORT_OPTIONS = [
   { value: '', label: 'products.sortDefault' },
@@ -38,9 +40,15 @@ export class ProductsPage {
   readonly items = signal<ItemDTO[]>([]);
   readonly loading = signal<boolean>(true);
   readonly refreshing = signal<boolean>(false);
+  // fold and unfold menu for filters
+  readonly filtersOpen = signal<boolean>(false);
 
   // filters, sorting and page are kept in the URL, e.g. /products?brand=1&category=3&sort=title,asc&page=2
   private readonly urlParams = toSignal(this.route.queryParamMap, { initialValue: this.route.snapshot.queryParamMap });
+
+  // ?search=text shows only items with this text in the title
+  readonly search = computed(() => this.urlParams().get('search') ?? '');
+  private readonly searchChanges = new Subject<string>();
 
   readonly selectedBrands = computed(() => this.idsFromUrl('brand'));
   readonly selectedCategories = computed(() => this.idsFromUrl('category'));
@@ -50,11 +58,12 @@ export class ProductsPage {
   readonly selectedShops = computed(() => this.idsFromUrl('shop'));
   // the in-stock filter is a single pill, its id is always 1
   readonly selectedInStock = computed(() => (this.onlyInStock() ? [1] : []));
-  readonly hasFilters = computed(() =>
-    this.selectedBrands().length > 0 || this.selectedCategories().length > 0 || this.onlyInStock() || this.selectedSuppliers().length > 0 ||
-    this.selectedShops().length > 0,
+  // number of selected pills, the search is not counted because it is always visible
+  readonly activeFilterCount = computed(() =>
+    this.selectedBrands().length + this.selectedCategories().length + this.selectedSuppliers().length +
+    this.selectedShops().length + this.selectedInStock().length,
   );
-
+  readonly hasFilters = computed(() => this.activeFilterCount() > 0 || this.search() !== '');
   readonly brandOptions = computed<FilterOption[]>(() =>
     this.store.brands().map(brand => ({ id: brand.id ?? 0, label: brand.name ?? '' })),
   );
@@ -81,6 +90,7 @@ export class ProductsPage {
   });
 
   private readonly filters = computed(() => ({
+    titleContains: this.search().trim() || undefined, // empty search is not sent
     brandIdIn: this.selectedBrands(),
     categoryIdIn: this.selectedCategories(),
     stockGreaterThan: this.onlyInStock() ? 0 : undefined,
@@ -100,6 +110,11 @@ export class ProductsPage {
   private readonly request = computed(() => ({ ...this.filters(), page: this.page(), size: PAGE_SIZE }));
 
   constructor() {
+    // puts the search text in the URL
+    this.searchChanges
+      .pipe(debounceTime(SEARCH_DELAY_MS), takeUntilDestroyed())
+      .subscribe(search => this.updateUrl({ search: search || null, page: null }));
+
     // loads items when the page opens and again after every filter, sort or page change
     toObservable(this.request)
       .pipe(
@@ -130,6 +145,11 @@ export class ProductsPage {
     });
   }
 
+  // called after every typed letter
+  onSearchChange(event: Event): void {
+    this.searchChanges.next((event.target as HTMLInputElement).value);
+  }
+
   // a new filter or sorting always starts on the first page
   onBrandsChange(brand: number[]): void {
     this.updateUrl({ brand, page: null });
@@ -155,12 +175,16 @@ export class ProductsPage {
   onSortChange(event: Event): void {
     this.updateUrl({ sort: (event.target as HTMLSelectElement).value || null, page: null });
   }
-  
+
   onInStockChange(selected: number[]): void {
     this.updateUrl({ inStock: selected.length > 0 ? 'true' : null, page: null });
   }
 
+  toggleFilters(): void {
+    this.filtersOpen.update(open => !open);
+  }
+
   clearFilters(): void {
-    this.updateUrl({ brand: null, category: null, page: null, inStock: null, supplier: null, shop: null });  
+    this.updateUrl({ brand: null, category: null, page: null, inStock: null, supplier: null, shop: null, search: null });
   }
 }
