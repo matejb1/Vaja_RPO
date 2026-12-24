@@ -2,6 +2,7 @@ package com.mycompany.eshop.service;
 
 import com.mycompany.eshop.dto.CartItemDetailDTO;
 import com.mycompany.eshop.dto.ConfirmOrderDTO;
+import java.math.BigDecimal;
 
 import java.util.List;
 
@@ -14,4 +15,5 @@ public interface CartService {
     void confirmOrder(ConfirmOrderDTO confirmOrderDTO);
     void cancelOrder();
     void removePastCarts();
+    BigDecimal getDeliveryPrice();
 }

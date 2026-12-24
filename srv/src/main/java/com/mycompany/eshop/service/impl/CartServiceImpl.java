@@ -28,6 +28,7 @@ import java.util.List;
 import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -40,6 +41,7 @@ public class CartServiceImpl implements CartService {
     private static final String ORDER_STATUS_PENDING_CODE = "PENDING";
 
     private final OrderStatus ORDER_STATUS_PENDING;
+    private final BigDecimal DELIVERY_PRICE;
 
     private final ItemRepository itemRepository;
     private final CartRepository cartRepository;
@@ -52,7 +54,9 @@ public class CartServiceImpl implements CartService {
 
     CartServiceImpl(ItemRepository itemRepository, CartRepository cartRepository, UserRepository userRepository,
                     CartItemRepository cartItemRepository, OrderRepository orderRepository, CartItemMapper cartItemMapper,
-                    OrderItemRepository orderItemRepository, OrderStatusRepository orderStatusRepository) {
+                    OrderItemRepository orderItemRepository, OrderStatusRepository orderStatusRepository,
+                    @Value("${eshop.delivery-price}") BigDecimal deliveryPrice) {
+        this.DELIVERY_PRICE = deliveryPrice;
         this.orderItemRepository = orderItemRepository;
         this.orderStatusRepository = orderStatusRepository;
         this.itemRepository = itemRepository;
@@ -180,9 +184,18 @@ public class CartServiceImpl implements CartService {
         order.setCard(confirmOrderDTO.isCard());
         order.setUser(cart.getUser());
         order.setStatus(ORDER_STATUS_PENDING);
+        // DDV samo od izdelkov, zato ga izračunamo pred prištevanjem dostave
+        order.setVat(totalPriceVat.subtract(totalPriceNoVat));
+        order.setDelivery(confirmOrderDTO.isDelivery());
+        if (confirmOrderDTO.isDelivery()) {
+            order.setDeliveryPrice(DELIVERY_PRICE);
+            totalPriceVat = totalPriceVat.add(DELIVERY_PRICE);
+            totalPriceNoVat = totalPriceNoVat.add(DELIVERY_PRICE);
+        } else {
+            order.setDeliveryPrice(BigDecimal.ZERO);
+        }
         order.setTotalPriceVat(totalPriceVat);
         order.setTotalPriceNoVat(totalPriceNoVat);
-        order.setVat(totalPriceVat.subtract(totalPriceNoVat));
         order = orderRepository.save(order);
 
         for (CartItem cartItem : cartItems) {
@@ -262,4 +275,8 @@ public class CartServiceImpl implements CartService {
         return cartItemRepository.save(cartItem);
     }
 
+    @Override
+    public BigDecimal getDeliveryPrice() {
+        return DELIVERY_PRICE;
+    }
 }
