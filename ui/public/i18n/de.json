@@ -87,6 +87,7 @@
         "description": "Beschreibung",
         "notFound": "Dieses Produkt kann nicht angezeigt werden.",
         "supplier": "Lieferant",
+        "shop": "Shop",
         "rating": "Bewertung",
         "noRating": "Keine Bewertungen",
         "reviewCount": "Bewertungen",

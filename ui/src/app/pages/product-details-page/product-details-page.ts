@@ -23,7 +23,7 @@ export class ProductDetailsPage {
   private readonly itemResourceService: ItemResourceService = inject(ItemResourceService);
   private readonly languageService: LanguageService = inject(LanguageService);
   private readonly store: StoreService = inject(StoreService);
-    private readonly destroyRef: DestroyRef = inject(DestroyRef);
+  private readonly destroyRef: DestroyRef = inject(DestroyRef);
 
   // back to the product list with the same filters, sorting and page
   readonly backUrl: UrlTree = this.getBackUrl(inject(Router));
@@ -38,6 +38,7 @@ export class ProductDetailsPage {
   // names come from the store, the item has only their ids
   readonly brandName = computed(() => this.store.brands().find(brand => brand.id === this.item()?.brandId)?.name ?? '');
   readonly supplierName = computed(() => this.store.suppliers().find(supplier => supplier.id === this.item()?.supplierId)?.name ?? '');
+  readonly shopName = computed(() => this.store.shops().find(shop => shop.id === this.item()?.idShop)?.name ?? '');
   readonly categoryName = computed(() => {
     const category = this.store.categories().find(c => c.id === this.item()?.categoryId);
     return category ? getCategoryName(category, this.languageService.getCurrentLanguage()) : '';
