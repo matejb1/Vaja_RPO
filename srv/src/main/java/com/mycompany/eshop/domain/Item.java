@@ -71,6 +71,9 @@ public class Item extends AbstractAuditingEntity<Long> implements Serializable {
     @OneToMany(mappedBy = "item")
     private Set<Review> reviews = new HashSet<>();
 
+    @OneToMany(mappedBy = "item")
+    private Set<ItemSpecification> specifications = new HashSet<>();
+
     @Override
     public Long getId() {
         return id;
@@ -202,5 +205,13 @@ public class Item extends AbstractAuditingEntity<Long> implements Serializable {
 
     public void setReviews(Set<Review> reviews) {
         this.reviews = reviews;
+    }
+
+    public Set<ItemSpecification> getSpecifications() {
+        return specifications;
+    }
+
+    public void setSpecifications(Set<ItemSpecification> specifications) {
+        this.specifications = specifications;
     }
 }

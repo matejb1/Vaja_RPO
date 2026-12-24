@@ -22,6 +22,7 @@ public interface ItemMapper {
     @Mapping(target = "brandLogo", source = "brand.logo")
     @Mapping(target = "avgRating", ignore = true)
     @Mapping(target = "idShop", ignore = true)
+    @Mapping(target = "specifications", ignore = true)
     ItemDetailDTO toDetailDto(Item entity);
 
     @Mapping(target = "brand", ignore = true)
@@ -29,6 +30,7 @@ public interface ItemMapper {
     @Mapping(target = "supplier", ignore = true)
     @Mapping(target = "shopItems", ignore = true)
     @Mapping(target = "reviews", ignore = true)
+    @Mapping(target = "specifications", ignore = true)
     @Mapping(target = "longDescription", ignore = true)
     @Mapping(target = "websiteUrl", ignore = true)
     @Mapping(target = "warranty", ignore = true)
