@@ -9,6 +9,7 @@ services:
     volumes:
       - sql_data:/var/opt/mssql
       - ./srv/scripts/keycloak/keycloak.bak:/backup/keycloak.bak:ro
+      - ./srv/scripts/sql/images:/images:ro
 
   db-init:
     image: mcr.microsoft.com/mssql/server:2025-CU11-ubuntu-24.04

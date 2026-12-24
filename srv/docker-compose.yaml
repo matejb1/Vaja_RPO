@@ -12,6 +12,7 @@ services:
       TZ: Europe/Ljubljana
     volumes:
       - sql_data:/var/opt/mssql
+      - ./scripts/sql/images:/images:ro
   keycloak:
     image: quay.io/keycloak/keycloak:26.7.3
     container_name: keycloak
