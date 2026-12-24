@@ -180,6 +180,7 @@ export interface ItemDetailDTO {
     avgRating?: number;
     idShop?: number;
     longDescription?: string;
+    websiteUrl?: string;
 }
 
 export interface CategoryDTO {

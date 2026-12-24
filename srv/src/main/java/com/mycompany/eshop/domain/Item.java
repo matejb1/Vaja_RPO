@@ -27,6 +27,9 @@ public class Item extends AbstractAuditingEntity<Long> implements Serializable {
     @Column(name = "LONG_DESCRIPTION")
     private String longDescription;
 
+    @Column(name = "WEBSITE_URL", length = 500)
+    private String websiteUrl;
+
     @Column(name = "STOCK")
     private int stock;
 
@@ -96,6 +99,14 @@ public class Item extends AbstractAuditingEntity<Long> implements Serializable {
 
     public void setLongDescription(String longDescription) {
         this.longDescription = longDescription;
+    }
+
+    public String getWebsiteUrl() {
+        return websiteUrl;
+    }
+
+    public void setWebsiteUrl(String websiteUrl) {
+        this.websiteUrl = websiteUrl;
     }
 
     public int getStock() {
