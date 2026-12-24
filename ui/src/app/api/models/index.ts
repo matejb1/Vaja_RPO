@@ -178,6 +178,7 @@ export interface ItemDetailDTO {
     supplierId?: number;
     brandLogo?: string;
     avgRating?: number;
+    idShop?: number;
 }
 
 export interface DemoDTO {

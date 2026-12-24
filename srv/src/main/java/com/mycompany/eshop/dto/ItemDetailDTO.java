@@ -6,6 +6,15 @@ package com.mycompany.eshop.dto;
 public class ItemDetailDTO extends ItemDTO {
     private byte[] brandLogo;
     private Double avgRating;
+    private Long idShop;
+
+    public Long getIdShop() {
+        return idShop;
+    }
+
+    public void setIdShop(Long idShop) {
+        this.idShop = idShop;
+    }
 
     public Double getAvgRating() {
         return avgRating;

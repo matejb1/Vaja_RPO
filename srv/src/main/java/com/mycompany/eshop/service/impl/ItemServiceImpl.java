@@ -7,6 +7,7 @@ import com.mycompany.eshop.exception.BusinessErrorCode;
 import com.mycompany.eshop.exception.RuleViolationException;
 import com.mycompany.eshop.repository.ItemRepository;
 import com.mycompany.eshop.repository.ReviewRepository;
+import com.mycompany.eshop.repository.ShopItemRepository;
 import com.mycompany.eshop.service.ItemService;
 import com.mycompany.eshop.service.mapper.ItemMapper;
 import org.springframework.stereotype.Service;
@@ -19,11 +20,14 @@ public class ItemServiceImpl implements ItemService {
     private final ItemRepository itemRepository;
     private final ItemMapper itemMapper;
     private final ReviewRepository reviewRepository;
+    private final ShopItemRepository shopItemRepository;
 
-    ItemServiceImpl(ItemRepository itemRepository, ItemMapper itemMapper, ReviewRepository reviewRepository) {
+    ItemServiceImpl(ItemRepository itemRepository, ItemMapper itemMapper, ReviewRepository reviewRepository,
+                    ShopItemRepository shopItemRepository) {
         this.itemRepository = itemRepository;
         this.itemMapper = itemMapper;
         this.reviewRepository = reviewRepository;
+        this.shopItemRepository = shopItemRepository;
     }
 
     @Override
@@ -33,6 +37,9 @@ public class ItemServiceImpl implements ItemService {
             .map(itemMapper::toDetailDto)
             .orElseThrow(() -> new RuleViolationException(BusinessErrorCode.ITEM_NOT_EXISTS, Long.toString(id)));
         dto.setAvgRating(reviewRepository.findAverageRatingByItemId(id));
+        dto.setIdShop(shopItemRepository.findFirstByItemIdOrderByIdAsc(id)
+            .map(si -> si.getShop().getId())
+            .orElse(null));
         return dto;
     }
 

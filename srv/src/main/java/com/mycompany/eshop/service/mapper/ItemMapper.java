@@ -21,6 +21,7 @@ public interface ItemMapper {
     @Mapping(target = "supplierId", source = "supplier.id")
     @Mapping(target = "brandLogo", source = "brand.logo")
     @Mapping(target = "avgRating", ignore = true)
+    @Mapping(target = "idShop", ignore = true)
     ItemDetailDTO toDetailDto(Item entity);
 
     @Mapping(target = "brand", ignore = true)
