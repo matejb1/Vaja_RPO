@@ -46,10 +46,10 @@
           <!-- name, description and supplier -->
           <div class="flex flex-col gap-4 rounded-2xl border border-card-border bg-card p-6">
             <h1 class="font-display text-2xl font-extrabold leading-tight">{{ item.title }}</h1>
-            @if (item.description) {
+            @if (item.longDescription) {
               <section>
                 <h2 class="mb-1 font-display text-lg font-bold">{{ 'productDetails.description' | translate }}:</h2>
-                <p class="leading-relaxed">{{ item.description }}</p>
+                <p class="leading-relaxed">{{ item.longDescription }}</p>
               </section>
             }
 

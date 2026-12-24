@@ -21,8 +21,11 @@ public class Item extends AbstractAuditingEntity<Long> implements Serializable {
     @Column(name = "TITLE", length = 150)
     private String title;
 
-    @Column(name = "DESCRIPTION")
-    private String description;
+    @Column(name = "SHORT_DESCRIPTION", length = 500)
+    private String shortDescription;
+
+    @Column(name = "LONG_DESCRIPTION")
+    private String longDescription;
 
     @Column(name = "STOCK")
     private int stock;
@@ -79,12 +82,20 @@ public class Item extends AbstractAuditingEntity<Long> implements Serializable {
         this.title = title;
     }
 
-    public String getDescription() {
-        return description;
+    public String getShortDescription() {
+        return shortDescription;
     }
 
-    public void setDescription(String description) {
-        this.description = description;
+    public void setShortDescription(String shortDescription) {
+        this.shortDescription = shortDescription;
+    }
+
+    public String getLongDescription() {
+        return longDescription;
+    }
+
+    public void setLongDescription(String longDescription) {
+        this.longDescription = longDescription;
     }
 
     public int getStock() {
