@@ -86,7 +86,13 @@
         "vat": "VAT",
         "description": "Description",
         "notFound": "This product cannot be shown.",
-        "supplier": "Supplier"
+        "supplier": "Supplier",
+        "rating": "Rating",
+        "noRating": "No ratings",
+        "reviewCount": "Review count",
+        "addReview": "Post your own review",
+        "comment": "Comment",
+        "save": "Save"
     },
     "cart": {
         "title": "Cart",

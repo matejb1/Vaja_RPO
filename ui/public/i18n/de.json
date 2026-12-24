@@ -86,7 +86,13 @@
         "vat": "MwSt.",
         "description": "Beschreibung",
         "notFound": "Dieses Produkt kann nicht angezeigt werden.",
-        "supplier": "Lieferant"
+        "supplier": "Lieferant",
+        "rating": "Bewertung",
+        "noRating": "Keine Bewertungen",
+        "reviewCount": "Bewertungen",
+        "addReview": "Eigene Bewertung schreiben",
+        "comment": "Kommentar",
+        "save": "Speichern"
     },
     "cart": {
         "title": "Warenkorb",
