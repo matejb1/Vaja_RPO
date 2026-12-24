@@ -29,7 +29,7 @@ export class ItemResourceService {
     getItems(request?: GetItemsParams, observe?: 'response', options?: RequestOptions<'json'>): Observable<HttpResponse<PagedModelItemDTO>>;
     getItems(request?: GetItemsParams, observe?: 'events', options?: RequestOptions<'json'>): Observable<HttpEvent<PagedModelItemDTO>>;
     getItems(request?: GetItemsParams, observe?: 'body' | 'events' | 'response', options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>): Observable<any> {
-        const { idGreaterThan, idLessThan, idGreaterThanOrEqual, idLessThanOrEqual, idEquals, idNotEquals, idSpecified, idIn, idNotIn, titleContains, titleDoesNotContain, titleEquals, titleNotEquals, titleSpecified, titleIn, titleNotIn, descriptionContains, descriptionDoesNotContain, descriptionEquals, descriptionNotEquals, descriptionSpecified, descriptionIn, descriptionNotIn, stockGreaterThan, stockLessThan, stockGreaterThanOrEqual, stockLessThanOrEqual, stockEquals, stockNotEquals, stockSpecified, stockIn, stockNotIn, itemPriceNoVatGreaterThan, itemPriceNoVatLessThan, itemPriceNoVatGreaterThanOrEqual, itemPriceNoVatLessThanOrEqual, itemPriceNoVatEquals, itemPriceNoVatNotEquals, itemPriceNoVatSpecified, itemPriceNoVatIn, itemPriceNoVatNotIn, itemPriceVatGreaterThan, itemPriceVatLessThan, itemPriceVatGreaterThanOrEqual, itemPriceVatLessThanOrEqual, itemPriceVatEquals, itemPriceVatNotEquals, itemPriceVatSpecified, itemPriceVatIn, itemPriceVatNotIn, vatGreaterThan, vatLessThan, vatGreaterThanOrEqual, vatLessThanOrEqual, vatEquals, vatNotEquals, vatSpecified, vatIn, vatNotIn, brandIdGreaterThan, brandIdLessThan, brandIdGreaterThanOrEqual, brandIdLessThanOrEqual, brandIdEquals, brandIdNotEquals, brandIdSpecified, brandIdIn, brandIdNotIn, categoryIdGreaterThan, categoryIdLessThan, categoryIdGreaterThanOrEqual, categoryIdLessThanOrEqual, categoryIdEquals, categoryIdNotEquals, categoryIdSpecified, categoryIdIn, categoryIdNotIn, supplierIdGreaterThan, supplierIdLessThan, supplierIdGreaterThanOrEqual, supplierIdLessThanOrEqual, supplierIdEquals, supplierIdNotEquals, supplierIdSpecified, supplierIdIn, supplierIdNotIn, shopIdGreaterThan, shopIdLessThan, shopIdGreaterThanOrEqual, shopIdLessThanOrEqual, shopIdEquals, shopIdNotEquals, shopIdSpecified, shopIdIn, shopIdNotIn, createdDateGreaterThan, createdDateLessThan, createdDateGreaterThanOrEqual, createdDateLessThanOrEqual, createdDateEquals, createdDateNotEquals, createdDateSpecified, createdDateIn, createdDateNotIn, distinct, page, size, sort } = request ?? {};
+        const { idGreaterThan, idLessThan, idGreaterThanOrEqual, idLessThanOrEqual, idEquals, idNotEquals, idSpecified, idIn, idNotIn, titleContains, titleDoesNotContain, titleEquals, titleNotEquals, titleSpecified, titleIn, titleNotIn, shortDescriptionContains, shortDescriptionDoesNotContain, shortDescriptionEquals, shortDescriptionNotEquals, shortDescriptionSpecified, shortDescriptionIn, shortDescriptionNotIn, stockGreaterThan, stockLessThan, stockGreaterThanOrEqual, stockLessThanOrEqual, stockEquals, stockNotEquals, stockSpecified, stockIn, stockNotIn, itemPriceNoVatGreaterThan, itemPriceNoVatLessThan, itemPriceNoVatGreaterThanOrEqual, itemPriceNoVatLessThanOrEqual, itemPriceNoVatEquals, itemPriceNoVatNotEquals, itemPriceNoVatSpecified, itemPriceNoVatIn, itemPriceNoVatNotIn, itemPriceVatGreaterThan, itemPriceVatLessThan, itemPriceVatGreaterThanOrEqual, itemPriceVatLessThanOrEqual, itemPriceVatEquals, itemPriceVatNotEquals, itemPriceVatSpecified, itemPriceVatIn, itemPriceVatNotIn, vatGreaterThan, vatLessThan, vatGreaterThanOrEqual, vatLessThanOrEqual, vatEquals, vatNotEquals, vatSpecified, vatIn, vatNotIn, brandIdGreaterThan, brandIdLessThan, brandIdGreaterThanOrEqual, brandIdLessThanOrEqual, brandIdEquals, brandIdNotEquals, brandIdSpecified, brandIdIn, brandIdNotIn, categoryIdGreaterThan, categoryIdLessThan, categoryIdGreaterThanOrEqual, categoryIdLessThanOrEqual, categoryIdEquals, categoryIdNotEquals, categoryIdSpecified, categoryIdIn, categoryIdNotIn, supplierIdGreaterThan, supplierIdLessThan, supplierIdGreaterThanOrEqual, supplierIdLessThanOrEqual, supplierIdEquals, supplierIdNotEquals, supplierIdSpecified, supplierIdIn, supplierIdNotIn, shopIdGreaterThan, shopIdLessThan, shopIdGreaterThanOrEqual, shopIdLessThanOrEqual, shopIdEquals, shopIdNotEquals, shopIdSpecified, shopIdIn, shopIdNotIn, createdDateGreaterThan, createdDateLessThan, createdDateGreaterThanOrEqual, createdDateLessThanOrEqual, createdDateEquals, createdDateNotEquals, createdDateSpecified, createdDateIn, createdDateNotIn, distinct, page, size, sort } = request ?? {};
         const url = `${this.basePath}/api/items`;
 
         let params = new HttpParams();
@@ -81,26 +81,26 @@ export class ItemResourceService {
         if (titleNotIn != null) {
             params = HttpParamsBuilder.addToHttpParams(params, titleNotIn, 'title.notIn');
         }
-        if (descriptionContains != null) {
-            params = HttpParamsBuilder.addToHttpParams(params, descriptionContains, 'description.contains');
+        if (shortDescriptionContains != null) {
+            params = HttpParamsBuilder.addToHttpParams(params, shortDescriptionContains, 'shortDescription.contains');
         }
-        if (descriptionDoesNotContain != null) {
-            params = HttpParamsBuilder.addToHttpParams(params, descriptionDoesNotContain, 'description.doesNotContain');
+        if (shortDescriptionDoesNotContain != null) {
+            params = HttpParamsBuilder.addToHttpParams(params, shortDescriptionDoesNotContain, 'shortDescription.doesNotContain');
         }
-        if (descriptionEquals != null) {
-            params = HttpParamsBuilder.addToHttpParams(params, descriptionEquals, 'description.equals');
+        if (shortDescriptionEquals != null) {
+            params = HttpParamsBuilder.addToHttpParams(params, shortDescriptionEquals, 'shortDescription.equals');
         }
-        if (descriptionNotEquals != null) {
-            params = HttpParamsBuilder.addToHttpParams(params, descriptionNotEquals, 'description.notEquals');
+        if (shortDescriptionNotEquals != null) {
+            params = HttpParamsBuilder.addToHttpParams(params, shortDescriptionNotEquals, 'shortDescription.notEquals');
         }
-        if (descriptionSpecified != null) {
-            params = HttpParamsBuilder.addToHttpParams(params, descriptionSpecified, 'description.specified');
+        if (shortDescriptionSpecified != null) {
+            params = HttpParamsBuilder.addToHttpParams(params, shortDescriptionSpecified, 'shortDescription.specified');
         }
-        if (descriptionIn != null) {
-            params = HttpParamsBuilder.addToHttpParams(params, descriptionIn, 'description.in');
+        if (shortDescriptionIn != null) {
+            params = HttpParamsBuilder.addToHttpParams(params, shortDescriptionIn, 'shortDescription.in');
         }
-        if (descriptionNotIn != null) {
-            params = HttpParamsBuilder.addToHttpParams(params, descriptionNotIn, 'description.notIn');
+        if (shortDescriptionNotIn != null) {
+            params = HttpParamsBuilder.addToHttpParams(params, shortDescriptionNotIn, 'shortDescription.notIn');
         }
         if (stockGreaterThan != null) {
             params = HttpParamsBuilder.addToHttpParams(params, stockGreaterThan, 'stock.greaterThan');

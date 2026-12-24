@@ -1,12 +1,21 @@
 package com.mycompany.eshop.dto;
 
 /**
- * Podrobnosti artikla (za details page): vsi podatki itema + logo branda.
+ * Podrobnosti artikla (za details page): vsi podatki itema + dolg opis in logo branda.
  */
 public class ItemDetailDTO extends ItemDTO {
     private byte[] brandLogo;
     private Double avgRating;
     private Long idShop;
+    private String longDescription;
+
+    public String getLongDescription() {
+        return longDescription;
+    }
+
+    public void setLongDescription(String longDescription) {
+        this.longDescription = longDescription;
+    }
 
     public Long getIdShop() {
         return idShop;

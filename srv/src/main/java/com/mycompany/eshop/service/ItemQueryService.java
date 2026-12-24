@@ -57,8 +57,8 @@ public class ItemQueryService extends QueryService<Item> {
         if (criteria.getTitle() != null) {
             spec = spec.and(buildStringSpecification(criteria.getTitle(), Item_.title));
         }
-        if (criteria.getDescription() != null) {
-            spec = spec.and(buildStringSpecification(criteria.getDescription(), Item_.description));
+        if (criteria.getShortDescription() != null) {
+            spec = spec.and(buildStringSpecification(criteria.getShortDescription(), Item_.shortDescription));
         }
         if (criteria.getStock() != null) {
             spec = spec.and(buildRangeSpecification(criteria.getStock(), Item_.stock));

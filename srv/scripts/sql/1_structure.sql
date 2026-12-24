@@ -5,15 +5,6 @@ GO
 
 USE [eshop];
 
-CREATE TABLE [dbo].[DEMO] (
-  [ID]                 BIGINT IDENTITY(1,1) NOT NULL PRIMARY KEY,
-  [NAME]               NVARCHAR(100)        NOT NULL,
-  [LAST_MODIFIED_BY]   NVARCHAR(50)         NOT NULL,
-  [LAST_MODIFIED_DATE] DATETIME2            NOT NULL,
-  [CREATED_DATE]       DATETIME2            NOT NULL,
-  [CREATED_BY]         NVARCHAR(50)         NOT NULL
-);
-
 CREATE TABLE [dbo].[USER] (
   [ID]                 BIGINT IDENTITY(1,1) NOT NULL PRIMARY KEY,
   [USERNAME]           NVARCHAR(50)         NOT NULL,
@@ -90,7 +81,8 @@ CREATE TABLE [dbo].[ADDRESS] (
   CREATE TABLE [dbo].[ITEM] (
     [ID]                 BIGINT IDENTITY(1,1) NOT NULL PRIMARY KEY,
     [TITLE]              NVARCHAR(150)         NOT NULL,
-    [DESCRIPTION]        NVARCHAR(MAX)        NOT NULL,
+    [SHORT_DESCRIPTION]  NVARCHAR(500)        NOT NULL,
+    [LONG_DESCRIPTION]   NVARCHAR(MAX)        NOT NULL,
     [STOCK]              INTEGER              NOT NULL,
     [ID_BRAND]           BIGINT               NOT NULL CONSTRAINT [FK_ITEM_BRAND] FOREIGN KEY REFERENCES [dbo].[BRAND]([ID]),
     [ID_CATEGORY]        BIGINT               NOT NULL CONSTRAINT [FK_ITEM_CATEGORY] FOREIGN KEY REFERENCES [dbo].[CATEGORY]([ID]),

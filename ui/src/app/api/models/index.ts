@@ -148,7 +148,7 @@ export interface OrderStatusDTO {
 export interface ItemDTO {
     id?: number;
     title?: string;
-    description?: string;
+    shortDescription?: string;
     stock?: number;
     itemPriceNoVat?: number;
     itemPriceVat?: number;
@@ -167,7 +167,7 @@ export interface PagedModelItemDTO {
 export interface ItemDetailDTO {
     id?: number;
     title?: string;
-    description?: string;
+    shortDescription?: string;
     stock?: number;
     itemPriceNoVat?: number;
     itemPriceVat?: number;
@@ -179,13 +179,7 @@ export interface ItemDetailDTO {
     brandLogo?: string;
     avgRating?: number;
     idShop?: number;
-}
-
-export interface DemoDTO {
-    id?: number;
-    name?: string;
-    dateTime?: Date;
-    date?: Date;
+    longDescription?: string;
 }
 
 export interface CategoryDTO {
