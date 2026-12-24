@@ -8,6 +8,7 @@ public class ItemDetailDTO extends ItemDTO {
     private Double avgRating;
     private Long idShop;
     private String longDescription;
+    private String websiteUrl;
 
     public String getLongDescription() {
         return longDescription;
@@ -15,6 +16,14 @@ public class ItemDetailDTO extends ItemDTO {
 
     public void setLongDescription(String longDescription) {
         this.longDescription = longDescription;
+    }
+
+    public String getWebsiteUrl() {
+        return websiteUrl;
+    }
+
+    public void setWebsiteUrl(String websiteUrl) {
+        this.websiteUrl = websiteUrl;
     }
 
     public Long getIdShop() {

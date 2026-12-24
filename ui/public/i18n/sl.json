@@ -87,6 +87,7 @@
         "description": "Opis",
         "notFound": "Tega izdelka ni mogoče prikazati.",
         "supplier": "Dobavitelj",
+        "website": "Uradna stran izdelka",
         "shop": "Poslovalnica",
         "rating": "Ocena",
         "noRating": "Brez ocen",

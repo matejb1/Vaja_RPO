@@ -57,6 +57,13 @@
               <p class="text-sm font-semibold text-pill-border-hover">{{ 'productDetails.supplier' | translate }}: {{ supplierName() }}</p>
             }
 
+            @if (item.websiteUrl) {
+              <a [href]="item.websiteUrl" target="_blank" rel="noopener noreferrer"
+                 class="flex w-fit items-center gap-1 text-sm font-semibold underline underline-offset-2 hover:opacity-80">
+                <i class="ti ti-external-link" aria-hidden="true"></i> {{ 'productDetails.website' | translate }}
+              </a>
+            }
+
           </div>
 
           <!-- price, stock and add to cart -->
