@@ -1,2 +1,41 @@
 <h1>{{ 'navigation.contact' | translate }}</h1>
-<p>Tukej je lahko kontaktni obrazec?</p>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="mt-6 flex max-w-xl flex-col gap-4" novalidate>
+  <div class="flex flex-col gap-1">
+    <label for="subject" class="font-bold">Zadeva</label>
+    <input id="subject" type="text" formControlName="subject"
+           class="rounded-lg border border-card-border bg-card p-2">
+    @if (form.controls.subject.touched && form.controls.subject.invalid) {
+      <p class="text-sm text-danger">Zadeva je obvezna.</p>
+    }
+  </div>
+
+  <div class="flex flex-col gap-1">
+    <label for="email" class="font-bold">E-pošta</label>
+    <input id="email" type="email" formControlName="email"
+           class="rounded-lg border border-card-border bg-card p-2">
+    @if (form.controls.email.touched && form.controls.email.invalid) {
+      <p class="text-sm text-danger">
+        {{ form.controls.email.hasError('required') ? 'E-pošta je obvezna.' : 'Vnesite veljaven e-naslov.' }}
+      </p>
+    }
+  </div>
+
+  <div class="flex flex-col gap-1">
+    <label for="message" class="font-bold">Besedilo</label>
+    <textarea id="message" rows="5" formControlName="message"
+              class="rounded-lg border border-card-border bg-card p-2"></textarea>
+    @if (form.controls.message.touched && form.controls.message.invalid) {
+      <p class="text-sm text-danger">Besedilo je obvezno.</p>
+    }
+  </div>
+
+  <button type="submit" [disabled]="form.invalid"
+          class="self-start rounded-lg border border-card-border bg-card px-4 py-2 font-bold disabled:cursor-not-allowed disabled:opacity-50">
+    Pošlji
+  </button>
+
+  @if (submitted()) {
+    <p class="text-success">Uspešno oddano.</p>
+  }
+</form>
