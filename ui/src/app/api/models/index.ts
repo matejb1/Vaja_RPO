@@ -180,8 +180,17 @@ export interface ItemDetailDTO {
     avgRating?: number;
     idShop?: number;
     longDescription?: string;
+    specifications?: Array<ItemSpecificationDTO>;
     websiteUrl?: string;
     warranty?: number;
+}
+
+export interface ItemSpecificationDTO {
+    id?: number;
+    keySl?: string;
+    keyEn?: string;
+    keyDe?: string;
+    value?: string;
 }
 
 export interface CategoryDTO {

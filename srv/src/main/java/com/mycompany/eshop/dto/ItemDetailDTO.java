@@ -1,13 +1,17 @@
 package com.mycompany.eshop.dto;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
- * Podrobnosti artikla (za details page): vsi podatki itema + dolg opis in logo branda.
+ * Podrobnosti artikla (za details page): vsi podatki itema + dolg opis, logo branda in specifikacije.
  */
 public class ItemDetailDTO extends ItemDTO {
     private byte[] brandLogo;
     private Double avgRating;
     private Long idShop;
     private String longDescription;
+    private List<ItemSpecificationDTO> specifications = new ArrayList<>();
     private String websiteUrl;
     private int warranty;
 
@@ -57,5 +61,13 @@ public class ItemDetailDTO extends ItemDTO {
 
     public void setBrandLogo(byte[] brandLogo) {
         this.brandLogo = brandLogo;
+    }
+
+    public List<ItemSpecificationDTO> getSpecifications() {
+        return specifications;
+    }
+
+    public void setSpecifications(List<ItemSpecificationDTO> specifications) {
+        this.specifications = specifications;
     }
 }
