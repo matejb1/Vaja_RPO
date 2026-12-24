@@ -125,7 +125,9 @@
         "categories": "Categories",
         "clearFilters": "Clear filters",
         "availability": "Availability",
-        "suppliers": "Suppliers"
+        "suppliers": "Suppliers",
+        "search": "Search",
+        "filters": "Filters"
   },
     "shops": {
         "subtitle": "Visit us in one of our stores, we are happy to help.",

@@ -125,7 +125,9 @@
         "categories": "Kategorien",
         "clearFilters": "Filter zurücksetzen",
         "availability": "Verfügbarkeit",
-        "suppliers": "Lieferanten"
+        "suppliers": "Lieferanten",
+        "search": "Suche",
+        "filters": "Filter"
     },
     "shops": {
         "subtitle": "Besuche uns in einer unserer Filialen, wir beraten dich gerne.",

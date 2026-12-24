@@ -1,12 +1,33 @@
 <h1 class="mb-6 font-display text-3xl font-extrabold">{{ 'navigation.products' | translate }}</h1>
 
 <section class="mb-8">
-  <div class="flex flex-col items-start gap-3">
+  <div class="mb-3 flex items-center gap-2">
+    <label for="search" class="w-22 shrink-0 text-sm font-semibold text-muted">{{ 'products.search' | translate }}</label>
+    <div class="relative w-full max-w-sm">
+      <i class="ti ti-search pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true"></i>
+      <input id="search" type="search" autocomplete="off" [value]="search()" (input)="onSearchChange($event)"
+             class="w-full rounded-full border border-pill-border bg-card py-1.5 pl-10 pr-4 text-sm font-semibold text-fg transition hover:border-pill-border-hover focus-visible:outline-2 focus-visible:outline-fg">
+    </div>
+  </div>
+  <!-- shows or hides all filters -->
+  <button type="button" (click)="toggleFilters()" [attr.aria-expanded]="filtersOpen()" aria-controls="filters"
+          class="ml-24 flex items-center gap-1.5 rounded-full border border-primary bg-primary px-4 py-1.5 text-sm font-semibold text-on-primary transition hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg dark:border-pill-border-hover">
+    <i class="ti ti-filter" aria-hidden="true"></i> {{ 'products.filters' | translate }}{{ activeFilterCount() > 0 ? ' (' + activeFilterCount() + ')' : '' }}    <i class="ti ti-chevron-down motion-safe:transition-transform motion-safe:duration-300" [class.rotate-180]="filtersOpen()" aria-hidden="true"></i>
+  </button>
+
+  <!-- hidden filters stay selected, inert makes them unreachable with the keyboard -->
+  <div id="filters" [inert]="!filtersOpen()"
+       class="grid ease-out motion-safe:transition-[grid-template-rows] motion-safe:duration-300"
+       [style.grid-template-rows]="filtersOpen() ? '1fr' : '0fr'">
+    <div class="-mx-2 min-h-0 overflow-hidden px-2">
+      <div class="flex flex-col items-start gap-3 pt-3 pb-1">
         <app-filter-pills [label]="'products.brands' | translate" [options]="brandOptions()" [selected]="selectedBrands()" (selectedChange)="onBrandsChange($event)" />
         <app-filter-pills [label]="'products.categories' | translate" [options]="categoryOptions()" [selected]="selectedCategories()" (selectedChange)="onCategoriesChange($event)" />
         <app-filter-pills [label]="'products.suppliers' | translate" [options]="supplierOptions()" [selected]="selectedSuppliers()" (selectedChange)="onSuppliersChange($event)" />
-        <app-filter-pills [label]="'navigation.shops' | translate" [options]="shopOptions()" [selected]="selectedShops()" (selectedChange)="onShopsChange($event)" />      
+        <app-filter-pills [label]="'navigation.shops' | translate" [options]="shopOptions()" [selected]="selectedShops()" (selectedChange)="onShopsChange($event)" />
         <app-filter-pills [label]="'products.availability' | translate" [options]="[{ id: 1, label: 'products.inStock' | translate }]" [selected]="selectedInStock()" (selectedChange)="onInStockChange($event)" />
+      </div>
+    </div>
   </div>
 
   <!-- the row opens and closes smoothly, so the cards below do not jump -->
@@ -27,12 +48,12 @@
   <label for="sort" class="w-22 shrink-0 text-sm font-semibold text-muted">{{ 'products.sort' | translate }}</label>
   <div class="relative">
     <select id="sort" (change)="onSortChange($event)"
-            class="cursor-pointer appearance-none rounded-full border border-pill-border bg-card py-1.5 pl-4 pr-9 text-sm font-semibold text-fg transition hover:border-pill-border-hover focus-visible:outline-2 focus-visible:outline-fg">      
-            @for (option of sortOptions; track option.value) {
-                <option [value]="option.value" [selected]="option.value === selectedSort()">{{ option.label | translate }}</option>
-            }
+            class="cursor-pointer appearance-none rounded-full border border-primary bg-primary py-1.5 pl-4 pr-9 text-sm font-semibold text-on-primary transition hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg dark:border-pill-border-hover">
+      @for (option of sortOptions; track option.value) {
+        <option [value]="option.value" [selected]="option.value === selectedSort()">{{ option.label | translate }}</option>
+      }
     </select>
-    <i class="ti ti-chevron-down pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true"></i>
+    <i class="ti ti-chevron-down pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-on-primary" aria-hidden="true"></i>
   </div>
 </div>
 
