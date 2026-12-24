@@ -1,5 +1,5 @@
 import { Service, signal } from "@angular/core";
-import { BrandCodeDTO, CategoryDTO, OrderStatusDTO, SupplierDTO, UserDTO } from "../../api";
+import { BrandCodeDTO, CategoryDTO, OrderStatusDTO, SupplierDTO, UserDTO, ShopCodeDTO } from "../../api";
 
 @Service()
 export class StoreService {
@@ -8,6 +8,7 @@ export class StoreService {
     private readonly _brands = signal<BrandCodeDTO[]>([]);
     private readonly _categories = signal<CategoryDTO[]>([]);
     private readonly _suppliers = signal<SupplierDTO[]>([]);
+    private readonly _shops = signal<ShopCodeDTO[]>([]);
 
     get user() {
         return this._user.asReadonly();
@@ -24,6 +25,9 @@ export class StoreService {
     get suppliers() {
         return this._suppliers.asReadonly();
     }
+    get shops() {
+        return this._shops.asReadonly();
+    }
     setUser(user: UserDTO) {
         this._user.set(user);
     }
@@ -38,5 +42,8 @@ export class StoreService {
     }
     setSuppliers(list: SupplierDTO[]) {
         this._suppliers.set(list);
+    }
+    setShops(list: ShopCodeDTO[]) {
+        this._shops.set(list);
     }
 }
