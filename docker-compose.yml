@@ -57,6 +57,7 @@ services:
       TZ: Europe/Ljubljana
       SPRING_DATASOURCE_URL: ${DB_URL}
       SPRING_SECURITY_OAUTH2_CLIENT_PROVIDER_OIDC_ISSUER_URI: http://${HOST_IP}:8080/realms/eshop
+      DELIVERY_PRICE: "3.00" # cena dostave v EUR, prišteje se naročilu z dostavo
     depends_on:
       keycloak:
         condition: service_healthy

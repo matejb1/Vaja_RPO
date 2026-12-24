@@ -2,6 +2,7 @@ package com.mycompany.eshop.web.rest;
 
 import com.mycompany.eshop.dto.CartItemDetailDTO;
 import com.mycompany.eshop.dto.ConfirmOrderDTO;
+import com.mycompany.eshop.dto.DeliveryPriceDTO;
 import com.mycompany.eshop.security.PublicEndpoint;
 import com.mycompany.eshop.service.CartService;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
@@ -65,6 +66,12 @@ public class CartResource {
     public ResponseEntity<Void> removeFromCart(@PathVariable("idItem") long idItem) {
         cartService.removeFromCart(idItem);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping(value = "/delivery-price", produces = MediaType.APPLICATION_JSON_VALUE)
+    @ApiResponse(responseCode = "200", description = "Delivery price that is added to the order when delivery is selected")
+    public ResponseEntity<DeliveryPriceDTO> getDeliveryPrice() {
+        return ResponseEntity.ok(new DeliveryPriceDTO(cartService.getDeliveryPrice()));
     }
 
     @PostMapping(value = "/confirm", consumes = MediaType.APPLICATION_JSON_VALUE)

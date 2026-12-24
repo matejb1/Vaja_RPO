@@ -12,7 +12,7 @@ import { inject, Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { BASE_PATH_DEFAULT, CLIENT_CONTEXT_TOKEN_DEFAULT } from "../tokens";
 import { HttpParamsBuilder } from "../utils/http-params-builder";
-import { IncreaseQuantityParams, RequestOptions, CartItemDetailDTO, DecreaseQuantityParams, AddToCartParams, RemoveFromCartParams, ConfirmOrderParams } from "../models";
+import { IncreaseQuantityParams, RequestOptions, CartItemDetailDTO, DecreaseQuantityParams, AddToCartParams, RemoveFromCartParams, ConfirmOrderParams, DeliveryPriceDTO } from "../models";
 
 @Injectable({ providedIn: "root" })
 export class CartResourceService {
@@ -200,6 +200,32 @@ export class CartResourceService {
         }
 
         return this.httpClient.request('delete', url, {
+            observe,
+            headers,
+            reportProgress: options?.reportProgress,
+            withCredentials: options?.withCredentials,
+            context: this.createContextWithClientId(options?.context)
+        });
+    }
+
+    getDeliveryPrice(observe?: 'body', options?: RequestOptions<'json'>): Observable<DeliveryPriceDTO>;
+    getDeliveryPrice(observe?: 'response', options?: RequestOptions<'json'>): Observable<HttpResponse<DeliveryPriceDTO>>;
+    getDeliveryPrice(observe?: 'events', options?: RequestOptions<'json'>): Observable<HttpEvent<DeliveryPriceDTO>>;
+    getDeliveryPrice(observe?: 'body' | 'events' | 'response', options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>): Observable<any> {
+        const url = `${this.basePath}/api/cart/delivery-price`;
+
+        let headers: HttpHeaders;
+        if (options?.headers instanceof HttpHeaders) {
+            headers = options.headers;
+        } else {
+            headers = new HttpHeaders(options?.headers);
+        }
+        // Advertise the response content type declared in the spec
+        if (!headers.has('Accept')) {
+            headers = headers.set('Accept', 'application/json');
+        }
+
+        return this.httpClient.request('get', url, {
             observe,
             headers,
             reportProgress: options?.reportProgress,

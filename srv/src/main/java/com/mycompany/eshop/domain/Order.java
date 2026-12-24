@@ -52,6 +52,12 @@ public class Order extends AbstractAuditingEntity<Long> implements Serializable 
     @Column(name = "IS_CARD")
     private boolean isCard;
 
+    @Column(name = "IS_DELIVERY")
+    private boolean delivery;
+
+    @Column(name = "DELIVERY_PRICE")
+    private BigDecimal deliveryPrice;
+
     @ManyToOne(fetch = FetchType.LAZY, targetEntity = User.class)
     @JoinColumn(name = "ID_USER")
     private User user;
@@ -163,6 +169,22 @@ public class Order extends AbstractAuditingEntity<Long> implements Serializable 
 
     public void setCard(boolean card) {
         isCard = card;
+    }
+
+    public boolean isDelivery() {
+        return delivery;
+    }
+
+    public void setDelivery(boolean delivery) {
+        this.delivery = delivery;
+    }
+
+    public BigDecimal getDeliveryPrice() {
+        return deliveryPrice;
+    }
+
+    public void setDeliveryPrice(BigDecimal deliveryPrice) {
+        this.deliveryPrice = deliveryPrice;
     }
 
     public User getUser() {

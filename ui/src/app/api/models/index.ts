@@ -44,6 +44,7 @@ export interface ConfirmOrderDTO {
     postalCode?: string;
     city?: string;
     card?: boolean;
+    delivery?: boolean;
 }
 
 export interface UserDTO {
@@ -113,6 +114,8 @@ export interface OrderDetailDTO {
     lastName?: string;
     email?: string;
     card?: boolean;
+    delivery?: boolean;
+    deliveryPrice?: number;
     userId?: number;
     cartId?: number;
     createdDate?: Date;
@@ -199,6 +202,10 @@ export interface CategoryDTO {
     nameDe?: string;
     nameEn?: string;
     parentId?: number;
+}
+
+export interface DeliveryPriceDTO {
+    price?: number;
 }
 
 export interface BrandCodeDTO {

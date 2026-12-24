@@ -155,6 +155,8 @@ CREATE TABLE [dbo].[ORDER] (
   [LAST_NAME]          NVARCHAR(50)          NOT NULL,
   [EMAIL]              NVARCHAR(100)         NOT NULL,
   [IS_CARD]            BIT                  NOT NULL,
+  [IS_DELIVERY]        BIT                  NOT NULL DEFAULT 0,
+  [DELIVERY_PRICE]     DECIMAL(10,2)        NOT NULL DEFAULT 0,
   [LAST_MODIFIED_BY]   NVARCHAR(50)         NOT NULL,
   [LAST_MODIFIED_DATE] DATETIME2            NOT NULL,
   [CREATED_DATE]       DATETIME2            NOT NULL,

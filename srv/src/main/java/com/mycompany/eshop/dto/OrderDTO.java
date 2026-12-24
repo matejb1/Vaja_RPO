@@ -16,6 +16,8 @@ public class OrderDTO {
     private String lastName;
     private String email;
     private boolean card;
+    private boolean delivery;
+    private BigDecimal deliveryPrice;
     private Long userId;
     private Long cartId;
 
@@ -121,6 +123,22 @@ public class OrderDTO {
 
     public void setCard(boolean card) {
         this.card = card;
+    }
+
+    public boolean isDelivery() {
+        return delivery;
+    }
+
+    public void setDelivery(boolean delivery) {
+        this.delivery = delivery;
+    }
+
+    public BigDecimal getDeliveryPrice() {
+        return deliveryPrice;
+    }
+
+    public void setDeliveryPrice(BigDecimal deliveryPrice) {
+        this.deliveryPrice = deliveryPrice;
     }
 
     public Long getUserId() {
