@@ -9,6 +9,7 @@ public class ItemDetailDTO extends ItemDTO {
     private Long idShop;
     private String longDescription;
     private String websiteUrl;
+    private int warranty;
 
     public String getLongDescription() {
         return longDescription;
@@ -24,6 +25,14 @@ public class ItemDetailDTO extends ItemDTO {
 
     public void setWebsiteUrl(String websiteUrl) {
         this.websiteUrl = websiteUrl;
+    }
+
+    public int getWarranty() {
+        return warranty;
+    }
+
+    public void setWarranty(int warranty) {
+        this.warranty = warranty;
     }
 
     public Long getIdShop() {
