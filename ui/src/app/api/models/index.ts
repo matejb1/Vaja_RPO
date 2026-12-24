@@ -181,6 +181,7 @@ export interface ItemDetailDTO {
     idShop?: number;
     longDescription?: string;
     websiteUrl?: string;
+    warranty?: number;
 }
 
 export interface CategoryDTO {
