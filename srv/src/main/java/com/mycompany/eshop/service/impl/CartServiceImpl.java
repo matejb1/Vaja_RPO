@@ -1,5 +1,6 @@
 package com.mycompany.eshop.service.impl;
 
+import com.mycompany.eshop.config.Constants;
 import com.mycompany.eshop.domain.Cart;
 import com.mycompany.eshop.domain.CartItem;
 import com.mycompany.eshop.domain.Item;
@@ -38,7 +39,6 @@ public class CartServiceImpl implements CartService {
 
     private static final Logger LOG = LoggerFactory.getLogger(CartServiceImpl.class);
     private static final long EXPIRATION_DURATION_SECONDS = 1800L;
-    private static final String ORDER_STATUS_PENDING_CODE = "PENDING";
 
     private final OrderStatus ORDER_STATUS_PENDING;
     private final BigDecimal DELIVERY_PRICE;
@@ -65,7 +65,7 @@ public class CartServiceImpl implements CartService {
         this.cartItemRepository = cartItemRepository;
         this.orderRepository = orderRepository;
         this.cartItemMapper = cartItemMapper;
-        this.ORDER_STATUS_PENDING = this.orderStatusRepository.findByCode(ORDER_STATUS_PENDING_CODE).orElseThrow(() -> new RuleViolationException(BusinessErrorCode.ORDER_STATUS_PENDING));
+        this.ORDER_STATUS_PENDING = this.orderStatusRepository.findByCode(Constants.ORDER_STATUS_PENDING).orElseThrow(() -> new RuleViolationException(BusinessErrorCode.ORDER_STATUS_NOT_EXISTS, Constants.ORDER_STATUS_PENDING));
     }
 
     @Override
