@@ -13,11 +13,15 @@
 
   <!-- info -->
   <div class="flex flex-1 flex-col gap-2 p-4">
-    <h2 class="line-clamp-2 min-h-[2lh] font-display text-lg font-bold leading-snug">
-      <!-- the link covers the whole card -->
-      <a [routerLink]="['/products', item().id]"
-         class="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-fg">{{ item().title }}</a>
-    </h2>
+    <!-- title and short description: room for two lines each, empty space stays below the description -->
+    <div class="flex min-h-[5.875rem] flex-col gap-1">
+      <h2 class="line-clamp-2 font-display text-lg font-bold leading-snug">
+        <!-- the link covers the whole card -->
+        <a [routerLink]="['/products', item().id]"
+           class="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-fg">{{ item().title }}</a>
+      </h2>
+      <p class="line-clamp-2 text-sm text-fg/80">{{ item().shortDescription }}</p>
+    </div>
 
     @if (inStock()) {
       <p class="flex items-center gap-1 text-sm text-success">
