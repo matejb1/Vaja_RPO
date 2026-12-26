@@ -94,7 +94,9 @@
         "reviewCount": "Št. ocen",
         "addReview": "Oddaj svojo oceno",
         "comment": "Komentar",
-        "save": "Shrani"
+        "save": "Shrani",
+        "specifications": "Specifikacije",
+        "warranty": "Garancija (v letih)"
     },
     "cart": {
         "title": "Košarica",

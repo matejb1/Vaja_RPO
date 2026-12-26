@@ -11,9 +11,10 @@ import { toPngDataUrl } from '../../utils/image-utils';
 import { LocalizedNumberPipe } from '../../utils/pipes/localized-number-pipe';
 import { ProductRating } from '../../shared/product-rating/product-rating';
 import { ProductReviews } from '../../shared/product-reviews/product-reviews';
+import { ProductSpecifications } from '../../shared/product-specifications/product-specifications';
 
 @Component({
-  imports: [TranslatePipe, RouterLink, LocalizedNumberPipe, AddToCartButton, ProductRating, ProductReviews],  
+  imports: [TranslatePipe, RouterLink, LocalizedNumberPipe, AddToCartButton, ProductRating, ProductReviews, ProductSpecifications],  
   selector: 'app-product-details-page',
   styleUrl: './product-details-page.css',
   templateUrl: './product-details-page.html',

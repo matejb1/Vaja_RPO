@@ -94,7 +94,9 @@
         "reviewCount": "Review count",
         "addReview": "Post your own review",
         "comment": "Comment",
-        "save": "Save"
+        "save": "Save",
+        "specifications": "Specifications",
+        "warranty": "Warranty (in years)"
     },
     "cart": {
         "title": "Cart",
