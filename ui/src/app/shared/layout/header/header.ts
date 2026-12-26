@@ -8,6 +8,7 @@ import { ThemeService } from '../../../core/services/theme.service';
 import { LanguageService } from '../../../core/services/language.service';
 import { KeycloakService, ThemeName } from '../../../core/services/keycloak.service';
 import { StoreService } from '../../../core/services/store.service';
+import { LogoutDialog } from '../../logout-dialog/logout-dialog';
 
 interface LanguageOption {
   code: string;
@@ -17,7 +18,7 @@ interface LanguageOption {
 
 @Component({
   selector: 'app-header',
-  imports: [RouterLink, RouterLinkActive, CdkMenuTrigger, CdkMenu, CdkMenuItem, CdkMenuItemRadio, CdkMenuGroup, TranslatePipe],
+  imports: [RouterLink, RouterLinkActive, CdkMenuTrigger, CdkMenu, CdkMenuItem, CdkMenuItemRadio, CdkMenuGroup, TranslatePipe, LogoutDialog],
   templateUrl: './header.html',
   host: { '(document:keydown.escape)': 'onEscape()' },
 })
@@ -108,10 +109,6 @@ export class Header {
 
   changePassword(): void {
     this.keycloakService.changePassword(this.languageService.getCurrentLanguage(), this.currentTheme());
-  }
-
-  logout(): void {
-    this.keycloakService.logout(this.languageService.getCurrentLanguage(), this.currentTheme());
   }
 
   private currentTheme(): ThemeName {

@@ -12,6 +12,8 @@
     },
     "navigation": {
         "logout": "Odjava",
+        "logoutQuestion": "Ali se res želite odjaviti? Vaša košarica bo izpraznjena.",
+        "logoutCancel": "Prekliči",
         "home": "Domov",
         "products": "Vsi izdelki",
         "profile": "Profil",

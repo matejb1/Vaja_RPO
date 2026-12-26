@@ -12,6 +12,8 @@
     },
     "navigation": {
         "logout": "Abmelden",
+        "logoutQuestion": "Möchten Sie sich abmelden? Ihr Warenkorb wird geleert.",
+        "logoutCancel": "Abbrechen",
         "home": "Startseite",
         "products": "Alle Produkte",
         "profile": "Profil",
