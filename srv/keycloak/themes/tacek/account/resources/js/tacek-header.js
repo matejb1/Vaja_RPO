@@ -4,7 +4,6 @@
   'use strict';
 
   var APP_URL_FALLBACK = 'http://localhost:4200';
-  var APP_CLIENT_ID = 'frontend';
   var THEME_KEY = 'tacek-theme';
   var LOCALE_KEY = 'tacek-locale';
   var APP_URL_KEY = 'tacek-app-url';
@@ -349,9 +348,6 @@
     var realmUrl = serverUrl + '/realms/' + encodeURIComponent(environment.realm || '');
     var accountUrl = realmUrl + '/account/';
     var passwordUrl = accountUrl + 'account-security/signing-in?tacek_action=password';
-    var logoutUrl = realmUrl + '/protocol/openid-connect/logout' +
-      '?client_id=' + encodeURIComponent(APP_CLIENT_ID) +
-      '&post_logout_redirect_uri=' + encodeURIComponent(appUrl);
     var flagsUrl = readResourceUrl(environment) + 'img/flags/';
 
     // Browser tab icon: the app's paw (same file as ui/public/favicon.svg) instead of Keycloak's
@@ -371,6 +367,11 @@
         icon(iconName) + ' ' + text(key) + '</a>';
     }
 
+    // menu link that leads to the app, updateAppLinks() adds the theme and language
+    function appMenuLink(path, iconName, key) {
+      return '<a class="th-item" role="menuitem" data-app-path="' + escapeHtml(path) + '">' +
+        icon(iconName) + ' ' + text(key) + '</a>';
+    }
     function themeItem(value, iconName, key) {
       return '<button type="button" class="th-btn th-item" role="menuitemradio" data-theme-value="' + value + '" aria-checked="false">' +
         icon(iconName) + ' ' + text(key) + icon('check', 'th-check') + '</button>';
@@ -415,7 +416,7 @@
             '<div class="th-menu" id="th-profile-menu" role="menu" hidden>' +
               menuLink(accountUrl, 'id-badge', 'myProfile') +
               menuLink(passwordUrl, 'lock', 'changePassword') +
-              menuLink(logoutUrl, 'logout', 'logout') +
+              appMenuLink('/?tacek_logout=1', 'logout', 'logout') +
             '</div>' +
           '</div>' +
 
