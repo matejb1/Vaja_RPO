@@ -29,28 +29,22 @@
 
         <!-- info -->
         <div class="flex flex-col gap-5">
-          <!-- category, brand logo and rating -->
+          <!-- category, rating and brand logo -->
           <div class="flex flex-wrap items-center gap-3">
             @if (categoryName()) {
               <span class="rounded-full border border-pill-border bg-card px-4 py-1.5 text-sm font-semibold">{{ categoryName() }}</span>
             }
-            <!-- logo and rating stay together when there is no space for all three -->
-            <div class="flex gap-3">
-              @if (brandLogoSrc()) {
-                <img [src]="brandLogoSrc()" [alt]="brandName()" class="h-28 w-auto rounded-2xl border border-card-border bg-white p-3">
-              }
-              <app-product-rating [rating]="item.avgRating" />
-            </div>
+            <app-product-rating [rating]="item.avgRating" />
+            @if (brandLogoSrc()) {
+              <img [src]="brandLogoSrc()" [alt]="brandName()" class="h-28 w-auto rounded-2xl border border-card-border bg-white p-3">
+            }
           </div>
 
-          <!-- name, description and supplier -->
+          <!-- name, short description and supplier -->
           <div class="flex flex-col gap-4 rounded-2xl border border-card-border bg-card p-6">
             <h1 class="font-display text-2xl font-extrabold leading-tight">{{ item.title }}</h1>
-            @if (item.longDescription) {
-              <section>
-                <h2 class="mb-1 font-display text-lg font-bold">{{ 'productDetails.description' | translate }}:</h2>
-                <p class="leading-relaxed">{{ item.longDescription }}</p>
-              </section>
+            @if (item.shortDescription) {
+              <p class="leading-relaxed">{{ item.shortDescription }}</p>
             }
 
             @if (supplierName()) {
@@ -63,7 +57,6 @@
                 <i class="ti ti-external-link" aria-hidden="true"></i> {{ 'productDetails.website' | translate }}
               </a>
             }
-
           </div>
 
           <!-- price, stock and add to cart -->
@@ -79,25 +72,37 @@
               <p class="mt-3 flex items-center gap-1 text-success">
                 <i class="ti ti-circle-check" aria-hidden="true"></i> {{ 'products.inStock' | translate }}
               </p>
-            @if (shopName()) {
-              <p class="text-sm font-semibold text-pill-border-hover">{{ 'productDetails.shop' | translate }}: {{ shopName() }}</p>
-            }
+              @if (shopName()) {
+                <p class="text-sm font-semibold text-pill-border-hover">{{ 'productDetails.shop' | translate }}: {{ shopName() }}</p>
+              }
               <app-add-to-cart-button [itemId]="item.id ?? 0" class="mx-auto mt-5 block w-56 max-w-full sm:w-64" />
             } @else {
               <p class="mt-3 flex items-center gap-1 text-danger">
                 <i class="ti ti-circle-x" aria-hidden="true"></i> {{ 'products.outOfStock' | translate }}
               </p>
-                @if (shopName()) {
-                 <p class="text-sm font-semibold text-pill-border-hover">{{ 'productDetails.shop' | translate }}: {{ shopName() }}</p>
-                }
+              @if (shopName()) {
+                <p class="text-sm font-semibold text-pill-border-hover">{{ 'productDetails.shop' | translate }}: {{ shopName() }}</p>
+              }
             }
           </div>
         </div>
       </article>
-      <!-- number of reviews and all reviews -->
-      <app-product-reviews [itemId]="item.id ?? 0" (reviewAdded)="loadItem()" class="mt-8 block" />    } 
-      @else {
-        <p class="text-muted">{{ 'productDetails.notFound' | translate }}</p>
+
+      <!-- long description -->
+      @if (item.longDescription) {
+        <section class="mt-8 rounded-2xl border border-card-border bg-card p-6">
+          <h2 class="font-display text-2xl font-extrabold">{{ 'productDetails.description' | translate }}</h2>
+          <p class="mt-2 leading-relaxed">{{ item.longDescription }}</p>
+        </section>
       }
+
+      <!-- table with specifications and warranty -->
+      <app-product-specifications [specifications]="item.specifications ?? []" [warranty]="item.warranty ?? 0" />
+
+      <!-- number of reviews and all reviews -->
+      <app-product-reviews [itemId]="item.id ?? 0" (reviewAdded)="loadItem()" class="mt-5 block" />
+    } @else {
+      <p class="text-muted">{{ 'productDetails.notFound' | translate }}</p>
+    }
   }
 </div>

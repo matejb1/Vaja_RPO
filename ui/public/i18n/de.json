@@ -94,7 +94,9 @@
         "reviewCount": "Bewertungen",
         "addReview": "Eigene Bewertung schreiben",
         "comment": "Kommentar",
-        "save": "Speichern"
+        "save": "Speichern",
+        "specifications": "Spezifikationen",
+        "warranty": "Garantie (in Jahren)"
     },
     "cart": {
         "title": "Warenkorb",

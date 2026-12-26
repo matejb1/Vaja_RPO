@@ -1,11 +1,9 @@
-<!-- star with the average rating inside, pale when there are no reviews -->
-<div role="img" class="relative flex size-28 items-center justify-center rounded-2xl border border-card-border bg-card"
+<!-- pill with the average rating, the star is pale when there are no reviews -->
+<div role="img" class="flex items-center gap-1.5 rounded-full border border-pill-border bg-card px-4 py-1.5 text-sm font-semibold"
      [attr.aria-label]="rating() == null ? ('productDetails.noRating' | translate) : ('productDetails.rating' | translate) + ': ' + (rating() | localizedNumber: '1.1-1')">
-  <svg viewBox="1 1 22 21" stroke-linejoin="round" class="size-24"
+  <svg viewBox="1 1 22 21" stroke-linejoin="round" class="size-4"
        [class]="rating() == null ? 'fill-pill-border/45 dark:fill-pill-border' : 'fill-action stroke-action-border'">
     <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z" />
   </svg>
-  <span class="absolute top-[54%] left-1/2 -translate-1/2 font-display text-xl font-extrabold" [class.text-on-action]="rating() != null">
-    {{ rating() == null ? '–' : (rating() | localizedNumber: '1.1-1') }}
-  </span>
+  {{ rating() == null ? ('productDetails.noRating' | translate) : (rating() | localizedNumber: '1.1-1') }}
 </div>
