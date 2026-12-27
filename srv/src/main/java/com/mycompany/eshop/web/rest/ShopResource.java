@@ -1,7 +1,7 @@
 package com.mycompany.eshop.web.rest;
 
 import com.mycompany.eshop.dto.ShopCodeDTO;
-import com.mycompany.eshop.dto.ShopDTO;
+import com.mycompany.eshop.dto.ShopDetailsDTO;
 import com.mycompany.eshop.security.PublicEndpoint;
 import com.mycompany.eshop.service.ShopService;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
@@ -29,10 +29,10 @@ public class ShopResource {
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     @ApiResponse(responseCode = "200", description = "Get all shops", content = {
-        @Content(array = @ArraySchema(schema = @Schema(implementation = ShopDTO.class, description = "List of all shops")),
+        @Content(array = @ArraySchema(schema = @Schema(implementation = ShopDetailsDTO.class, description = "List of all shops")),
         mediaType = MediaType.APPLICATION_JSON_VALUE)
     })
-    public ResponseEntity<List<ShopDTO>> getAllShops() {
+    public ResponseEntity<List<ShopDetailsDTO>> getAllShops() {
         return ResponseEntity.ok(this.shopService.getAllShops());
     }
 
