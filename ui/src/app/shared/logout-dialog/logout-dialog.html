@@ -1,0 +1,16 @@
+<dialog #dialog aria-labelledby="logout-title" aria-describedby="logout-question"
+        class="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-card-border bg-card p-6 text-fg backdrop:bg-black/50">
+  <h2 id="logout-title" class="font-display text-2xl font-extrabold">{{ 'navigation.logout' | translate }}</h2>
+  <p id="logout-question" class="mt-2 leading-relaxed">{{ 'navigation.logoutQuestion' | translate }}</p>
+
+  <div class="mt-6 flex flex-wrap justify-end gap-3">
+    <button type="button" (click)="close()" [disabled]="loggingOut()"
+            class="cursor-pointer rounded-full border border-pill-border px-6 py-2.5 font-semibold transition hover:bg-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg disabled:opacity-40">
+      {{ 'navigation.logoutCancel' | translate }}
+    </button>
+    <button type="button" (click)="confirm()" [disabled]="loggingOut()"
+            class="cursor-pointer rounded-full border border-action-border bg-action px-6 py-2.5 font-semibold text-on-action transition hover:bg-action-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg disabled:opacity-40">
+      {{ 'navigation.logout' | translate }}
+    </button>
+  </div>
+</dialog>

@@ -133,7 +133,7 @@
             class="flex w-full items-center gap-2 rounded-lg px-3 py-3 md:py-2 text-left hover:bg-border focus-visible:bg-border">
       <i class="ti ti-lock" aria-hidden="true"></i> {{ 'navigation.changePassword' | translate }}
     </button>
-    <button cdkMenuItem (cdkMenuItemTriggered)="logout()"
+    <button cdkMenuItem (cdkMenuItemTriggered)="logoutDialog.open()"
             class="flex w-full items-center gap-2 rounded-lg px-3 py-3 md:py-2 text-left hover:bg-border focus-visible:bg-border">
       <i class="ti ti-logout" aria-hidden="true"></i> {{ 'navigation.logout' | translate }}
     </button>
@@ -171,3 +171,5 @@
     </div>
   </div>
 </ng-template>
+<!-- logout confirmation -->
+<app-logout-dialog #logoutDialog />

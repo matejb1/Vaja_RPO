@@ -31,16 +31,6 @@ export class KeycloakService {
         window.location.assign(accountUrl.toString());
     }
 
-    // Opens Keycloak's "Do you want to log out?" page (without id_token_hint Keycloak asks first)
-    logout(locale?: string, theme?: ThemeName): void {
-        const logoutUrl = new URL(this.keycloak.createLogoutUrl({ redirectUri: window.location.origin }));
-        logoutUrl.searchParams.delete('id_token_hint');
-        if (locale) {
-            logoutUrl.searchParams.set('ui_locales', locale);
-        }
-        this.redirectWithTheme(logoutUrl.toString(), theme);
-    }
-
     isLoggedIn(): boolean {
         return this.keycloak.authenticated ?? false;
     }

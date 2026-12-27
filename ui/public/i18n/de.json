@@ -12,6 +12,8 @@
     },
     "navigation": {
         "logout": "Abmelden",
+        "logoutQuestion": "Möchten Sie sich abmelden? Ihr Warenkorb wird geleert.",
+        "logoutCancel": "Abbrechen",
         "home": "Startseite",
         "products": "Alle Produkte",
         "profile": "Profil",
@@ -94,7 +96,9 @@
         "reviewCount": "Bewertungen",
         "addReview": "Eigene Bewertung schreiben",
         "comment": "Kommentar",
-        "save": "Speichern"
+        "save": "Speichern",
+        "specifications": "Spezifikationen",
+        "warranty": "Garantie (in Jahren)"
     },
     "cart": {
         "title": "Warenkorb",

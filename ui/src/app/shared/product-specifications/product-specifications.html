@@ -1,0 +1,24 @@
+<!-- nothing is shown when the product has no specifications and no warranty -->
+@if (rows().length > 0 || warranty() > 0) {
+  <section class="mt-5 rounded-2xl border border-card-border bg-card p-6">
+    <h2 class="font-display text-2xl font-extrabold">{{ 'productDetails.specifications' | translate }}</h2>
+
+    <!-- the first column is narrower, the second takes the rest -->
+    <table class="mt-2 w-full table-fixed text-left">
+      <tbody class="divide-y divide-card-border">
+        @for (row of rows(); track $index) {
+          <tr>
+            <th scope="row" class="w-2/5 py-3 pr-4 align-top font-semibold wrap-anywhere md:w-1/4">{{ row.name }}</th>
+            <td class="py-3 align-top wrap-anywhere">{{ row.value }}</td>
+          </tr>
+        }
+        @if (warranty() > 0) {
+          <tr>
+            <th scope="row" class="w-2/5 py-3 pr-4 align-top font-semibold wrap-anywhere md:w-1/4">{{ 'productDetails.warranty' | translate }}</th>
+            <td class="py-3 align-top">{{ warranty() }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+}

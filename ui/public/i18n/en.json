@@ -12,6 +12,8 @@
     },
     "navigation": {
         "logout": "Log out",
+        "logoutQuestion": "Do you really want to log out? Your cart will be emptied.",
+        "logoutCancel": "Cancel",
         "home": "Home",
         "products": "All products",
         "profile": "Profile",
@@ -94,7 +96,9 @@
         "reviewCount": "Review count",
         "addReview": "Post your own review",
         "comment": "Comment",
-        "save": "Save"
+        "save": "Save",
+        "specifications": "Specifications",
+        "warranty": "Warranty (in years)"
     },
     "cart": {
         "title": "Cart",
