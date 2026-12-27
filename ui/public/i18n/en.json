@@ -93,5 +93,18 @@
         "brands": "Brands",
         "categories": "Categories",
         "clearFilters": "Clear filters"
-  }
+    },
+      "contactPage": {
+        "subject": "Subject",
+        "email": "Email",
+        "message": "Message",
+        "submit": "Send",
+        "success": "Successfully submitted.",
+        "errors": {
+            "subjectRequired": "Subject is required.",
+            "emailRequired": "Email is required.",
+            "emailInvalid": "Enter a valid email address.",
+            "messageRequired": "Message is required."
+        }
+    }
 }

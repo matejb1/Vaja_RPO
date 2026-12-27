@@ -1,41 +1,41 @@
 <h1>{{ 'navigation.contact' | translate }}</h1>
 
-<form [formGroup]="form" (ngSubmit)="onSubmit()" class="mt-6 flex max-w-xl flex-col gap-4" novalidate>
+<form (submit)="onSubmit($event)" class="mt-6 flex max-w-xl flex-col gap-4" novalidate>
   <div class="flex flex-col gap-1">
-    <label for="subject" class="font-bold">Zadeva</label>
-    <input id="subject" type="text" formControlName="subject"
+    <label for="subject" class="font-bold">{{ 'contactPage.subject' | translate }}</label>
+    <input id="subject" type="text" [formField]="contactForm.subject"
            class="rounded-lg border border-card-border bg-card p-2">
-    @if (form.controls.subject.touched && form.controls.subject.invalid) {
-      <p class="text-sm text-danger">Zadeva je obvezna.</p>
+    @if (contactForm.subject().touched() && contactForm.subject().invalid()) {
+      <p class="text-sm text-danger">{{ 'contactPage.errors.subjectRequired' | translate }}</p>
     }
   </div>
 
   <div class="flex flex-col gap-1">
-    <label for="email" class="font-bold">E-pošta</label>
-    <input id="email" type="email" formControlName="email"
+    <label for="email" class="font-bold">{{ 'contactPage.email' | translate }}</label>
+    <input id="email" type="email" [formField]="contactForm.email"
            class="rounded-lg border border-card-border bg-card p-2">
-    @if (form.controls.email.touched && form.controls.email.invalid) {
+    @if (contactForm.email().touched() && contactForm.email().invalid()) {
       <p class="text-sm text-danger">
-        {{ form.controls.email.hasError('required') ? 'E-pošta je obvezna.' : 'Vnesite veljaven e-naslov.' }}
+        {{ (contactForm.email().value() ? 'contactPage.errors.emailInvalid' : 'contactPage.errors.emailRequired') | translate }}
       </p>
     }
   </div>
 
   <div class="flex flex-col gap-1">
-    <label for="message" class="font-bold">Besedilo</label>
-    <textarea id="message" rows="5" formControlName="message"
+    <label for="message" class="font-bold">{{ 'contactPage.message' | translate }}</label>
+    <textarea id="message" rows="5" [formField]="contactForm.message"
               class="rounded-lg border border-card-border bg-card p-2"></textarea>
-    @if (form.controls.message.touched && form.controls.message.invalid) {
-      <p class="text-sm text-danger">Besedilo je obvezno.</p>
+    @if (contactForm.message().touched() && contactForm.message().invalid()) {
+      <p class="text-sm text-danger">{{ 'contactPage.errors.messageRequired' | translate }}</p>
     }
   </div>
 
-  <button type="submit" [disabled]="form.invalid"
+  <button type="submit" [disabled]="contactForm().invalid()"
           class="self-start rounded-lg border border-card-border bg-card px-4 py-2 font-bold disabled:cursor-not-allowed disabled:opacity-50">
-    Pošlji
+    {{ 'contactPage.submit' | translate }}
   </button>
 
   @if (submitted()) {
-    <p class="text-success">Uspešno oddano.</p>
+    <p class="text-success">{{ 'contactPage.success' | translate }}</p>
   }
 </form>

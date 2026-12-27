@@ -1,35 +1,38 @@
-import { Component, inject, signal } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, signal } from '@angular/core';
+import { form, FormField, pattern, required } from '@angular/forms/signals';
 import { TranslatePipe } from '@ngx-translate/core';
 
-// something@something.tld (Validators.email alone also accepts "a@b")
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-// at least one non-space character (so "   " counts as empty)
 const NOT_BLANK = /\S/;
 
 @Component({
-  imports: [TranslatePipe, ReactiveFormsModule],
+  imports: [TranslatePipe, FormField],
   selector: 'app-contact-page',
   styleUrl: './contact-page.css',
   templateUrl: './contact-page.html',
 })
 export class ContactPage {
-  private readonly fb = inject(FormBuilder);
+  private readonly model = signal({ subject: '', email: '', message: '' });
 
-  readonly form = this.fb.nonNullable.group({
-    subject: ['', [Validators.required, Validators.pattern(NOT_BLANK)]],
-    email: ['', [Validators.required, Validators.email, Validators.pattern(EMAIL_PATTERN)]],
-    message: ['', [Validators.required, Validators.pattern(NOT_BLANK)]],
+  readonly contactForm = form(this.model, (p) => {
+    required(p.subject, { message: 'contactPage.errors.subjectRequired' });
+    pattern(p.subject, NOT_BLANK, { message: 'contactPage.errors.subjectRequired' });
+    required(p.email, { message: 'contactPage.errors.emailRequired' });
+    pattern(p.email, EMAIL_PATTERN, { message: 'contactPage.errors.emailInvalid' });
+    required(p.message, { message: 'contactPage.errors.messageRequired' });
+    pattern(p.message, NOT_BLANK, { message: 'contactPage.errors.messageRequired' });
   });
 
   readonly submitted = signal(false);
 
   // mock: nothing is sent to the backend
-  onSubmit(): void {
-    if (this.form.invalid) {
+  onSubmit(event: Event): void {
+    event.preventDefault();
+    if (this.contactForm().invalid()) {
       return;
     }
     this.submitted.set(true);
-    this.form.reset();
+    this.model.set({ subject: '', email: '', message: '' });
+    this.contactForm().reset();
   }
 }

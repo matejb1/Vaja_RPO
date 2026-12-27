@@ -93,5 +93,18 @@
         "brands": "Znamke",
         "categories": "Kategorije",
         "clearFilters": "Počisti filtre"
-  }
+    },
+      "contactPage": {
+      "subject": "Zadeva",
+      "email": "E-pošta",
+      "message": "Besedilo",
+      "submit": "Pošlji",
+      "success": "Uspešno oddano.",
+      "errors": {
+          "subjectRequired": "Zadeva je obvezna.",
+          "emailRequired": "E-pošta je obvezna.",
+          "emailInvalid": "Vnesite veljaven e-naslov.",
+          "messageRequired": "Besedilo je obvezno."
+      }
+    }
 }

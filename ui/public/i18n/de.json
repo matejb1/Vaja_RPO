@@ -93,5 +93,18 @@
         "brands": "Marken",
         "categories": "Kategorien",
         "clearFilters": "Filter zurücksetzen"    
+    },
+        "contactPage": {
+        "subject": "Betreff",
+        "email": "E-Mail",
+        "message": "Nachricht",
+        "submit": "Senden",
+        "success": "Erfolgreich gesendet.",
+        "errors": {
+            "subjectRequired": "Betreff ist erforderlich.",
+            "emailRequired": "E-Mail ist erforderlich.",
+            "emailInvalid": "Geben Sie eine gültige E-Mail-Adresse ein.",
+            "messageRequired": "Nachricht ist erforderlich."
+        }
     }
 }
