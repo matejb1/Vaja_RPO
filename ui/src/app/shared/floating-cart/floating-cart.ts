@@ -34,8 +34,9 @@ export class FloatingCart {
   readonly count = this.cart.count;
   readonly totalVat = this.cart.totalVat;
 
+  // also hidden while ordering
   readonly onCartPage = computed(() =>
-        this.router.lastSuccessfulNavigation()?.finalUrl?.toString().split('?')[0] === '/cart');
+    ['/cart', '/checkout'].includes(this.router.lastSuccessfulNavigation()?.finalUrl?.toString().split('?')[0] ?? ''));
   readonly visible = computed(() => this.count() > 0 && !this.onCartPage());
 
   // closed again every time the cart appears or disappears
