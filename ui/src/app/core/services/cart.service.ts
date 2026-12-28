@@ -3,6 +3,7 @@ import { computed, inject, Service, signal } from '@angular/core';
 import { catchError, concatMap, EMPTY, Observable, Subject, tap } from 'rxjs';
 import { CartItemDetailDTO, CartResourceService } from '../../api';
 import { RuleViolationExceptionService } from '../errors/rule-violation-exception.service';
+import { StoreService } from './store.service';
 
 // A position on the screen
 export interface Point {
@@ -15,7 +16,7 @@ export interface Point {
 export class CartService {
   private readonly cartResource = inject(CartResourceService);
   private readonly exceptionService = inject(RuleViolationExceptionService);
-
+  private readonly store = inject(StoreService);
   private readonly _items = signal<CartItemDetailDTO[]>([]);
   private readonly _loaded = signal<boolean>(false);
 
@@ -23,6 +24,8 @@ export class CartService {
   readonly loaded = this._loaded.asReadonly();
   readonly count = computed(() => this.items().reduce((sum, item) => sum + (item.quantity ?? 0), 0));
   readonly totalVat = computed(() => this.items().reduce((sum, item) => sum + (item.totalPriceVat ?? 0), 0));
+  // items and delivery together
+  readonly totalWithDelivery = computed(() => this.totalVat() + this.store.deliveryPrice());
   readonly totalNoVat = computed(() => this.items().reduce((sum, item) => sum + (item.totalPriceNoVat ?? 0), 0));
 
   // tells the floating cart that an item was added and from where on the screen

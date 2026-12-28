@@ -1,18 +1,17 @@
-import { HttpErrorResponse } from '@angular/common/http';
-import { Component, computed, ElementRef, inject, signal, viewChild } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { email, form, FormField, maxLength, pattern, required } from '@angular/forms/signals';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { catchError, map, of } from 'rxjs';
 import { CartResourceService } from '../../api';
-import { RuleViolationExceptionService } from '../../core/errors/rule-violation-exception.service';
 import { CartService } from '../../core/services/cart.service';
-import { KeycloakService } from '../../core/services/keycloak.service';
+import { StoreService } from '../../core/services/store.service';
 import { LocalizedNumberPipe } from '../../utils/pipes/localized-number-pipe';
 
 // at least one character that is not a space
 const NOT_BLANK = /\S/;
+
+// steps of the order
+const STEP = { ADDRESS: 1, PAYMENT: 2, REVIEW: 3 } as const;
 
 // Order in three steps: address, payment, review
 @Component({
@@ -24,32 +23,36 @@ const NOT_BLANK = /\S/;
 export class CheckoutPage {
   private readonly cart: CartService = inject(CartService);
   private readonly cartResource: CartResourceService = inject(CartResourceService);
-  private readonly keycloakService: KeycloakService = inject(KeycloakService);
-  private readonly exceptionService: RuleViolationExceptionService = inject(RuleViolationExceptionService);
+  private readonly store: StoreService = inject(StoreService);
   private readonly dialog = viewChild<ElementRef<HTMLDialogElement>>('dialog');
 
   readonly items = this.cart.items;
   readonly loaded = this.cart.loaded;
   readonly totalVat = this.cart.totalVat;
   readonly totalNoVat = this.cart.totalNoVat;
+  readonly total = this.cart.totalWithDelivery;
+  readonly deliveryPrice = this.store.deliveryPrice;
+  // null for guests
+  readonly user = this.store.user;
 
-  // current step: 1 address, 2 payment, 3 review
-  readonly step = signal(1);
+  // so the template can use the constants too
+  readonly STEP = STEP;
+  readonly step = signal<number>(STEP.ADDRESS);
   readonly steps = [
-    { number: 1, label: 'checkout.stepAddress' },
-    { number: 2, label: 'checkout.stepPayment' },
-    { number: 3, label: 'checkout.stepReview' },
+    { number: STEP.ADDRESS, label: 'checkout.stepAddress' },
+    { number: STEP.PAYMENT, label: 'checkout.stepPayment' },
+    { number: STEP.REVIEW, label: 'checkout.stepReview' },
   ];
 
   // filled from the profile, empty for guests
   readonly address = signal({
-    firstName: this.keycloakService.getClaim('given_name'),
-    lastName: this.keycloakService.getClaim('family_name'),
-    email: this.keycloakService.getClaim('email'),
-    streetName: this.keycloakService.getClaim('streetName'),
-    streetNumber: this.keycloakService.getClaim('streetNumber'),
-    postalCode: this.keycloakService.getClaim('postalCode'),
-    city: this.keycloakService.getClaim('city'),
+    firstName: this.user()?.firstName ?? '',
+    lastName: this.user()?.lastName ?? '',
+    email: this.user()?.email ?? '',
+    streetName: this.user()?.streetName ?? '',
+    streetNumber: this.user()?.streetNumber ?? '',
+    postalCode: this.user()?.postalCode ?? '',
+    city: this.user()?.city ?? '',
   });
 
   // everything is required, the lengths are the same as in the database
@@ -80,31 +83,20 @@ export class CheckoutPage {
     { name: 'city', control: this.addressForm.city, autocomplete: 'address-level2' },
   ];
 
-  // true: card, false: PayPal
+  // true: card, false: cash on delivery
   readonly card = signal(true);
-
-  // null when loading fails, undefined while loading
-  readonly deliveryPrice = toSignal(this.cartResource.getDeliveryPrice().pipe(
-    map(delivery => delivery.price ?? null),
-    catchError(() => of(null)),
-  ));
-  readonly total = computed(() => this.totalVat() + (this.deliveryPrice() ?? 0));
 
   // true while the order is being sent, so a double click does not send it twice
   readonly sending = signal(false);
   // true after the order was accepted
   readonly ordered = signal(false);
 
-  isLoggedIn(): boolean {
-    return this.keycloakService.isLoggedIn();
-  }
-
   back(): void {
     this.goTo(this.step() - 1);
   }
 
   next(): void {
-    if (this.step() === 1 && this.addressForm().invalid()) {
+    if (this.step() === STEP.ADDRESS && this.addressForm().invalid()) {
       // shows all errors and moves to the first wrong field
       this.addressForm().markAsTouched();
       this.addressForm().errorSummary()[0]?.fieldTree().focusBoundControl();
@@ -137,13 +129,9 @@ export class CheckoutPage {
         this.cart.load();
         window.scrollTo({ top: 0 });
       },
-      error: (error: HttpErrorResponse) => {
+      error: () => {
         this.closeDialog();
         this.sending.set(false);
-        // 422 is already shown by the interceptor
-        if (error.status !== 422) {
-          this.exceptionService.show({ type: 'RULE_VIOLATION' });
-        }
         // the cart may have expired or the stock has changed
         this.cart.load();
       },

@@ -45,11 +45,6 @@ export class KeycloakService {
         return this.keycloak.sessionId ?? null;
     }
 
-    // value from the user's profile (token), empty for guests
-    getClaim(name: string): string {
-        return String(this.keycloak.tokenParsed?.[name] ?? '');
-    }
-
     private redirectWithTheme(url: string, theme?: ThemeName): void {
         const target = new URL(url);
         if (theme) {

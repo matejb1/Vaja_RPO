@@ -6,6 +6,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { CartService, Point } from '../../core/services/cart.service';
 import { LocalizedNumberPipe } from '../../utils/pipes/localized-number-pipe';
 import { CartLine } from '../cart-line/cart-line';
+import { StoreService } from '../../core/services/store.service';
 
 // A piece of pet food that flies into the cart along an SVG path
 interface Kibble {
@@ -32,7 +33,8 @@ export class FloatingCart {
 
   readonly items = this.cart.items;
   readonly count = this.cart.count;
-  readonly totalVat = this.cart.totalVat;
+  readonly totalWithDelivery = this.cart.totalWithDelivery;
+  readonly deliveryPrice = inject(StoreService).deliveryPrice;
 
   // also hidden while ordering
   readonly onCartPage = computed(() =>

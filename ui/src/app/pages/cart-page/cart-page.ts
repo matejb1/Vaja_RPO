@@ -5,6 +5,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { CartService } from '../../core/services/cart.service';
 import { CartLine } from '../../shared/cart-line/cart-line';
 import { LocalizedNumberPipe } from '../../utils/pipes/localized-number-pipe';
+import { StoreService } from '../../core/services/store.service';
 
 @Component({
   imports: [TranslatePipe, RouterLink, CartLine, LocalizedNumberPipe],
@@ -24,6 +25,8 @@ export class CartPage {
   readonly loaded = this.cart.loaded;
   readonly totalVat = this.cart.totalVat;
   readonly totalNoVat = this.cart.totalNoVat;
+  readonly totalWithDelivery = this.cart.totalWithDelivery;
+  readonly deliveryPrice = inject(StoreService).deliveryPrice;
 
   goBack(): void {
     if (this.hasPreviousPage) {
