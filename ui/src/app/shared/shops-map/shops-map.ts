@@ -2,7 +2,7 @@ import { afterNextRender, Component, DestroyRef, effect, ElementRef, inject, inp
 import { TranslatePipe } from '@ngx-translate/core';
 // ESM build of Leaflet, types come from @types/leaflet (see leaflet-esm.d.ts)
 import * as L from 'leaflet/dist/leaflet-src.esm.js';
-import { ShopDTO } from '../../api';
+import { ShopDetailsDTO } from '../../api';
 import { LanguageService } from '../../core/services/language.service';
 import { workingHoursIn } from '../../utils/shop-utils';
 
@@ -29,7 +29,7 @@ export class ShopsMap {
   private readonly languageService = inject(LanguageService);
   private readonly container = viewChild.required<ElementRef<HTMLElement>>('map');
 
-  readonly shops = input.required<ShopDTO[]>();
+  readonly shops = input.required<ShopDetailsDTO[]>();
 
   private map?: L.Map;
   private readonly markerLayer = L.layerGroup();
@@ -70,7 +70,7 @@ export class ShopsMap {
     this.map.flyTo(marker.getLatLng(), 15, { animate: !reduceMotion, duration: 1.2 });
   }
 
-  private drawMarkers(shops: ShopDTO[], language: string): void {
+  private drawMarkers(shops: ShopDetailsDTO[], language: string): void {
     this.markerLayer.clearLayers();
     this.markers.clear();
 
@@ -93,7 +93,7 @@ export class ShopsMap {
   }
 
   // built from elements, so names from the database cannot add HTML
-  private popupContent(shop: ShopDTO, language: string): HTMLElement {
+  private popupContent(shop: ShopDetailsDTO, language: string): HTMLElement {
     const box = document.createElement('div');
     box.className = 'shop-popup';
 

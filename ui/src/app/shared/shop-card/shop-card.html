@@ -16,6 +16,13 @@
     <h2 class="font-display text-lg font-bold leading-snug">{{ shop().name }}</h2>
 
     <dl class="space-y-3 text-sm">
+    <div class="flex items-start gap-3">
+      <dt><i class="ti ti-map-pin text-xl text-pill-border-hover" aria-hidden="true"></i><span class="sr-only">{{ 'shops.address' | translate }}</span></dt>
+      <dd class="pt-0.5">
+        {{ shop().streetName }} {{ shop().streetNumber }}
+        <span class="block">{{ shop().postalCode }} {{ shop().city }}</span>
+      </dd>
+    </div>
       <div class="flex items-start gap-3">
         <dt><i class="ti ti-clock text-xl text-pill-border-hover" aria-hidden="true"></i><span class="sr-only">{{ 'shops.hours' | translate }}</span></dt>
         <dd class="whitespace-pre-line pt-0.5">{{ workingHours() }}</dd>

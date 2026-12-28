@@ -137,6 +137,7 @@
     },
     "shops": {
         "subtitle": "Besuche uns in einer unserer Filialen, wir beraten dich gerne.",
+        "address": "Adresse",
         "hours": "Öffnungszeiten",
         "phone": "Telefon",
         "manager": "Filialleitung",

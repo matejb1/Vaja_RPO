@@ -137,6 +137,7 @@
   },
     "shops": {
         "subtitle": "Visit us in one of our stores, we are happy to help.",
+        "address": "Address",
         "hours": "Opening hours",
         "phone": "Phone",
         "manager": "Store manager",
