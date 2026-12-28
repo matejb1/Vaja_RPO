@@ -165,6 +165,19 @@
         "search": "Suche",
         "filters": "Filter"
     },
+    "contactPage": {
+        "subject": "Betreff",
+        "email": "E-Mail",
+        "message": "Nachricht",
+        "submit": "Senden",
+        "success": "Erfolgreich gesendet.",
+        "errors": {
+            "subjectRequired": "Betreff ist erforderlich.",
+            "emailRequired": "E-Mail ist erforderlich.",
+            "emailInvalid": "Geben Sie eine gültige E-Mail-Adresse ein.",
+            "messageRequired": "Nachricht ist erforderlich."
+        }
+    },
     "shops": {
         "subtitle": "Besuche uns in einer unserer Filialen, wir beraten dich gerne.",
         "hours": "Öffnungszeiten",

@@ -165,6 +165,19 @@
         "search": "Search",
         "filters": "Filters"
   },
+    "contactPage": {
+        "subject": "Subject",
+        "email": "Email",
+        "message": "Message",
+        "submit": "Send",
+        "success": "Successfully submitted.",
+        "errors": {
+            "subjectRequired": "Subject is required.",
+            "emailRequired": "Email is required.",
+            "emailInvalid": "Enter a valid email address.",
+            "messageRequired": "Message is required."
+        }
+    },
     "shops": {
         "subtitle": "Visit us in one of our stores, we are happy to help.",
         "hours": "Opening hours",

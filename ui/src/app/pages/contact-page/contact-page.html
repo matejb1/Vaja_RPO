@@ -1,2 +1,41 @@
 <h1>{{ 'navigation.contact' | translate }}</h1>
-<p>Tukej je lahko kontaktni obrazec?</p>
+
+<form (submit)="onSubmit($event)" class="mt-6 flex max-w-xl flex-col gap-4" novalidate>
+  <div class="flex flex-col gap-1">
+    <label for="subject" class="font-bold">{{ 'contactPage.subject' | translate }}</label>
+    <input id="subject" type="text" [formField]="contactForm.subject"
+           class="rounded-lg border border-card-border bg-card p-2">
+    @if (contactForm.subject().touched() && contactForm.subject().invalid()) {
+      <p class="text-sm text-danger">{{ 'contactPage.errors.subjectRequired' | translate }}</p>
+    }
+  </div>
+
+  <div class="flex flex-col gap-1">
+    <label for="email" class="font-bold">{{ 'contactPage.email' | translate }}</label>
+    <input id="email" type="email" [formField]="contactForm.email"
+           class="rounded-lg border border-card-border bg-card p-2">
+    @if (contactForm.email().touched() && contactForm.email().invalid()) {
+      <p class="text-sm text-danger">
+        {{ (contactForm.email().value() ? 'contactPage.errors.emailInvalid' : 'contactPage.errors.emailRequired') | translate }}
+      </p>
+    }
+  </div>
+
+  <div class="flex flex-col gap-1">
+    <label for="message" class="font-bold">{{ 'contactPage.message' | translate }}</label>
+    <textarea id="message" rows="5" [formField]="contactForm.message"
+              class="rounded-lg border border-card-border bg-card p-2"></textarea>
+    @if (contactForm.message().touched() && contactForm.message().invalid()) {
+      <p class="text-sm text-danger">{{ 'contactPage.errors.messageRequired' | translate }}</p>
+    }
+  </div>
+
+  <button type="submit" [disabled]="contactForm().invalid()"
+          class="self-start rounded-lg border border-card-border bg-card px-4 py-2 font-bold disabled:cursor-not-allowed disabled:opacity-50">
+    {{ 'contactPage.submit' | translate }}
+  </button>
+
+  @if (submitted()) {
+    <p class="text-success">{{ 'contactPage.success' | translate }}</p>
+  }
+</form>
