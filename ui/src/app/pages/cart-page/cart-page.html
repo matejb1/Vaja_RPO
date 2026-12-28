@@ -22,18 +22,26 @@
           <span>{{ 'cart.totalNoVat' | translate }}</span>
           <span class="whitespace-nowrap">{{ totalNoVat() | localizedNumber }} €</span>
         </p>
-        <p class="mt-1 flex items-baseline justify-between gap-4 text-lg font-bold">
+        <p class="mt-1 flex justify-between gap-4 text-muted">
           <span>{{ 'cart.totalVat' | translate }}</span>
-          <span class="whitespace-nowrap font-display text-2xl font-extrabold">{{ totalVat() | localizedNumber }} €</span>
+          <span class="whitespace-nowrap">{{ totalVat() | localizedNumber }} €</span>
+        </p>
+        <p class="mt-1 flex justify-between gap-4 text-muted">
+          <span>{{ 'checkout.delivery' | translate }}</span>
+          <span class="whitespace-nowrap">{{ deliveryPrice() | localizedNumber }} €</span>
+        </p>
+        <p class="mt-2 flex items-baseline justify-between gap-4 text-lg font-bold">
+          <span>{{ 'checkout.total' | translate }}</span>
+          <span class="whitespace-nowrap font-display text-2xl font-extrabold">{{ totalWithDelivery() | localizedNumber }} €</span>
         </p>
       </div>
     </div>
 
     <div class="mt-6 flex justify-center sm:justify-end">
-      <button type="button"
-              class="cursor-pointer rounded-full border border-action-border bg-action px-6 py-2.5 text-base font-semibold text-on-action transition hover:bg-action-hover motion-safe:active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg">        
-              {{ 'cart.order' | translate }}
-      </button>
+      <a routerLink="/checkout"
+         class="rounded-full border border-action-border bg-action px-6 py-2.5 text-base font-semibold text-on-action transition hover:bg-action-hover motion-safe:active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg">
+        {{ 'cart.order' | translate }}
+      </a>
     </div>
 
   } @else {

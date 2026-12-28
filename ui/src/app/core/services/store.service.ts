@@ -9,6 +9,7 @@ export class StoreService {
     private readonly _categories = signal<CategoryDTO[]>([]);
     private readonly _suppliers = signal<SupplierDTO[]>([]);
     private readonly _shops = signal<ShopCodeDTO[]>([]);
+    private readonly _deliveryPrice = signal<number>(0);   
 
     get user() {
         return this._user.asReadonly();
@@ -28,6 +29,9 @@ export class StoreService {
     get shops() {
         return this._shops.asReadonly();
     }
+    get deliveryPrice() {
+        return this._deliveryPrice.asReadonly();
+    }
     setUser(user: UserDetailsDTO) {
         this._user.set(user);
     }
@@ -45,5 +49,8 @@ export class StoreService {
     }
     setShops(list: ShopCodeDTO[]) {
         this._shops.set(list);
+    }
+    setDeliveryPrice(price: number) {
+        this._deliveryPrice.set(price);
     }
 }

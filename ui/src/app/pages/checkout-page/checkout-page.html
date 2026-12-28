@@ -1,0 +1,163 @@
+<div class="mx-auto max-w-3xl">
+  @if (ordered()) {
+    <!-- after the order -->
+    <section class="flex flex-col items-center gap-5 rounded-2xl border border-card-border bg-card p-10 text-center" role="status">
+      <i class="ti ti-circle-check text-6xl text-success" aria-hidden="true"></i>
+      <h1 class="font-display text-3xl font-extrabold">{{ 'checkout.thanks' | translate }}</h1>
+      <p class="text-lg">{{ 'checkout.thanksText' | translate }}</p>
+      <div class="flex flex-wrap justify-center gap-3">
+        @if (user()) {
+          <a routerLink="/orders" class="cursor-pointer rounded-full border border-pill-border px-6 py-2.5 font-semibold transition hover:bg-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg">{{ 'navigation.orders' | translate }}</a>
+        }
+        <a routerLink="/products" class="cursor-pointer rounded-full border border-action-border bg-action px-6 py-2.5 font-semibold text-on-action transition hover:bg-action-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg">{{ 'home.viewProducts' | translate }}</a>
+      </div>
+    </section>
+  } @else if (!loaded()) {
+    <div class="h-48 rounded-2xl bg-card motion-safe:animate-pulse" aria-hidden="true"></div>
+  } @else if (items().length === 0) {
+    <div class="flex flex-col items-center gap-5 rounded-2xl border border-card-border bg-card p-10 text-center">
+      <i class="ti ti-shopping-cart text-6xl text-pill-border" aria-hidden="true"></i>
+      <p class="text-lg">{{ 'cart.empty' | translate }}</p>
+      <a routerLink="/products" class="cursor-pointer rounded-full border border-action-border bg-action px-6 py-2.5 font-semibold text-on-action transition hover:bg-action-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg">{{ 'home.viewProducts' | translate }}</a>
+    </div>
+  } @else {
+    <h1 class="mb-6 font-display text-3xl font-extrabold">{{ 'checkout.title' | translate }}</h1>
+
+    <!-- steps -->
+    <ol class="mb-6 flex flex-wrap gap-3">
+      @for (item of steps; track item.number) {
+        <li [attr.aria-current]="item.number === step() ? 'step' : null"
+            [class]="item.number === step() ? 'border-primary bg-primary text-on-primary dark:border-pill-border-hover' : 'border-pill-border bg-card'"
+            class="flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-semibold">
+          @if (item.number < step()) {
+            <i class="ti ti-check" aria-hidden="true"></i>
+          } @else {
+            <span>{{ item.number }}</span>
+          }
+          {{ item.label | translate }}
+        </li>
+      }
+    </ol>
+
+    @switch (step()) {
+      @case (STEP.ADDRESS) {
+        <!-- address -->
+        <form id="address-form" novalidate (submit)="$event.preventDefault(); next()"
+              class="rounded-2xl border border-card-border bg-card p-6">
+          <h2 class="font-display text-2xl font-extrabold">{{ 'checkout.addressTitle' | translate }}</h2>
+          <div class="mt-4 grid gap-4 sm:grid-cols-2">
+            @for (field of fields; track field.name) {
+              <div [class.sm:col-span-2]="field.name === 'email'">
+                <label [for]="'checkout-' + field.name" class="mb-1 block text-sm font-semibold">{{ 'checkout.' + field.name | translate }}</label>
+                <input type="text" [id]="'checkout-' + field.name" [formField]="field.control"
+                       [attr.autocomplete]="field.autocomplete"
+                       [attr.inputmode]="field.name === 'email' ? 'email' : null"
+                       [attr.aria-describedby]="'checkout-error-' + field.name"
+                       class="w-full rounded-full border border-pill-border bg-surface px-4 py-2 text-fg transition hover:border-pill-border-hover focus-visible:outline-2 focus-visible:outline-fg">
+                <p [id]="'checkout-error-' + field.name" class="mt-1 text-sm text-danger">
+                  @if (field.control().touched() && field.control().invalid()) {
+                    {{ (field.control().errors()[0].kind === 'email' ? 'checkout.invalidEmail' : 'checkout.required') | translate }}
+                  }
+                </p>
+              </div>
+            }
+          </div>
+        </form>
+      }
+      @case (STEP.PAYMENT) {
+        <!-- payment -->
+        <fieldset class="rounded-2xl border border-card-border bg-card p-6">
+          <legend class="sr-only">{{ 'checkout.paymentTitle' | translate }}</legend>
+          <h2 class="font-display text-2xl font-extrabold" aria-hidden="true">{{ 'checkout.paymentTitle' | translate }}</h2>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2">
+            <label class="flex cursor-pointer items-center gap-3 rounded-2xl border border-pill-border bg-surface px-4 py-3 font-semibold transition hover:border-pill-border-hover">
+              <input type="radio" name="payment" [checked]="card()" (change)="card.set(true)" class="size-4 accent-primary">
+              <i class="ti ti-credit-card text-xl" aria-hidden="true"></i> {{ 'checkout.card' | translate }}
+            </label>
+            <label class="flex cursor-pointer items-center gap-3 rounded-2xl border border-pill-border bg-surface px-4 py-3 font-semibold transition hover:border-pill-border-hover">
+              <input type="radio" name="payment" [checked]="!card()" (change)="card.set(false)" class="size-4 accent-primary">
+              <i class="ti ti-cash text-xl" aria-hidden="true"></i> {{ 'checkout.cashOnDelivery' | translate }}            
+            </label>
+          </div>
+        </fieldset>
+      }
+      @case (STEP.REVIEW) {
+        <!-- review -->
+        <div class="flex flex-col gap-5">
+          <section class="rounded-2xl border border-card-border bg-card p-6">
+            <h2 class="font-display text-2xl font-extrabold">{{ 'checkout.itemsTitle' | translate }}</h2>
+            <ul class="mt-2 divide-y divide-card-border">
+              @for (item of items(); track item.itemId) {
+                <li class="flex justify-between gap-4 py-3">
+                  <span class="min-w-0"><span class="font-semibold">{{ item.quantity }} ×</span> {{ item.title }}</span>
+                  <span class="whitespace-nowrap font-semibold">{{ item.totalPriceVat | localizedNumber }} €</span>
+                </li>
+              }
+            </ul>
+            <div class="border-t border-card-border pt-4">
+              <p class="flex justify-between gap-4 text-muted">
+                <span>{{ 'cart.totalNoVat' | translate }}</span>
+                <span class="whitespace-nowrap">{{ totalNoVat() | localizedNumber }} €</span>
+              </p>
+              <p class="mt-1 flex justify-between gap-4 text-muted">
+                <span>{{ 'productDetails.vat' | translate }}</span>
+                <span class="whitespace-nowrap">{{ totalVat() - totalNoVat() | localizedNumber }} €</span>
+              </p>
+              <p class="mt-1 flex justify-between gap-4 text-muted">
+                <span>{{ 'checkout.delivery' | translate }}</span>
+                <span class="whitespace-nowrap">{{ deliveryPrice() | localizedNumber }} €</span>
+            </p>
+              <p class="mt-2 flex items-baseline justify-between gap-4 text-lg font-bold">
+                <span>{{ 'checkout.total' | translate }}</span>
+                <span class="whitespace-nowrap font-display text-2xl font-extrabold">{{ total() | localizedNumber }} €</span>
+              </p>
+            </div>
+          </section>
+
+          <div class="grid gap-5 sm:grid-cols-2">
+            <section class="rounded-2xl border border-card-border bg-card p-6">
+              <h2 class="mb-1 font-display text-lg font-bold">{{ 'checkout.addressTitle' | translate }}</h2>
+              <p class="leading-relaxed wrap-anywhere">
+                {{ address().firstName }} {{ address().lastName }}<br>
+                {{ address().streetName }} {{ address().streetNumber }}<br>
+                {{ address().postalCode }} {{ address().city }}<br>
+                {{ address().email }}
+              </p>
+            </section>
+            <section class="rounded-2xl border border-card-border bg-card p-6">
+              <h2 class="mb-1 font-display text-lg font-bold">{{ 'checkout.paymentTitle' | translate }}</h2>
+              <p>{{ (card() ? 'checkout.card' : 'checkout.cashOnDelivery') | translate }}</p>
+            </section>
+          </div>
+        </div>
+      }
+    }
+
+    <!-- back and next -->
+    <div class="mt-6 flex flex-wrap justify-between gap-3">
+      @if (step() === STEP.ADDRESS) {
+        <a routerLink="/cart" class="cursor-pointer rounded-full border border-pill-border px-6 py-2.5 font-semibold transition hover:bg-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg">{{ 'cart.title' | translate }}</a>
+      } @else {
+        <button type="button" (click)="back()" class="cursor-pointer rounded-full border border-pill-border px-6 py-2.5 font-semibold transition hover:bg-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg">{{ 'checkout.back' | translate }}</button>
+      }
+      @if (step() < STEP.REVIEW) {
+        <button type="button" (click)="next()" class="cursor-pointer rounded-full border border-action-border bg-action px-6 py-2.5 font-semibold text-on-action transition hover:bg-action-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg">{{ 'checkout.next' | translate }}</button>
+      } @else {
+        <button type="button" (click)="openDialog()" class="cursor-pointer rounded-full border border-action-border bg-action px-6 py-2.5 font-semibold text-on-action transition hover:bg-action-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg disabled:opacity-40">{{ 'checkout.submit' | translate }}</button>
+      }
+    </div>
+
+    <!-- last confirmation -->
+    <dialog #dialog aria-labelledby="checkout-dialog-title" aria-describedby="checkout-dialog-question"
+            class="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-card-border bg-card p-6 text-fg backdrop:bg-black/50">
+      <h2 id="checkout-dialog-title" class="font-display text-2xl font-extrabold">{{ 'checkout.submit' | translate }}</h2>
+      <p id="checkout-dialog-question" class="mt-2 leading-relaxed">
+        {{ 'checkout.confirmQuestion' | translate: { total: total() | localizedNumber } }}
+      </p>
+      <div class="mt-6 flex flex-wrap justify-end gap-3">
+        <button type="button" (click)="closeDialog()" [disabled]="sending()" class="cursor-pointer rounded-full border border-pill-border px-6 py-2.5 font-semibold transition hover:bg-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg disabled:opacity-40">{{ 'checkout.cancel' | translate }}</button>
+        <button type="button" (click)="confirm()" [disabled]="sending()" class="cursor-pointer rounded-full border border-action-border bg-action px-6 py-2.5 font-semibold text-on-action transition hover:bg-action-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg disabled:opacity-40">{{ 'checkout.submit' | translate }}</button>
+      </div>
+    </dialog>
+  }
+</div>

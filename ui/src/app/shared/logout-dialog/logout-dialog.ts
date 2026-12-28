@@ -3,6 +3,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import Keycloak from 'keycloak-js';
 import { CartResourceService } from '../../api';
 import { takeUrlParam } from '../../utils/url-param';
+import { CartService } from '../../core/services/cart.service';
 
 @Component({
   imports: [TranslatePipe],
@@ -14,7 +15,8 @@ export class LogoutDialog {
   private readonly keycloak: Keycloak = inject(Keycloak);
   private readonly cartResource: CartResourceService = inject(CartResourceService);
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
-
+  // number of pieces in the cart, decides whether the cart warning is shown
+  readonly cartCount = inject(CartService).count;
   // true after the confirmation, so the button cannot be clicked twice
   readonly loggingOut = signal<boolean>(false);
 

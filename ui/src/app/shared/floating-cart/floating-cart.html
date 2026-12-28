@@ -30,10 +30,16 @@
           }
         </ul>
 
-        <p class="flex justify-between gap-4 border-t border-on-primary/25 pt-3 font-bold">
-          <span>{{ 'cart.totalVat' | translate }}</span>
-          <span class="whitespace-nowrap">{{ totalVat() | localizedNumber }} €</span>
-        </p>
+        <div class="border-t border-on-primary/25 pt-3">
+          <p class="flex justify-between gap-4 text-sm">
+            <span>{{ 'checkout.delivery' | translate }}</span>
+            <span class="whitespace-nowrap">{{ deliveryPrice() | localizedNumber }} €</span>
+          </p>
+          <p class="mt-1 flex justify-between gap-4 font-bold">
+            <span>{{ 'checkout.total' | translate }}</span>
+            <span class="whitespace-nowrap">{{ totalWithDelivery() | localizedNumber }} €</span>
+          </p>
+        </div>
         <a routerLink="/cart"
            class="mt-4 rounded-full bg-action px-4 py-2.5 text-center text-sm font-semibold text-on-action transition hover:bg-action-hover motion-safe:active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
           {{ 'cart.review' | translate }}
@@ -45,8 +51,8 @@
               [attr.aria-label]="('cart.open' | translate) + ', ' + ('cart.itemCount' | translate: { count: count() })"
               class="cart-border hidden h-32 min-w-14.5 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-full bg-primary px-2 shadow-lg transition hover:bg-primary-dark motion-safe:hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg md:flex">
         <ng-container [ngTemplateOutlet]="cartIcon" />
-        <span class="whitespace-nowrap text-xs font-bold">{{ totalVat() | localizedNumber }} €</span>
-      </button>
+        <span class="whitespace-nowrap text-xs font-bold">{{ totalWithDelivery() | localizedNumber }} €</span>
+    </button>
     }
   </aside>
 }
