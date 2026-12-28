@@ -1,18 +1,42 @@
-<article class="flex h-full flex-col overflow-hidden rounded-2xl border border-card-border bg-card shadow-sm">
+<article class="group flex h-full flex-col overflow-hidden rounded-2xl border border-card-border bg-card shadow-sm transition hover:shadow-lg motion-safe:hover:-translate-y-1">
+  <!-- image -->
   <div class="aspect-video overflow-hidden bg-white">
     @if (imageSrc()) {
       <img [src]="imageSrc()" [alt]="shop().name" loading="lazy"
-           class="h-full w-full object-cover">
+           class="h-full w-full object-cover transition duration-300 motion-safe:group-hover:scale-105">
     } @else {
       <div class="flex h-full items-center justify-center text-muted">
         <i class="ti ti-building-store text-5xl" aria-hidden="true"></i>
       </div>
     }
   </div>
-  <div class="flex flex-1 flex-col gap-2 p-4">
+
+  <!-- info -->
+  <div class="flex flex-1 flex-col gap-4 px-6 py-4">
     <h2 class="font-display text-lg font-bold leading-snug">{{ shop().name }}</h2>
-    <p class="flex items-center gap-2 text-sm"><i class="ti ti-phone" aria-hidden="true"></i> {{ shop().phone }}</p>
-    <p class="flex items-center gap-2 text-sm"><i class="ti ti-user" aria-hidden="true"></i> {{ shop().managerName }}</p>
-    <p class="flex items-start gap-2 text-sm"><i class="ti ti-clock mt-0.5" aria-hidden="true"></i> <span class="whitespace-pre-line">{{ workingHours() }}</span></p>
+
+    <dl class="space-y-3 text-sm">
+      <div class="flex items-start gap-3">
+        <dt><i class="ti ti-clock text-xl text-pill-border-hover" aria-hidden="true"></i><span class="sr-only">{{ 'shops.hours' | translate }}</span></dt>
+        <dd class="whitespace-pre-line pt-0.5">{{ workingHours() }}</dd>
+      </div>
+      <div class="flex items-start gap-3">
+        <dt><i class="ti ti-phone text-xl text-pill-border-hover" aria-hidden="true"></i><span class="sr-only">{{ 'shops.phone' | translate }}</span></dt>
+        <dd class="pt-0.5"><a [href]="phoneLink()" class="hover:underline focus-visible:outline-2 focus-visible:outline-fg">{{ shop().phone }}</a></dd>
+      </div>
+      <div class="flex items-start gap-3">
+        <dt><i class="ti ti-user text-xl text-pill-border-hover" aria-hidden="true"></i><span class="sr-only">{{ 'shops.manager' | translate }}</span></dt>
+        <dd class="min-w-0 pt-0.5">
+          {{ shop().managerName }}
+          <a [href]="'mailto:' + shop().managerEmail" class="block truncate text-muted hover:underline focus-visible:outline-2 focus-visible:outline-fg">{{ shop().managerEmail }}</a>
+        </dd>
+      </div>
+    </dl>
+
+    <!-- shows the shop on the map at the top of the page -->
+    <button type="button" (click)="showOnMap.emit()"
+       [attr.aria-label]="('shops.showOnMap' | translate) + ': ' + shop().name"
+       class="mt-auto flex cursor-pointer w-fit items-center justify-center gap-2 self-center rounded-full border border-action-border bg-action px-5 py-2.5 text-sm font-semibold text-on-action transition hover:bg-action-hover motion-safe:active:scale-95 focus-visible:outline-2 focus-visible:outline-fg">      <i class="ti ti-map-pin text-lg" aria-hidden="true"></i> {{ 'shops.showOnMap' | translate }}
+    </button>
   </div>
 </article>

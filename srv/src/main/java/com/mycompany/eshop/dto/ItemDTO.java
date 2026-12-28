@@ -5,7 +5,7 @@ import java.math.BigDecimal;
 public class ItemDTO {
     private Long id;
     private String title;
-    private String description;
+    private String shortDescription;
     private int stock;
     private BigDecimal itemPriceNoVat;
     private BigDecimal itemPriceVat;
@@ -31,12 +31,12 @@ public class ItemDTO {
         this.title = title;
     }
 
-    public String getDescription() {
-        return description;
+    public String getShortDescription() {
+        return shortDescription;
     }
 
-    public void setDescription(String description) {
-        this.description = description;
+    public void setShortDescription(String shortDescription) {
+        this.shortDescription = shortDescription;
     }
 
     public int getStock() {

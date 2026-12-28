@@ -5,9 +5,10 @@ import { Header } from './shared/layout/header/header';
 import { Footer } from './shared/layout/footer/footer';
 import { SuccessNotice } from './shared/success-notice/success-notice';
 import { ThemeService } from './core/services/theme.service';
+import {FloatingCart } from './shared/floating-cart/floating-cart';
 
 @Component({
-  imports: [RouterOutlet, ErrorDialogComponent, SuccessNotice, Header, Footer],
+  imports: [RouterOutlet, ErrorDialogComponent, SuccessNotice, Header, Footer, FloatingCart],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

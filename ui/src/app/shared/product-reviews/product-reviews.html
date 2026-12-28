@@ -1,0 +1,54 @@
+@if (reviews(); as reviews) {
+  <section class="rounded-2xl border border-card-border bg-card p-6">
+    <h2 class="font-display text-2xl font-extrabold">{{ 'productDetails.reviewCount' | translate }}: {{ reviews.length }}</h2>
+
+    <ul class="mt-2 divide-y divide-card-border">
+      @for (review of reviews; track review.id) {
+        <li class="flex items-start gap-4 py-4 last:pb-0">
+          <!-- star with the rating -->
+          <span class="flex shrink-0 items-center gap-1 font-display text-lg font-bold">
+            <svg viewBox="1 1 22 21" class="size-5 fill-action stroke-action-border" aria-hidden="true">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z" />
+            </svg>
+            <span class="sr-only">{{ 'productDetails.rating' | translate }}:</span>
+            {{ review.rating }}
+          </span>
+          <p class="min-w-0 leading-relaxed wrap-anywhere">{{ review.description }}</p>
+        </li>
+      } @empty {
+        <li class="pt-2 text-muted">{{ 'productDetails.noRating' | translate }}</li>
+      }
+    </ul>
+  </section>
+
+<!-- own review, only for logged in users -->
+@if (isLoggedIn()) {
+  <section class="mt-5 rounded-2xl border border-card-border bg-card p-6">
+    <h2 class="font-display text-2xl font-extrabold">{{ 'productDetails.addReview' | translate }}</h2>
+
+    <label for="review-rating" class="mt-4 mb-1 block text-sm font-semibold">{{ 'productDetails.rating' | translate }}</label>
+    <div class="relative w-24">
+      <select id="review-rating" [formField]="reviewForm.rating"
+              class="w-full cursor-pointer appearance-none rounded-full border border-pill-border bg-surface py-2 pl-4 pr-9 font-semibold text-fg transition hover:border-pill-border-hover focus-visible:outline-2 focus-visible:outline-fg">
+        <option value="">–</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+      </select>
+      <i class="ti ti-chevron-down pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true"></i>
+    </div>
+
+    <label for="review-description" class="mt-4 mb-1 block text-sm font-semibold">{{ 'productDetails.comment' | translate }}</label>
+    <textarea id="review-description" rows="4" [formField]="reviewForm.description"
+              class="block w-full rounded-2xl border border-pill-border bg-surface px-4 py-3 text-fg transition hover:border-pill-border-hover focus-visible:outline-2 focus-visible:outline-fg"></textarea>
+
+
+    <button type="button" (click)="save()" [disabled]="reviewForm().invalid() || saving()"
+        class="mt-4 rounded-full border border-action-border bg-action px-6 py-2 font-semibold text-on-action transition enabled:hover:bg-action-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg disabled:opacity-40">
+        {{ 'productDetails.save' | translate }}
+    </button>
+  </section>
+}
+}

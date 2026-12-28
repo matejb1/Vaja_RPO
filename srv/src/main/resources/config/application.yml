@@ -244,3 +244,7 @@ jhipster:
 # ===================================================================
 
 # application:
+
+# cena dostave (EUR), ki se prišteje naročilu, če je izbrana dostava
+eshop:
+  delivery-price: ${DELIVERY_PRICE:3.00}

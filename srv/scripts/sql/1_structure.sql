@@ -5,15 +5,6 @@ GO
 
 USE [eshop];
 
-CREATE TABLE [dbo].[DEMO] (
-  [ID]                 BIGINT IDENTITY(1,1) NOT NULL PRIMARY KEY,
-  [NAME]               NVARCHAR(100)        NOT NULL,
-  [LAST_MODIFIED_BY]   NVARCHAR(50)         NOT NULL,
-  [LAST_MODIFIED_DATE] DATETIME2            NOT NULL,
-  [CREATED_DATE]       DATETIME2            NOT NULL,
-  [CREATED_BY]         NVARCHAR(50)         NOT NULL
-);
-
 CREATE TABLE [dbo].[USER] (
   [ID]                 BIGINT IDENTITY(1,1) NOT NULL PRIMARY KEY,
   [USERNAME]           NVARCHAR(50)         NOT NULL,
@@ -90,7 +81,10 @@ CREATE TABLE [dbo].[ADDRESS] (
   CREATE TABLE [dbo].[ITEM] (
     [ID]                 BIGINT IDENTITY(1,1) NOT NULL PRIMARY KEY,
     [TITLE]              NVARCHAR(150)         NOT NULL,
-    [DESCRIPTION]        NVARCHAR(MAX)        NOT NULL,
+    [SHORT_DESCRIPTION]  NVARCHAR(500)        NOT NULL,
+    [LONG_DESCRIPTION]   NVARCHAR(MAX)        NOT NULL,
+    [WEBSITE_URL]        NVARCHAR(500)        NULL,
+    [WARRANTY]           INTEGER              NOT NULL DEFAULT 0,
     [STOCK]              INTEGER              NOT NULL,
     [ID_BRAND]           BIGINT               NOT NULL CONSTRAINT [FK_ITEM_BRAND] FOREIGN KEY REFERENCES [dbo].[BRAND]([ID]),
     [ID_CATEGORY]        BIGINT               NOT NULL CONSTRAINT [FK_ITEM_CATEGORY] FOREIGN KEY REFERENCES [dbo].[CATEGORY]([ID]),
@@ -105,6 +99,19 @@ CREATE TABLE [dbo].[ADDRESS] (
     [CREATED_DATE]       DATETIME2            NOT NULL,
     [CREATED_BY]         NVARCHAR(50)         NOT NULL
   );
+
+CREATE TABLE [dbo].[ITEM_SPECIFICATION] (
+  [ID]                 BIGINT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+  [ID_ITEM]            BIGINT               NOT NULL CONSTRAINT [FK_ITEM_SPECIFICATION_ITEM] FOREIGN KEY REFERENCES [dbo].[ITEM]([ID]),
+  [KEY_SL]             NVARCHAR(100)        NOT NULL,
+  [KEY_EN]             NVARCHAR(100)        NOT NULL,
+  [KEY_DE]             NVARCHAR(100)        NOT NULL,
+  [VALUE]              NVARCHAR(255)        NOT NULL,
+  [LAST_MODIFIED_BY]   NVARCHAR(50)         NOT NULL,
+  [LAST_MODIFIED_DATE] DATETIME2            NOT NULL,
+  [CREATED_DATE]       DATETIME2            NOT NULL,
+  [CREATED_BY]         NVARCHAR(50)         NOT NULL
+);
 
 CREATE TABLE [dbo].[CART] (
   [ID]                 BIGINT IDENTITY(1,1) NOT NULL PRIMARY KEY,
@@ -148,6 +155,8 @@ CREATE TABLE [dbo].[ORDER] (
   [LAST_NAME]          NVARCHAR(50)          NOT NULL,
   [EMAIL]              NVARCHAR(100)         NOT NULL,
   [IS_CARD]            BIT                  NOT NULL,
+  [IS_DELIVERY]        BIT                  NOT NULL DEFAULT 0,
+  [DELIVERY_PRICE]     DECIMAL(10,2)        NOT NULL DEFAULT 0,
   [LAST_MODIFIED_BY]   NVARCHAR(50)         NOT NULL,
   [LAST_MODIFIED_DATE] DATETIME2            NOT NULL,
   [CREATED_DATE]       DATETIME2            NOT NULL,

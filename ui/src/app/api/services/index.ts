@@ -10,7 +10,6 @@
 export { BrandResourceService } from "./brandResource.service";
 export { CartResourceService } from "./cartResource.service";
 export { CategoryResourceService } from "./categoryResource.service";
-export { DemoResourceService } from "./demoResource.service";
 export { ItemResourceService } from "./itemResource.service";
 export { OrderResourceService } from "./orderResource.service";
 export { OrderStatusResourceService } from "./orderStatusResource.service";

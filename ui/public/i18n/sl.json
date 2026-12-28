@@ -12,6 +12,9 @@
     },
     "navigation": {
         "logout": "Odjava",
+        "logoutQuestion": "Ali se res želite odjaviti?",
+        "logoutCart": "Vaša košarica bo izpraznjena.",
+        "logoutCancel": "Prekliči",
         "home": "Domov",
         "products": "Vsi izdelki",
         "profile": "Profil",
@@ -33,6 +36,16 @@
         "notifications": "Obvestila",
         "terms": "Pogoji poslovanja"
     },
+    "termsPage": {
+    "updated": "Zadnja posodobitev: 20. 12. 2026",
+    "s1": { "title": "1. Splošno", "text": "Spletno trgovino Taček upravljamo Luka, Romana in Matej. Z nakupom v naši trgovini sprejmete te pogoje. Trgovino smo ustvarili v okviru šolskega projekta, zato naročila niso resnična." },
+    "s2": { "title": "2. Naročanje in cene", "text": "Naročite lahko kot registriran uporabnik ali kot gost z vnosom naslova za dostavo. Vse cene so v evrih in vključujejo DDV (22 %). Naročilo je sprejeto, ko prejmete potrditev." },
+    "s3": { "title": "3. Plačilo", "text": "Plačate lahko s kartico (Visa, Mastercard) ali po povzetju. Pri plačilu s kartico naročilo obdelamo po uspešnem plačilu." },
+    "s4": { "title": "4. Dostava", "text": "Naročila dostavimo na naslov, ki ga vpišete. Strošek dostave se izračuna v košarici pred zaključkom nakupa." },
+    "s5": { "title": "5. Vračilo in odstop od pogodbe", "text": "Od pogodbe lahko odstopite v 14 dneh od prejema izdelka brez navedbe razloga. Izdelek vrnite neuporabljen in v originalni embalaži. Kupnino vrnemo na isti način, kot ste plačali." },
+    "s6": { "title": "6. Garancija", "text": "Za izdelke velja garancija proizvajalca, navedena pri izdelku. Pri napaki nas kontaktirajte in skupaj poiščemo rešitev." },
+    "s7": { "title": "7. Zasebnost in kontakt", "text": "Vaše podatke uporabljamo samo za obdelavo naročil in jih ne posredujemo tretjim osebam. Vprašanja nam pošljite prek kontaktnega obrazca ali na info@tacek.si." }
+},
     "error": {
         "1": "Uporabniško ime je obvezno.",
         "2": "Uporabniško ime ne sme biti prazno.",
@@ -76,7 +89,61 @@
         "vat": "DDV",
         "description": "Opis",
         "notFound": "Tega izdelka ni mogoče prikazati.",
-        "supplier": "Dobavitelj"
+        "supplier": "Dobavitelj",
+        "website": "Uradna stran izdelka",
+        "shop": "Poslovalnica",
+        "rating": "Ocena",
+        "noRating": "Brez ocen",
+        "reviewCount": "Št. ocen",
+        "addReview": "Oddaj svojo oceno",
+        "comment": "Komentar",
+        "save": "Shrani",
+        "specifications": "Specifikacije",
+        "warranty": "Garancija (v letih)"
+    },
+    "cart": {
+        "title": "Košarica",
+        "open": "Odpri košarico",
+        "close": "Zapri košarico",
+        "review": "Pregled košarice",
+        "itemCount": "Število izdelkov v košarici: {{ count }}",
+        "totalVat": "Skupaj z DDV",
+        "totalNoVat": "Skupaj brez DDV",
+        "increase": "Povečaj količino",
+        "decrease": "Zmanjšaj količino",
+        "remove": "Odstrani iz košarice",
+        "empty": "Tvoja košarica je prazna.",
+        "order": "Naroči",
+        "back": "Nazaj na nakupovanje"
+    },
+    "checkout": {
+        "title": "Naročilo",
+        "stepAddress": "Podatki",
+        "stepPayment": "Plačilo",
+        "stepReview": "Pregled",
+        "addressTitle": "Podatki za dostavo",
+        "paymentTitle": "Način plačila",
+        "itemsTitle": "Izdelki",
+        "firstName": "Ime",
+        "lastName": "Priimek",
+        "email": "E-pošta",
+        "streetName": "Ulica",
+        "streetNumber": "Hišna številka",
+        "postalCode": "Poštna številka",
+        "city": "Kraj",
+        "required": "To polje je obvezno.",
+        "invalidEmail": "Vpišite veljaven e-poštni naslov.",
+        "card": "Kartica",
+        "cashOnDelivery": "Po povzetju",
+        "delivery": "Dostava",
+        "total": "Za plačilo",
+        "back": "Nazaj",
+        "next": "Naprej",
+        "submit": "Oddaj naročilo",
+        "confirmQuestion": "Ali res želite oddati naročilo v znesku {{ total }} €?",
+        "cancel": "Prekliči",
+        "thanks": "Hvala za naročilo!",
+        "thanksText": "Vaše naročilo je bilo uspešno oddano."
     },
     "products": {
         "priceWithVat": "Cena z DDV",
@@ -92,9 +159,13 @@
         "noItems": "Ni izdelkov za prikaz.",
         "brands": "Znamke",
         "categories": "Kategorije",
-        "clearFilters": "Počisti filtre"
-    },
-      "contactPage": {
+        "clearFilters": "Počisti filtre",
+        "availability": "Zaloga",
+        "suppliers": "Dobavitelji",
+        "search": "Iskanje",
+        "filters": "Filtriranje"
+  },
+    "contactPage": {
       "subject": "Zadeva",
       "email": "E-pošta",
       "message": "Besedilo",
@@ -106,5 +177,14 @@
           "emailInvalid": "Vnesite veljaven e-naslov.",
           "messageRequired": "Besedilo je obvezno."
       }
+    },
+    "shops": {
+        "subtitle": "Obišči nas v eni od naših trgovin, z veseljem ti svetujemo.",
+        "hours": "Delovni čas",
+        "phone": "Telefon",
+        "manager": "Vodja poslovalnice",
+        "showOnMap": "Pokaži na zemljevidu",
+        "newTab": "odpre se v novem zavihku",
+        "map": "Zemljevid lokacij trgovin"
     }
 }

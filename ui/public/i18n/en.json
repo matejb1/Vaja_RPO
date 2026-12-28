@@ -12,6 +12,9 @@
     },
     "navigation": {
         "logout": "Log out",
+        "logoutQuestion": "Do you really want to log out?",
+        "logoutCart": "Your cart will be emptied.",
+        "logoutCancel": "Cancel",
         "home": "Home",
         "products": "All products",
         "profile": "Profile",
@@ -33,6 +36,16 @@
         "notifications": "Notifications",
         "terms": "Terms and conditions"
     },
+    "termsPage": {
+    "updated": "Last updated: 20 December 2026",
+    "s1": { "title": "1. General", "text": "The Taček online shop is run by Luka, Romana and Matej. By shopping in our store you accept these terms. The shop was created as a school project, so orders are not real." },
+    "s2": { "title": "2. Ordering and prices", "text": "You can order as a registered user or as a guest by entering a delivery address. All prices are in euros and include VAT (22%). An order is accepted once you receive a confirmation." },
+    "s3": { "title": "3. Payment", "text": "You can pay by card (Visa, Mastercard) or cash on delivery. If you pay by card, we process the order after a successful payment." },
+    "s4": { "title": "4. Delivery", "text": "We deliver orders to the address you enter. The delivery cost is calculated in the cart before you finish your purchase." },
+    "s5": { "title": "5. Returns and withdrawal", "text": "You can withdraw from the contract within 14 days of receiving the product without giving a reason. Return the product unused and in its original packaging. We refund the purchase price in the same way you paid." },
+    "s6": { "title": "6. Warranty", "text": "Products are covered by the manufacturer's warranty stated on the product. If something is wrong, contact us and we will find a solution together." },
+    "s7": { "title": "7. Privacy and contact", "text": "We use your data only to process orders and do not pass it on to third parties. Send your questions through the contact form or to info@tacek.si." }
+},
     "error": {
         "1": "Username is required.",
         "2": "Username cannot be empty.",
@@ -76,7 +89,61 @@
         "vat": "VAT",
         "description": "Description",
         "notFound": "This product cannot be shown.",
-        "supplier": "Supplier"
+        "supplier": "Supplier",
+        "website": "Official product website",
+        "shop": "Store",
+        "rating": "Rating",
+        "noRating": "No ratings",
+        "reviewCount": "Review count",
+        "addReview": "Post your own review",
+        "comment": "Comment",
+        "save": "Save",
+        "specifications": "Specifications",
+        "warranty": "Warranty (in years)"
+    },
+    "cart": {
+        "title": "Cart",
+        "open": "Open cart",
+        "close": "Close cart",
+        "review": "Review cart",
+        "itemCount": "Number of items in cart: {{ count }}",
+        "totalVat": "Total incl. VAT",
+        "totalNoVat": "Total excl. VAT",
+        "increase": "Increase quantity",
+        "decrease": "Decrease quantity",
+        "remove": "Remove from cart",
+        "empty": "Your cart is empty.",
+        "order": "Order",
+        "back": "Back to shopping"
+    },
+    "checkout": {
+        "title": "Checkout",
+        "stepAddress": "Details",
+        "stepPayment": "Payment",
+        "stepReview": "Review",
+        "addressTitle": "Delivery details",
+        "paymentTitle": "Payment method",
+        "itemsTitle": "Products",
+        "firstName": "First name",
+        "lastName": "Last name",
+        "email": "Email",
+        "streetName": "Street",
+        "streetNumber": "House number",
+        "postalCode": "Postal code",
+        "city": "City",
+        "required": "This field is required.",
+        "invalidEmail": "Enter a valid email address.",
+        "card": "Card",
+        "cashOnDelivery": "Cash on delivery",
+        "delivery": "Delivery",
+        "total": "Total to pay",
+        "back": "Back",
+        "next": "Next",
+        "submit": "Place order",
+        "confirmQuestion": "Do you really want to place an order for €{{ total }}?",
+        "cancel": "Cancel",
+        "thanks": "Thank you for your order!",
+        "thanksText": "Your order has been placed successfully."
     },
     "products": {
         "priceWithVat": "Price incl. VAT",
@@ -92,9 +159,13 @@
         "noItems": "No products to show.",
         "brands": "Brands",
         "categories": "Categories",
-        "clearFilters": "Clear filters"
-    },
-      "contactPage": {
+        "clearFilters": "Clear filters",
+        "availability": "Availability",
+        "suppliers": "Suppliers",
+        "search": "Search",
+        "filters": "Filters"
+  },
+    "contactPage": {
         "subject": "Subject",
         "email": "Email",
         "message": "Message",
@@ -106,5 +177,14 @@
             "emailInvalid": "Enter a valid email address.",
             "messageRequired": "Message is required."
         }
+    },
+    "shops": {
+        "subtitle": "Visit us in one of our stores, we are happy to help.",
+        "hours": "Opening hours",
+        "phone": "Phone",
+        "manager": "Store manager",
+        "showOnMap": "Show on map",
+        "newTab": "opens in a new tab",
+        "map": "Store locations map"
     }
 }

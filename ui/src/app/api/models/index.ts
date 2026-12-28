@@ -44,15 +44,21 @@ export interface ConfirmOrderDTO {
     postalCode?: string;
     city?: string;
     card?: boolean;
+    delivery?: boolean;
 }
 
-export interface UserDTO {
+export interface UserDetailsDTO {
     id?: number;
     username?: string;
     firstName?: string;
     lastName?: string;
     email?: string;
     phone?: string;
+    addressId?: number;
+    streetName?: string;
+    streetNumber?: string;
+    postalCode?: string;
+    city?: string;
 }
 
 export interface SupplierDTO {
@@ -63,7 +69,7 @@ export interface SupplierDTO {
     websiteUrl?: string;
 }
 
-export interface ShopDTO {
+export interface ShopDetailsDTO {
     id?: number;
     name?: string;
     phone?: string;
@@ -76,6 +82,19 @@ export interface ShopDTO {
     longitude?: number;
     image?: string;
     addressId?: number;
+    streetName?: string;
+    streetNumber?: string;
+    postalCode?: string;
+    city?: string;
+}
+
+export interface ShopCodeDTO {
+    id?: number;
+    name?: string;
+    streetName?: string;
+    streetNumber?: string;
+    postalCode?: string;
+    city?: string;
 }
 
 export interface PageMetadata {
@@ -104,6 +123,8 @@ export interface OrderDetailDTO {
     lastName?: string;
     email?: string;
     card?: boolean;
+    delivery?: boolean;
+    deliveryPrice?: number;
     userId?: number;
     cartId?: number;
     createdDate?: Date;
@@ -139,7 +160,7 @@ export interface OrderStatusDTO {
 export interface ItemDTO {
     id?: number;
     title?: string;
-    description?: string;
+    shortDescription?: string;
     stock?: number;
     itemPriceNoVat?: number;
     itemPriceVat?: number;
@@ -158,7 +179,7 @@ export interface PagedModelItemDTO {
 export interface ItemDetailDTO {
     id?: number;
     title?: string;
-    description?: string;
+    shortDescription?: string;
     stock?: number;
     itemPriceNoVat?: number;
     itemPriceVat?: number;
@@ -169,13 +190,19 @@ export interface ItemDetailDTO {
     supplierId?: number;
     brandLogo?: string;
     avgRating?: number;
+    idShop?: number;
+    longDescription?: string;
+    specifications?: Array<ItemSpecificationDTO>;
+    websiteUrl?: string;
+    warranty?: number;
 }
 
-export interface DemoDTO {
+export interface ItemSpecificationDTO {
     id?: number;
-    name?: string;
-    dateTime?: Date;
-    date?: Date;
+    keySl?: string;
+    keyEn?: string;
+    keyDe?: string;
+    value?: string;
 }
 
 export interface CategoryDTO {
@@ -184,6 +211,10 @@ export interface CategoryDTO {
     nameDe?: string;
     nameEn?: string;
     parentId?: number;
+}
+
+export interface DeliveryPriceDTO {
+    price?: number;
 }
 
 export interface BrandCodeDTO {

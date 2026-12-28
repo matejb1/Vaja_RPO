@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, DestroyRef } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink, UrlTree, Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -9,9 +9,12 @@ import { AddToCartButton } from '../../shared/add-to-cart-button/add-to-cart-but
 import { getCategoryName } from '../../utils/category-utils';
 import { toPngDataUrl } from '../../utils/image-utils';
 import { LocalizedNumberPipe } from '../../utils/pipes/localized-number-pipe';
+import { ProductRating } from '../../shared/product-rating/product-rating';
+import { ProductReviews } from '../../shared/product-reviews/product-reviews';
+import { ProductSpecifications } from '../../shared/product-specifications/product-specifications';
 
 @Component({
-  imports: [TranslatePipe, RouterLink, LocalizedNumberPipe, AddToCartButton],  
+  imports: [TranslatePipe, RouterLink, LocalizedNumberPipe, AddToCartButton, ProductRating, ProductReviews, ProductSpecifications],  
   selector: 'app-product-details-page',
   styleUrl: './product-details-page.css',
   templateUrl: './product-details-page.html',
@@ -21,6 +24,7 @@ export class ProductDetailsPage {
   private readonly itemResourceService: ItemResourceService = inject(ItemResourceService);
   private readonly languageService: LanguageService = inject(LanguageService);
   private readonly store: StoreService = inject(StoreService);
+  private readonly destroyRef: DestroyRef = inject(DestroyRef);
 
   // back to the product list with the same filters, sorting and page
   readonly backUrl: UrlTree = this.getBackUrl(inject(Router));
@@ -35,16 +39,22 @@ export class ProductDetailsPage {
   // names come from the store, the item has only their ids
   readonly brandName = computed(() => this.store.brands().find(brand => brand.id === this.item()?.brandId)?.name ?? '');
   readonly supplierName = computed(() => this.store.suppliers().find(supplier => supplier.id === this.item()?.supplierId)?.name ?? '');
+  readonly shopName = computed(() => this.store.shops().find(shop => shop.id === this.item()?.idShop)?.name ?? '');
   readonly categoryName = computed(() => {
     const category = this.store.categories().find(c => c.id === this.item()?.categoryId);
     return category ? getCategoryName(category, this.languageService.getCurrentLanguage()) : '';
   });
 
   constructor() {
+    this.loadItem();
+  }
+
+  // called again after a new review, because the average rating changes
+  loadItem(): void {
     const id = Number(this.route.snapshot.paramMap.get('itemId'));
 
     this.itemResourceService.getItem({ id })
-      .pipe(takeUntilDestroyed())
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: item => {
           this.item.set(item);

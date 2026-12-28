@@ -64,13 +64,13 @@ export interface GetItemsParams {
     titleSpecified?: boolean;
     titleIn?: Array<string>;
     titleNotIn?: Array<string>;
-    descriptionContains?: string;
-    descriptionDoesNotContain?: string;
-    descriptionEquals?: string;
-    descriptionNotEquals?: string;
-    descriptionSpecified?: boolean;
-    descriptionIn?: Array<string>;
-    descriptionNotIn?: Array<string>;
+    shortDescriptionContains?: string;
+    shortDescriptionDoesNotContain?: string;
+    shortDescriptionEquals?: string;
+    shortDescriptionNotEquals?: string;
+    shortDescriptionSpecified?: boolean;
+    shortDescriptionIn?: Array<string>;
+    shortDescriptionNotIn?: Array<string>;
     stockGreaterThan?: number;
     stockLessThan?: number;
     stockGreaterThanOrEqual?: number;
@@ -134,6 +134,15 @@ export interface GetItemsParams {
     supplierIdSpecified?: boolean;
     supplierIdIn?: Array<number>;
     supplierIdNotIn?: Array<number>;
+    shopIdGreaterThan?: number;
+    shopIdLessThan?: number;
+    shopIdGreaterThanOrEqual?: number;
+    shopIdLessThanOrEqual?: number;
+    shopIdEquals?: number;
+    shopIdNotEquals?: number;
+    shopIdSpecified?: boolean;
+    shopIdIn?: Array<number>;
+    shopIdNotIn?: Array<number>;
     createdDateGreaterThan?: Date;
     createdDateLessThan?: Date;
     createdDateGreaterThanOrEqual?: Date;
@@ -150,13 +159,5 @@ export interface GetItemsParams {
 }
 
 export interface GetItemParams {
-    id: number;
-}
-
-export interface GetDemoFromDBDTOParams {
-    id: number;
-}
-
-export interface GetDemoFromExtDBDTOParams {
     id: number;
 }

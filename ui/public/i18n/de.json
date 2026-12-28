@@ -12,6 +12,9 @@
     },
     "navigation": {
         "logout": "Abmelden",
+        "logoutQuestion": "Möchten Sie sich wirklich abmelden?",
+        "logoutCart": "Ihr Warenkorb wird geleert.",
+        "logoutCancel": "Abbrechen",
         "home": "Startseite",
         "products": "Alle Produkte",
         "profile": "Profil",
@@ -33,6 +36,16 @@
         "notifications": "Benachrichtigungen",
         "terms": "Nutzungsbedingungen"
     },
+  "termsPage": {
+    "updated": "Zuletzt aktualisiert: 20. Dezember 2026",
+    "s1": { "title": "1. Allgemeines", "text": "Der Online-Shop Taček wird von Luka, Romana und Matej betrieben. Mit dem Einkauf in unserem Shop akzeptieren Sie diese Bedingungen. Der Shop wurde im Rahmen eines Schulprojekts erstellt, daher sind die Bestellungen nicht echt." },
+    "s2": { "title": "2. Bestellung und Preise", "text": "Sie können als registrierter Nutzer oder als Gast bestellen, indem Sie eine Lieferadresse eingeben. Alle Preise sind in Euro angegeben und enthalten die Mehrwertsteuer (22 %). Eine Bestellung gilt als angenommen, sobald Sie eine Bestätigung erhalten." },
+    "s3": { "title": "3. Zahlung", "text": "Sie können mit Karte (Visa, Mastercard) oder per Nachnahme bezahlen. Bei Kartenzahlung bearbeiten wir die Bestellung nach erfolgreicher Zahlung." },
+    "s4": { "title": "4. Lieferung", "text": "Wir liefern die Bestellungen an die von Ihnen angegebene Adresse. Die Lieferkosten werden vor Abschluss des Kaufs im Warenkorb berechnet." },
+    "s5": { "title": "5. Rückgabe und Widerruf", "text": "Sie können innerhalb von 14 Tagen nach Erhalt des Produkts ohne Angabe von Gründen vom Vertrag zurücktreten. Senden Sie das Produkt unbenutzt und in der Originalverpackung zurück. Den Kaufpreis erstatten wir auf demselben Weg, auf dem Sie bezahlt haben." },
+    "s6": { "title": "6. Garantie", "text": "Für die Produkte gilt die beim Produkt angegebene Herstellergarantie. Bei einem Mangel kontaktieren Sie uns, und wir finden gemeinsam eine Lösung." },
+    "s7": { "title": "7. Datenschutz und Kontakt", "text": "Wir verwenden Ihre Daten nur zur Bearbeitung von Bestellungen und geben sie nicht an Dritte weiter. Senden Sie Ihre Fragen über das Kontaktformular oder an info@tacek.si." }
+},  
     "error": {
         "1": "Der Benutzername ist erforderlich.",
         "2": "Der Benutzername darf nicht leer sein.",
@@ -76,7 +89,61 @@
         "vat": "MwSt.",
         "description": "Beschreibung",
         "notFound": "Dieses Produkt kann nicht angezeigt werden.",
-        "supplier": "Lieferant"
+        "supplier": "Lieferant",
+        "website": "Offizielle Produktseite",
+        "shop": "Shop",
+        "rating": "Bewertung",
+        "noRating": "Keine Bewertungen",
+        "reviewCount": "Bewertungen",
+        "addReview": "Eigene Bewertung schreiben",
+        "comment": "Kommentar",
+        "save": "Speichern",
+        "specifications": "Spezifikationen",
+        "warranty": "Garantie (in Jahren)"
+    },
+    "cart": {
+        "title": "Warenkorb",
+        "open": "Warenkorb öffnen",
+        "close": "Warenkorb schließen",
+        "review": "Warenkorb ansehen",
+        "itemCount": "Anzahl der Artikel im Warenkorb: {{ count }}",
+        "totalVat": "Gesamt inkl. MwSt.",
+        "totalNoVat": "Gesamt exkl. MwSt.",
+        "increase": "Menge erhöhen",
+        "decrease": "Menge verringern",
+        "remove": "Aus dem Warenkorb entfernen",
+        "empty": "Ihr Warenkorb ist leer.",
+        "order": "Bestellung aufgeben",
+        "back": "Zurück zum Einkauf"
+    },
+    "checkout": {
+        "title": "Bestellung",
+        "stepAddress": "Angaben",
+        "stepPayment": "Zahlung",
+        "stepReview": "Übersicht",
+        "addressTitle": "Lieferangaben",
+        "paymentTitle": "Zahlungsart",
+        "itemsTitle": "Produkte",
+        "firstName": "Vorname",
+        "lastName": "Nachname",
+        "email": "E-Mail",
+        "streetName": "Straße",
+        "streetNumber": "Hausnummer",
+        "postalCode": "Postleitzahl",
+        "city": "Ort",
+        "required": "Dieses Feld ist erforderlich.",
+        "invalidEmail": "Geben Sie eine gültige E-Mail-Adresse ein.",
+        "card": "Karte",
+        "cashOnDelivery": "Per Nachnahme",
+        "delivery": "Lieferung",
+        "total": "Zu zahlen",
+        "back": "Zurück",
+        "next": "Weiter",
+        "submit": "Bestellung abschicken",
+        "confirmQuestion": "Möchten Sie die Bestellung über {{ total }} € wirklich abschicken?",
+        "cancel": "Abbrechen",
+        "thanks": "Vielen Dank für Ihre Bestellung!",
+        "thanksText": "Ihre Bestellung wurde erfolgreich abgeschickt."
     },
     "products": {
         "priceWithVat": "Preis inkl. MwSt.",
@@ -92,9 +159,13 @@
         "noItems": "Keine Produkte vorhanden.",
         "brands": "Marken",
         "categories": "Kategorien",
-        "clearFilters": "Filter zurücksetzen"    
+        "clearFilters": "Filter zurücksetzen",
+        "availability": "Verfügbarkeit",
+        "suppliers": "Lieferanten",
+        "search": "Suche",
+        "filters": "Filter"
     },
-        "contactPage": {
+    "contactPage": {
         "subject": "Betreff",
         "email": "E-Mail",
         "message": "Nachricht",
@@ -106,5 +177,14 @@
             "emailInvalid": "Geben Sie eine gültige E-Mail-Adresse ein.",
             "messageRequired": "Nachricht ist erforderlich."
         }
+    },
+    "shops": {
+        "subtitle": "Besuche uns in einer unserer Filialen, wir beraten dich gerne.",
+        "hours": "Öffnungszeiten",
+        "phone": "Telefon",
+        "manager": "Filialleitung",
+        "showOnMap": "Auf der Karte zeigen",
+        "newTab": "öffnet sich in einem neuen Tab",
+        "map": "Filialstandorte Karte"
     }
 }

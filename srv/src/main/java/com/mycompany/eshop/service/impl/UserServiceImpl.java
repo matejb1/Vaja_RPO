@@ -2,7 +2,7 @@ package com.mycompany.eshop.service.impl;
 
 import com.mycompany.eshop.domain.Address;
 import com.mycompany.eshop.domain.User;
-import com.mycompany.eshop.dto.UserDTO;
+import com.mycompany.eshop.dto.UserDetailsDTO;
 import com.mycompany.eshop.exception.BusinessErrorCode;
 import com.mycompany.eshop.exception.RuleViolationException;
 import com.mycompany.eshop.repository.AddressRepository;
@@ -33,7 +33,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public UserDTO syncCurrentUser() {
+    public UserDetailsDTO syncCurrentUser() {
         Optional<String> usernameOpt = SecurityUtils.getCurrentUserLogin();
         if(usernameOpt.isEmpty()) {
             throw new RuleViolationException(BusinessErrorCode.USERNAME_REQUIRED);
@@ -43,21 +43,24 @@ public class UserServiceImpl implements UserService {
             throw new RuleViolationException(BusinessErrorCode.USERNAME_CANNOT_BE_EMPTY);
         }
         Optional<User> userOpt = userRepository.findByUsername(username);
-        User user = null;
+        User user;
+        Address address;
         if (userOpt.isEmpty()) {
             user = new User();
-            Address address = new Address();
+            address = new Address();
             mapUserPropertiesFromToken(user, address);
         } else {
             user = userOpt.get();
-            Address address = addressRepository.findByUserId(user.getId());
-
-            if (isUserPropertiesChanged(user, address)) {
+            address = addressRepository.findByUserId(user.getId());
+            if (address == null) {
+                address = new Address();
+                mapUserPropertiesFromToken(user, address);
+            } else if (isUserPropertiesChanged(user, address)) {
                 mapUserPropertiesFromToken(user, address);
             }
         }
 
-        return userMapper.toDto(user);
+        return userMapper.toDetailsDto(user, address);
     }
 
     @Override
@@ -75,16 +78,16 @@ public class UserServiceImpl implements UserService {
     private void mapUserPropertiesFromToken(User user, Address address) {
         Map<String, Object> claims = SecurityUtils.getCurrentUserClaims();
 
-        String username = claims.get("preferred_username").toString();
-        String firstName = claims.get("given_name").toString();
-        String lastName = claims.get("family_name").toString();
-        String email = claims.get("email").toString();
-        String mobilePhone = claims.get("mobilePhone").toString();
+        String username = getClaim(claims, "preferred_username");
+        String firstName = getClaim(claims, "given_name");
+        String lastName = getClaim(claims, "family_name");
+        String email = getClaim(claims, "email");
+        String mobilePhone = getClaim(claims, "mobilePhone");
 
-        String streetName = claims.get("email").toString();
-        String streetNumber = claims.get("streetNumber").toString();
-        String city = claims.get("city").toString();
-        String postalCode = claims.get("postalCode").toString();
+        String streetName = getClaim(claims, "streetName");
+        String streetNumber = getClaim(claims, "streetNumber");
+        String city = getClaim(claims, "city");
+        String postalCode = getClaim(claims, "postalCode");
 
         user.setUsername(username);
         user.setFirstName(firstName);
@@ -98,22 +101,22 @@ public class UserServiceImpl implements UserService {
         address.setStreetName(streetName);
         address.setStreetNumber(streetNumber);
 
-        user = userRepository.save(user);
-        address = addressRepository.save(address);
+        userRepository.save(user);
+        addressRepository.save(address);
     }
 
     private static boolean isUserPropertiesChanged(User user, Address address) {
         Map<String, Object> claims = SecurityUtils.getCurrentUserClaims();
 
-        String firstName = claims.get("given_name").toString();
-        String lastName = claims.get("family_name").toString();
-        String email = claims.get("email").toString();
-        String mobilePhone = claims.get("mobilePhone").toString();
+        String firstName = getClaim(claims, "given_name");
+        String lastName = getClaim(claims, "family_name");
+        String email = getClaim(claims, "email");
+        String mobilePhone = getClaim(claims, "mobilePhone");
 
-        String streetName = claims.get("email").toString();
-        String streetNumber = claims.get("streetNumber").toString();
-        String city = claims.get("city").toString();
-        String postalCode = claims.get("postalCode").toString();
+        String streetName = getClaim(claims, "streetName");
+        String streetNumber = getClaim(claims, "streetNumber");
+        String city = getClaim(claims, "city");
+        String postalCode = getClaim(claims, "postalCode");
 
         if (!firstName.isBlank() && !firstName.equals(user.getFirstName())) {
             return true;
@@ -140,5 +143,10 @@ public class UserServiceImpl implements UserService {
             return true;
         }
         return false;
+    }
+
+    private static String getClaim(Map<String, Object> claims, String key) {
+        Object value = claims.get(key);
+        return value == null ? "" : value.toString();
     }
 }

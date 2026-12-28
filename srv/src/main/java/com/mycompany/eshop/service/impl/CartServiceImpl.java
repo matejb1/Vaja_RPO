@@ -1,5 +1,6 @@
 package com.mycompany.eshop.service.impl;
 
+import com.mycompany.eshop.config.Constants;
 import com.mycompany.eshop.domain.Cart;
 import com.mycompany.eshop.domain.CartItem;
 import com.mycompany.eshop.domain.Item;
@@ -28,6 +29,7 @@ import java.util.List;
 import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -37,9 +39,9 @@ public class CartServiceImpl implements CartService {
 
     private static final Logger LOG = LoggerFactory.getLogger(CartServiceImpl.class);
     private static final long EXPIRATION_DURATION_SECONDS = 1800L;
-    private static final String ORDER_STATUS_PENDING_CODE = "PENDING";
 
     private final OrderStatus ORDER_STATUS_PENDING;
+    private final BigDecimal DELIVERY_PRICE;
 
     private final ItemRepository itemRepository;
     private final CartRepository cartRepository;
@@ -52,7 +54,9 @@ public class CartServiceImpl implements CartService {
 
     CartServiceImpl(ItemRepository itemRepository, CartRepository cartRepository, UserRepository userRepository,
                     CartItemRepository cartItemRepository, OrderRepository orderRepository, CartItemMapper cartItemMapper,
-                    OrderItemRepository orderItemRepository, OrderStatusRepository orderStatusRepository) {
+                    OrderItemRepository orderItemRepository, OrderStatusRepository orderStatusRepository,
+                    @Value("${eshop.delivery-price}") BigDecimal deliveryPrice) {
+        this.DELIVERY_PRICE = deliveryPrice;
         this.orderItemRepository = orderItemRepository;
         this.orderStatusRepository = orderStatusRepository;
         this.itemRepository = itemRepository;
@@ -61,7 +65,7 @@ public class CartServiceImpl implements CartService {
         this.cartItemRepository = cartItemRepository;
         this.orderRepository = orderRepository;
         this.cartItemMapper = cartItemMapper;
-        this.ORDER_STATUS_PENDING = this.orderStatusRepository.findByCode(ORDER_STATUS_PENDING_CODE).orElseThrow(() -> new RuleViolationException(BusinessErrorCode.ORDER_STATUS_PENDING));
+        this.ORDER_STATUS_PENDING = this.orderStatusRepository.findByCode(Constants.ORDER_STATUS_PENDING).orElseThrow(() -> new RuleViolationException(BusinessErrorCode.ORDER_STATUS_NOT_EXISTS, Constants.ORDER_STATUS_PENDING));
     }
 
     @Override
@@ -134,16 +138,14 @@ public class CartServiceImpl implements CartService {
         Cart cart = cartRepository.findBySessionKey(SessionKeyUtils.requireCurrentSessionKey()).orElseThrow(() -> new RuleViolationException(BusinessErrorCode.CART_NOT_EXISTS));
         CartItem cartItem = cartItemRepository.findByCart_IdAndItem_Id(cart.getId(), idItem).orElseThrow(() -> new RuleViolationException(BusinessErrorCode.CART_ITEM_NOT_EXISTS, Long.toString(idItem)));
 
-        if (cartItemRepository.countByCart_Id(cart.getId()) <= 1) {
+        cartItemRepository.delete(cartItem);
+        if (cartItemRepository.countByCart_Id(cart.getId()) == 0) {
             // zadnji item v košarici -> pobrišemo celo košarico (isto kot cancelOrder)
-            cartItemRepository.deleteAllByCartId(cart.getId());
             cartRepository.delete(cart);
             return;
         }
         cart.setExpiresAt(Instant.now().plusSeconds(EXPIRATION_DURATION_SECONDS));
         cartRepository.save(cart);
-
-        cartItemRepository.delete(cartItem);
     }
 
     @Override
@@ -182,9 +184,18 @@ public class CartServiceImpl implements CartService {
         order.setCard(confirmOrderDTO.isCard());
         order.setUser(cart.getUser());
         order.setStatus(ORDER_STATUS_PENDING);
+        // DDV samo od izdelkov, zato ga izračunamo pred prištevanjem dostave
+        order.setVat(totalPriceVat.subtract(totalPriceNoVat));
+        order.setDelivery(confirmOrderDTO.isDelivery());
+        if (confirmOrderDTO.isDelivery()) {
+            order.setDeliveryPrice(DELIVERY_PRICE);
+            totalPriceVat = totalPriceVat.add(DELIVERY_PRICE);
+            totalPriceNoVat = totalPriceNoVat.add(DELIVERY_PRICE);
+        } else {
+            order.setDeliveryPrice(BigDecimal.ZERO);
+        }
         order.setTotalPriceVat(totalPriceVat);
         order.setTotalPriceNoVat(totalPriceNoVat);
-        order.setVat(totalPriceVat.subtract(totalPriceNoVat));
         order = orderRepository.save(order);
 
         for (CartItem cartItem : cartItems) {
@@ -264,4 +275,8 @@ public class CartServiceImpl implements CartService {
         return cartItemRepository.save(cartItem);
     }
 
+    @Override
+    public BigDecimal getDeliveryPrice() {
+        return DELIVERY_PRICE;
+    }
 }

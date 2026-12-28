@@ -1,6 +1,7 @@
 package com.mycompany.eshop.service.impl;
 
-import com.mycompany.eshop.dto.ShopDTO;
+import com.mycompany.eshop.dto.ShopCodeDTO;
+import com.mycompany.eshop.dto.ShopDetailsDTO;
 import com.mycompany.eshop.repository.ShopRepository;
 import com.mycompany.eshop.service.ShopService;
 import com.mycompany.eshop.service.mapper.ShopMapper;
@@ -23,7 +24,12 @@ public class ShopServiceImpl implements ShopService {
     }
 
     @Override
-    public List<ShopDTO> getAllShops() {
-        return this.shopRepository.findAll().stream().map(shopMapper::toDto).collect(Collectors.toList());
+    public List<ShopDetailsDTO> getAllShops() {
+        return this.shopRepository.findAll().stream().map(shopMapper::toDetailsDto).collect(Collectors.toList());
+    }
+
+    @Override
+    public List<ShopCodeDTO> getShopCodes() {
+        return this.shopRepository.findAllShopCodes();
     }
 }

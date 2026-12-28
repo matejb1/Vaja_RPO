@@ -6,4 +6,6 @@ import org.springframework.data.domain.Pageable;
 
 public interface OrderService {
     Page<OrderDetailDTO> getMyOrders(Pageable pageable);
+
+    void markPendingOrdersAvailable();
 }

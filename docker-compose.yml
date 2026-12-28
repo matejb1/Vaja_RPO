@@ -9,6 +9,7 @@ services:
     volumes:
       - sql_data:/var/opt/mssql
       - ./srv/scripts/keycloak/keycloak.bak:/backup/keycloak.bak:ro
+      - ./srv/scripts/sql/images:/images:ro
 
   db-init:
     image: mcr.microsoft.com/mssql/server:2025-CU11-ubuntu-24.04
@@ -57,6 +58,7 @@ services:
       TZ: Europe/Ljubljana
       SPRING_DATASOURCE_URL: ${DB_URL}
       SPRING_SECURITY_OAUTH2_CLIENT_PROVIDER_OIDC_ISSUER_URI: http://${HOST_IP}:8080/realms/eshop
+      DELIVERY_PRICE: "3.00" # cena dostave v EUR, prišteje se naročilu z dostavo
     depends_on:
       keycloak:
         condition: service_healthy

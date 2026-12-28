@@ -12,7 +12,7 @@ import { inject, Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { BASE_PATH_DEFAULT, CLIENT_CONTEXT_TOKEN_DEFAULT } from "../tokens";
 import { HttpParamsBuilder } from "../utils/http-params-builder";
-import { RequestOptions, UserDTO } from "../models";
+import { RequestOptions, UserDetailsDTO } from "../models";
 
 @Injectable({ providedIn: "root" })
 export class UserResourceService {
@@ -25,9 +25,9 @@ export class UserResourceService {
         return context.set(this.clientContextToken, 'default');
     }
 
-    syncUser(observe?: 'body', options?: RequestOptions<'json'>): Observable<UserDTO>;
-    syncUser(observe?: 'response', options?: RequestOptions<'json'>): Observable<HttpResponse<UserDTO>>;
-    syncUser(observe?: 'events', options?: RequestOptions<'json'>): Observable<HttpEvent<UserDTO>>;
+    syncUser(observe?: 'body', options?: RequestOptions<'json'>): Observable<UserDetailsDTO>;
+    syncUser(observe?: 'response', options?: RequestOptions<'json'>): Observable<HttpResponse<UserDetailsDTO>>;
+    syncUser(observe?: 'events', options?: RequestOptions<'json'>): Observable<HttpEvent<UserDetailsDTO>>;
     syncUser(observe?: 'body' | 'events' | 'response', options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>): Observable<any> {
         const url = `${this.basePath}/api/user/sync-user`;
 

@@ -12,6 +12,7 @@ public class ConfirmOrderDTO {
     private String postalCode;
     private String city;
     private boolean card;
+    private boolean delivery;
 
     public String getFirstName() {
         return firstName;
@@ -75,5 +76,13 @@ public class ConfirmOrderDTO {
 
     public void setCard(boolean card) {
         this.card = card;
+    }
+
+    public boolean isDelivery() {
+        return delivery;
+    }
+
+    public void setDelivery(boolean delivery) {
+        this.delivery = delivery;
     }
 }

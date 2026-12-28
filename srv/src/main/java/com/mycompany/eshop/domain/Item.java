@@ -21,8 +21,17 @@ public class Item extends AbstractAuditingEntity<Long> implements Serializable {
     @Column(name = "TITLE", length = 150)
     private String title;
 
-    @Column(name = "DESCRIPTION")
-    private String description;
+    @Column(name = "SHORT_DESCRIPTION", length = 500)
+    private String shortDescription;
+
+    @Column(name = "LONG_DESCRIPTION")
+    private String longDescription;
+
+    @Column(name = "WEBSITE_URL", length = 500)
+    private String websiteUrl;
+
+    @Column(name = "WARRANTY")
+    private int warranty;
 
     @Column(name = "STOCK")
     private int stock;
@@ -62,6 +71,9 @@ public class Item extends AbstractAuditingEntity<Long> implements Serializable {
     @OneToMany(mappedBy = "item")
     private Set<Review> reviews = new HashSet<>();
 
+    @OneToMany(mappedBy = "item")
+    private Set<ItemSpecification> specifications = new HashSet<>();
+
     @Override
     public Long getId() {
         return id;
@@ -79,12 +91,36 @@ public class Item extends AbstractAuditingEntity<Long> implements Serializable {
         this.title = title;
     }
 
-    public String getDescription() {
-        return description;
+    public String getShortDescription() {
+        return shortDescription;
     }
 
-    public void setDescription(String description) {
-        this.description = description;
+    public void setShortDescription(String shortDescription) {
+        this.shortDescription = shortDescription;
+    }
+
+    public String getLongDescription() {
+        return longDescription;
+    }
+
+    public void setLongDescription(String longDescription) {
+        this.longDescription = longDescription;
+    }
+
+    public String getWebsiteUrl() {
+        return websiteUrl;
+    }
+
+    public void setWebsiteUrl(String websiteUrl) {
+        this.websiteUrl = websiteUrl;
+    }
+
+    public int getWarranty() {
+        return warranty;
+    }
+
+    public void setWarranty(int warranty) {
+        this.warranty = warranty;
     }
 
     public int getStock() {
@@ -169,5 +205,13 @@ public class Item extends AbstractAuditingEntity<Long> implements Serializable {
 
     public void setReviews(Set<Review> reviews) {
         this.reviews = reviews;
+    }
+
+    public Set<ItemSpecification> getSpecifications() {
+        return specifications;
+    }
+
+    public void setSpecifications(Set<ItemSpecification> specifications) {
+        this.specifications = specifications;
     }
 }
