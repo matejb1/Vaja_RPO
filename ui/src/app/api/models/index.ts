@@ -47,13 +47,18 @@ export interface ConfirmOrderDTO {
     delivery?: boolean;
 }
 
-export interface UserDTO {
+export interface UserDetailsDTO {
     id?: number;
     username?: string;
     firstName?: string;
     lastName?: string;
     email?: string;
     phone?: string;
+    addressId?: number;
+    streetName?: string;
+    streetNumber?: string;
+    postalCode?: string;
+    city?: string;
 }
 
 export interface SupplierDTO {
@@ -64,7 +69,7 @@ export interface SupplierDTO {
     websiteUrl?: string;
 }
 
-export interface ShopDTO {
+export interface ShopDetailsDTO {
     id?: number;
     name?: string;
     phone?: string;
@@ -77,6 +82,10 @@ export interface ShopDTO {
     longitude?: number;
     image?: string;
     addressId?: number;
+    streetName?: string;
+    streetNumber?: string;
+    postalCode?: string;
+    city?: string;
 }
 
 export interface ShopCodeDTO {

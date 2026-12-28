@@ -1,7 +1,6 @@
 package com.mycompany.eshop.web.rest;
 
-import com.mycompany.eshop.dto.OrderStatusDTO;
-import com.mycompany.eshop.dto.UserDTO;
+import com.mycompany.eshop.dto.UserDetailsDTO;
 import com.mycompany.eshop.service.UserService;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -24,9 +23,9 @@ public class UserResource {
 
     @GetMapping(path = "/sync-user", produces = MediaType.APPLICATION_JSON_VALUE)
     @ApiResponse(responseCode = "200", description = "Sync keycloak user to our db", content = {
-        @Content( schema= @Schema(implementation = UserDTO.class, description = "User DTO"), mediaType =  MediaType.APPLICATION_JSON_VALUE )
+        @Content( schema= @Schema(implementation = UserDetailsDTO.class, description = "User details with address"), mediaType =  MediaType.APPLICATION_JSON_VALUE )
     })
-    public ResponseEntity<UserDTO> syncUser() {
+    public ResponseEntity<UserDetailsDTO> syncUser() {
         return ResponseEntity.ok(this.userService.syncCurrentUser());
     }
 
