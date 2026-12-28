@@ -1,10 +1,10 @@
 package com.mycompany.eshop.service;
 
 import com.mycompany.eshop.domain.User;
-import com.mycompany.eshop.dto.UserDTO;
+import com.mycompany.eshop.dto.UserDetailsDTO;
 
 public interface UserService {
-    UserDTO syncCurrentUser();
+    UserDetailsDTO syncCurrentUser();
 
     User getCurrentUser();
 }

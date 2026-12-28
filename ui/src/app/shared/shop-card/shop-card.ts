@@ -1,6 +1,6 @@
 import { Component, computed, inject, input, output } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ShopDTO } from '../../api';
+import { ShopDetailsDTO } from '../../api';
 import { LanguageService } from '../../core/services/language.service';
 import { toPngDataUrl } from '../../utils/image-utils';
 import { workingHoursIn } from '../../utils/shop-utils';
@@ -15,7 +15,7 @@ import { workingHoursIn } from '../../utils/shop-utils';
 export class ShopCard {
   private readonly languageService = inject(LanguageService);
 
-  readonly shop = input.required<ShopDTO>();
+  readonly shop = input.required<ShopDetailsDTO>();
   readonly imageSrc = computed(() => toPngDataUrl(this.shop().image));
 
   // working hours in the currently selected language

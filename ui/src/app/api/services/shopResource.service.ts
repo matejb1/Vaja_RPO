@@ -12,7 +12,7 @@ import { inject, Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { BASE_PATH_DEFAULT, CLIENT_CONTEXT_TOKEN_DEFAULT } from "../tokens";
 import { HttpParamsBuilder } from "../utils/http-params-builder";
-import { RequestOptions, ShopDTO, ShopCodeDTO } from "../models";
+import { RequestOptions, ShopDetailsDTO, ShopCodeDTO } from "../models";
 
 @Injectable({ providedIn: "root" })
 export class ShopResourceService {
@@ -25,9 +25,9 @@ export class ShopResourceService {
         return context.set(this.clientContextToken, 'default');
     }
 
-    getAllShops(observe?: 'body', options?: RequestOptions<'json'>): Observable<Array<ShopDTO>>;
-    getAllShops(observe?: 'response', options?: RequestOptions<'json'>): Observable<HttpResponse<Array<ShopDTO>>>;
-    getAllShops(observe?: 'events', options?: RequestOptions<'json'>): Observable<HttpEvent<Array<ShopDTO>>>;
+    getAllShops(observe?: 'body', options?: RequestOptions<'json'>): Observable<Array<ShopDetailsDTO>>;
+    getAllShops(observe?: 'response', options?: RequestOptions<'json'>): Observable<HttpResponse<Array<ShopDetailsDTO>>>;
+    getAllShops(observe?: 'events', options?: RequestOptions<'json'>): Observable<HttpEvent<Array<ShopDetailsDTO>>>;
     getAllShops(observe?: 'body' | 'events' | 'response', options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>): Observable<any> {
         const url = `${this.basePath}/api/shops`;
 
