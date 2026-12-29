@@ -1,6 +1,12 @@
 <article class="group flex h-full flex-col overflow-hidden rounded-2xl border border-card-border bg-card shadow-sm transition hover:shadow-lg motion-safe:hover:-translate-y-1">
   <!-- image -->
-  <div class="aspect-video overflow-hidden bg-white">
+  <div class="relative aspect-video overflow-hidden bg-white">
+    <a [routerLink]="['/shops', shop().id, 'notifications']"
+      [attr.title]="'shops.notifications' | translate"
+      [attr.aria-label]="'shops.notifications' | translate"
+      class="absolute right-3 top-3 z-10 flex size-10 items-center justify-center rounded-full border border-action-border bg-action text-on-action shadow transition hover:bg-action-hover focus-visible:outline-2 focus-visible:outline-fg">
+      <i class="ti ti-bell text-xl" aria-hidden="true"></i>
+    </a>
     @if (imageSrc()) {
       <img [src]="imageSrc()" [alt]="shop().name" loading="lazy"
            class="h-full w-full object-cover transition duration-300 motion-safe:group-hover:scale-105">

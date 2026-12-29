@@ -1,4 +1,5 @@
 import { Component, computed, inject, input, output } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ShopDetailsDTO } from '../../api';
 import { LanguageService } from '../../core/services/language.service';
@@ -8,7 +9,7 @@ import { workingHoursIn } from '../../utils/shop-utils';
 // Card with a shop's photo, working hours, contacts and a button that shows it on the map
 @Component({
   selector: 'app-shop-card',
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, RouterLink],
   templateUrl: './shop-card.html',
   styleUrl: './shop-card.css',
 })

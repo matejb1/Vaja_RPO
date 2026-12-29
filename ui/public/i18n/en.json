@@ -186,6 +186,7 @@
         "manager": "Store manager",
         "showOnMap": "Show on map",
         "newTab": "opens in a new tab",
-        "map": "Store locations map"
+        "map": "Store locations map",
+        "notifications": "Shop notifications"
     }
 }

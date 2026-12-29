@@ -186,6 +186,7 @@
         "manager": "Vodja poslovalnice",
         "showOnMap": "Pokaži na zemljevidu",
         "newTab": "odpre se v novem zavihku",
-        "map": "Zemljevid lokacij trgovin"
+        "map": "Zemljevid lokacij trgovin",
+        "notifications": "Obvestila poslovalnice"
     }
 }

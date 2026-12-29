@@ -88,13 +88,13 @@ export interface ShopDetailsDTO {
     city?: string;
 }
 
-export interface ShopCodeDTO {
+export interface NotificationDTO {
     id?: number;
-    name?: string;
-    streetName?: string;
-    streetNumber?: string;
-    postalCode?: string;
-    city?: string;
+    expirationDate?: Date;
+    title?: string;
+    description?: string;
+    shopId?: number;
+    createdDate?: Date;
 }
 
 export interface PageMetadata {
@@ -102,6 +102,20 @@ export interface PageMetadata {
     number: number;
     totalElements: number;
     totalPages: number;
+}
+
+export interface PagedModelNotificationDTO {
+    content: Array<NotificationDTO>;
+    page: PageMetadata;
+}
+
+export interface ShopCodeDTO {
+    id?: number;
+    name?: string;
+    streetName?: string;
+    streetNumber?: string;
+    postalCode?: string;
+    city?: string;
 }
 
 export interface PagedModelItemReviewDTO {

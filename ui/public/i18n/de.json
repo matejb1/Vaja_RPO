@@ -186,6 +186,7 @@
         "manager": "Filialleitung",
         "showOnMap": "Auf der Karte zeigen",
         "newTab": "öffnet sich in einem neuen Tab",
-        "map": "Filialstandorte Karte"
+        "map": "Filialstandorte Karte",
+        "notifications": "Benachrichtigungen der Filiale"
     }
 }

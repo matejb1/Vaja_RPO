@@ -41,6 +41,13 @@ export interface AddReviewParams {
     createReviewDTO: CreateReviewDTO;
 }
 
+export interface GetNotificationsForShopParams {
+    shopId: number;
+    page?: number;
+    size?: number;
+    sort?: Array<string>;
+}
+
 export interface GetMyOrdersParams {
     page?: number;
     size?: number;

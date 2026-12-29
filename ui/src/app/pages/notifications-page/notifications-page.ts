@@ -1,6 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { NotificationDTO, ShopResourceService } from '../../api';
 
 @Component({
   imports: [TranslatePipe],
@@ -9,6 +10,15 @@ import { TranslatePipe } from '@ngx-translate/core';
   templateUrl: './notifications-page.html',
 })
 export class NotificationsPage {
-  private route: ActivatedRoute = inject(ActivatedRoute);
-  readonly shopId: string | null = this.route.snapshot.paramMap.get('shopId');
+  private readonly route = inject(ActivatedRoute);
+  private readonly shopResourceService = inject(ShopResourceService);
+
+  readonly shopId = Number(this.route.snapshot.paramMap.get('shopId'));
+  readonly notifications = signal<NotificationDTO[]>([]);
+
+  constructor() {
+    this.shopResourceService
+      .getNotificationsForShop({ shopId: this.shopId })
+      .subscribe(page => this.notifications.set(page.content ?? []));
+  }
 }
