@@ -5,6 +5,8 @@ public enum BusinessErrorCode {
     USERNAME_CANNOT_BE_EMPTY(2, "Username cannot be empty."),
     USER_NOT_EXISTS(3, "User with username {0} doesn't exists."),
 
+    SHOP_NOT_EXISTS(4, "Shop with id {0} doesn't exist."),
+
     ITEM_NOT_EXISTS(5, "Item with id {0} doesn't exists."),
     ITEM_OUT_OF_STOCK(6, "{0} is out of stock."),
     CART_NOT_EXISTS(7, "Cart doesn't exist."),

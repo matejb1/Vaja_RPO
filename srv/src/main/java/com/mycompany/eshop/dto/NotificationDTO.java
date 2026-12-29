@@ -1,6 +1,7 @@
 package com.mycompany.eshop.dto;
 
 import java.time.LocalDate;
+import java.time.Instant;
 
 public class NotificationDTO {
     private Long id;
@@ -8,6 +9,7 @@ public class NotificationDTO {
     private String title;
     private String description;
     private Long shopId;
+    private Instant createdDate;
 
     public Long getId() {
         return id;
@@ -47,5 +49,13 @@ public class NotificationDTO {
 
     public void setShopId(Long shopId) {
         this.shopId = shopId;
+    }
+
+    public Instant getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Instant createdDate) {
+        this.createdDate = createdDate;
     }
 }
