@@ -12,7 +12,7 @@ import { inject, Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { BASE_PATH_DEFAULT, CLIENT_CONTEXT_TOKEN_DEFAULT } from "../tokens";
 import { HttpParamsBuilder } from "../utils/http-params-builder";
-import { RequestOptions, ShopDetailsDTO, ShopCodeDTO } from "../models";
+import { RequestOptions, ShopDetailsDTO, GetNotificationsForShopParams, PagedModelNotificationDTO, ShopCodeDTO } from "../models";
 
 @Injectable({ providedIn: "root" })
 export class ShopResourceService {
@@ -45,6 +45,45 @@ export class ShopResourceService {
         return this.httpClient.request('get', url, {
             observe,
             headers,
+            reportProgress: options?.reportProgress,
+            withCredentials: options?.withCredentials,
+            context: this.createContextWithClientId(options?.context)
+        });
+    }
+
+    getNotificationsForShop(request: GetNotificationsForShopParams, observe?: 'body', options?: RequestOptions<'json'>): Observable<PagedModelNotificationDTO>;
+    getNotificationsForShop(request: GetNotificationsForShopParams, observe?: 'response', options?: RequestOptions<'json'>): Observable<HttpResponse<PagedModelNotificationDTO>>;
+    getNotificationsForShop(request: GetNotificationsForShopParams, observe?: 'events', options?: RequestOptions<'json'>): Observable<HttpEvent<PagedModelNotificationDTO>>;
+    getNotificationsForShop(request: GetNotificationsForShopParams, observe?: 'body' | 'events' | 'response', options?: RequestOptions<'arraybuffer' | 'blob' | 'json' | 'text'>): Observable<any> {
+        const { shopId, page, size, sort } = request;
+        const url = `${this.basePath}/api/shops/${shopId}/notifications`;
+
+        let params = new HttpParams();
+        if (page != null) {
+            params = HttpParamsBuilder.addToHttpParams(params, page, 'page');
+        }
+        if (size != null) {
+            params = HttpParamsBuilder.addToHttpParams(params, size, 'size');
+        }
+        if (sort != null) {
+            params = HttpParamsBuilder.addToHttpParams(params, sort, 'sort');
+        }
+
+        let headers: HttpHeaders;
+        if (options?.headers instanceof HttpHeaders) {
+            headers = options.headers;
+        } else {
+            headers = new HttpHeaders(options?.headers);
+        }
+        // Advertise the response content type declared in the spec
+        if (!headers.has('Accept')) {
+            headers = headers.set('Accept', 'application/json');
+        }
+
+        return this.httpClient.request('get', url, {
+            observe,
+            headers,
+            params,
             reportProgress: options?.reportProgress,
             withCredentials: options?.withCredentials,
             context: this.createContextWithClientId(options?.context)
