@@ -194,5 +194,8 @@
         "quantity": "Menge",
         "delivery": "Lieferung",
         "total": "Gesamt"
+    },
+    "notificationsPage":{
+      "back": "Zurück zu den Filialen"
     }
 }
