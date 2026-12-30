@@ -1,10 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { NotificationDTO, ShopResourceService } from '../../api';
+import { NotificationDTO, ShopResourceService, ShopCodeDTO } from '../../api';
+
 
 @Component({
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, RouterLink],
   selector: 'app-notifications-page',
   styleUrl: './notifications-page.css',
   templateUrl: './notifications-page.html',
@@ -16,9 +17,18 @@ export class NotificationsPage {
   readonly shopId = Number(this.route.snapshot.paramMap.get('shopId'));
   readonly notifications = signal<NotificationDTO[]>([]);
 
+  // Name of the shop these notifications belong to (shown under the title)
+  readonly shopName = signal<string>('');
+
   constructor() {
     this.shopResourceService
       .getNotificationsForShop({ shopId: this.shopId })
       .subscribe(page => this.notifications.set(page.content ?? []));
+
+          // Load shop codes and pick the name of the current shop
+    this.shopResourceService
+      .getShopCodes()
+      .subscribe((shops: ShopCodeDTO[]) =>
+        this.shopName.set(shops.find(s => s.id === this.shopId)?.name ?? ''));
   }
 }

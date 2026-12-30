@@ -188,5 +188,8 @@
         "newTab": "opens in a new tab",
         "map": "Store locations map",
         "notifications": "Shop notifications"
+    },
+    "notificationsPage":{
+      "back": "Back to shops"
     }
 }

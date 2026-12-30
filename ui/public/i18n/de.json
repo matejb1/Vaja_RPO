@@ -188,5 +188,8 @@
         "newTab": "öffnet sich in einem neuen Tab",
         "map": "Filialstandorte Karte",
         "notifications": "Benachrichtigungen der Filiale"
+    },
+    "notificationsPage":{
+      "back": "Zurück zu den Filialen"
     }
 }

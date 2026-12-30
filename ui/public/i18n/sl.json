@@ -188,5 +188,8 @@
         "newTab": "odpre se v novem zavihku",
         "map": "Zemljevid lokacij trgovin",
         "notifications": "Obvestila poslovalnice"
+    },
+    "notificationsPage":{
+      "back": "Nazaj na poslovalnice"
     }
 }
