@@ -189,6 +189,12 @@
         "map": "Filialstandorte Karte",
         "notifications": "Benachrichtigungen der Filiale"
     },
+    "ordersPage": {
+        "orderNumber": "Bestellung",
+        "quantity": "Menge",
+        "delivery": "Lieferung",
+        "total": "Gesamt"
+    },
     "notificationsPage":{
       "back": "Zurück zu den Filialen"
     }

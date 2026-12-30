@@ -189,6 +189,12 @@
         "map": "Zemljevid lokacij trgovin",
         "notifications": "Obvestila poslovalnice"
     },
+    "ordersPage": {
+        "orderNumber": "Naročilo",
+        "quantity": "Količina",
+        "delivery": "Dostava",
+        "total": "Skupaj"
+    },
     "notificationsPage":{
       "back": "Nazaj na poslovalnice"
     }

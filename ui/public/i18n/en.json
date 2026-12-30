@@ -189,6 +189,12 @@
         "map": "Store locations map",
         "notifications": "Shop notifications"
     },
+    "ordersPage": {
+        "orderNumber": "Order",
+        "quantity": "Quantity",
+        "delivery": "Delivery",
+        "total": "Total"
+    },
     "notificationsPage":{
       "back": "Back to shops"
     }
