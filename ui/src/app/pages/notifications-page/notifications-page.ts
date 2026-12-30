@@ -2,10 +2,11 @@ import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { NotificationDTO, ShopResourceService, ShopCodeDTO } from '../../api';
+import { LocalizedDatePipe } from '../../utils/pipes/localized-date-pipe';
 
 
 @Component({
-  imports: [TranslatePipe, RouterLink],
+  imports: [TranslatePipe, RouterLink, LocalizedDatePipe],
   selector: 'app-notifications-page',
   styleUrl: './notifications-page.css',
   templateUrl: './notifications-page.html',
