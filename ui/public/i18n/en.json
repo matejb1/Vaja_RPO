@@ -188,5 +188,11 @@
         "newTab": "opens in a new tab",
         "map": "Store locations map",
         "notifications": "Shop notifications"
+    },
+    "ordersPage": {
+        "orderNumber": "Order",
+        "quantity": "Quantity",
+        "delivery": "Delivery",
+        "total": "Total"
     }
 }
