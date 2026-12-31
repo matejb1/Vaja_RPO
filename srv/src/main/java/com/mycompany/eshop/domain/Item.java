@@ -21,11 +21,23 @@ public class Item extends AbstractAuditingEntity<Long> implements Serializable {
     @Column(name = "TITLE", length = 150)
     private String title;
 
-    @Column(name = "SHORT_DESCRIPTION", length = 500)
-    private String shortDescription;
+    @Column(name = "SHORT_DESCRIPTION_SL", length = 500)
+    private String shortDescriptionSl;
 
-    @Column(name = "LONG_DESCRIPTION")
-    private String longDescription;
+    @Column(name = "SHORT_DESCRIPTION_EN", length = 500)
+    private String shortDescriptionEn;
+
+    @Column(name = "SHORT_DESCRIPTION_DE", length = 500)
+    private String shortDescriptionDe;
+
+    @Column(name = "LONG_DESCRIPTION_SL")
+    private String longDescriptionSl;
+
+    @Column(name = "LONG_DESCRIPTION_EN")
+    private String longDescriptionEn;
+
+    @Column(name = "LONG_DESCRIPTION_DE")
+    private String longDescriptionDe;
 
     @Column(name = "WEBSITE_URL", length = 500)
     private String websiteUrl;
@@ -91,20 +103,52 @@ public class Item extends AbstractAuditingEntity<Long> implements Serializable {
         this.title = title;
     }
 
-    public String getShortDescription() {
-        return shortDescription;
+    public String getShortDescriptionSl() {
+        return shortDescriptionSl;
     }
 
-    public void setShortDescription(String shortDescription) {
-        this.shortDescription = shortDescription;
+    public void setShortDescriptionSl(String shortDescriptionSl) {
+        this.shortDescriptionSl = shortDescriptionSl;
     }
 
-    public String getLongDescription() {
-        return longDescription;
+    public String getShortDescriptionEn() {
+        return shortDescriptionEn;
     }
 
-    public void setLongDescription(String longDescription) {
-        this.longDescription = longDescription;
+    public void setShortDescriptionEn(String shortDescriptionEn) {
+        this.shortDescriptionEn = shortDescriptionEn;
+    }
+
+    public String getShortDescriptionDe() {
+        return shortDescriptionDe;
+    }
+
+    public void setShortDescriptionDe(String shortDescriptionDe) {
+        this.shortDescriptionDe = shortDescriptionDe;
+    }
+
+    public String getLongDescriptionSl() {
+        return longDescriptionSl;
+    }
+
+    public void setLongDescriptionSl(String longDescriptionSl) {
+        this.longDescriptionSl = longDescriptionSl;
+    }
+
+    public String getLongDescriptionEn() {
+        return longDescriptionEn;
+    }
+
+    public void setLongDescriptionEn(String longDescriptionEn) {
+        this.longDescriptionEn = longDescriptionEn;
+    }
+
+    public String getLongDescriptionDe() {
+        return longDescriptionDe;
+    }
+
+    public void setLongDescriptionDe(String longDescriptionDe) {
+        this.longDescriptionDe = longDescriptionDe;
     }
 
     public String getWebsiteUrl() {

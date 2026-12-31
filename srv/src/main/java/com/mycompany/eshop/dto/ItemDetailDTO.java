@@ -10,17 +10,37 @@ public class ItemDetailDTO extends ItemDTO {
     private byte[] brandLogo;
     private Double avgRating;
     private Long idShop;
-    private String longDescription;
+    private String longDescriptionSl;
+
+    private String longDescriptionEn;
+
+    private String longDescriptionDe;
     private List<ItemSpecificationDTO> specifications = new ArrayList<>();
     private String websiteUrl;
     private int warranty;
 
-    public String getLongDescription() {
-        return longDescription;
+    public String getLongDescriptionSl() {
+        return longDescriptionSl;
     }
 
-    public void setLongDescription(String longDescription) {
-        this.longDescription = longDescription;
+    public void setLongDescriptionSl(String longDescriptionSl) {
+        this.longDescriptionSl = longDescriptionSl;
+    }
+
+    public String getLongDescriptionEn() {
+        return longDescriptionEn;
+    }
+
+    public void setLongDescriptionEn(String longDescriptionEn) {
+        this.longDescriptionEn = longDescriptionEn;
+    }
+
+    public String getLongDescriptionDe() {
+        return longDescriptionDe;
+    }
+
+    public void setLongDescriptionDe(String longDescriptionDe) {
+        this.longDescriptionDe = longDescriptionDe;
     }
 
     public String getWebsiteUrl() {

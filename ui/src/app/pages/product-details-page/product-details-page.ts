@@ -7,6 +7,7 @@ import { LanguageService } from '../../core/services/language.service';
 import { StoreService } from '../../core/services/store.service';
 import { AddToCartButton } from '../../shared/add-to-cart-button/add-to-cart-button';
 import { getCategoryName } from '../../utils/category-utils';
+import { getLongDescription, getShortDescription } from '../../utils/item-utils';
 import { toPngDataUrl } from '../../utils/image-utils';
 import { LocalizedNumberPipe } from '../../utils/pipes/localized-number-pipe';
 import { ProductRating } from '../../shared/product-rating/product-rating';
@@ -35,6 +36,16 @@ export class ProductDetailsPage {
   readonly inStock = computed(() => (this.item()?.stock ?? 0) > 0);
   readonly imageSrc = computed(() => toPngDataUrl(this.item()?.image));
   readonly brandLogoSrc = computed(() => toPngDataUrl(this.item()?.brandLogo));
+
+  // descriptions in the current language, they change together with the selected language
+  readonly shortDescription = computed(() => {
+    const item = this.item();
+    return item ? getShortDescription(item, this.languageService.getCurrentLanguage()) : '';
+  });
+  readonly longDescription = computed(() => {
+    const item = this.item();
+    return item ? getLongDescription(item, this.languageService.getCurrentLanguage()) : '';
+  });
 
   // names come from the store, the item has only their ids
   readonly brandName = computed(() => this.store.brands().find(brand => brand.id === this.item()?.brandId)?.name ?? '');

@@ -31,7 +31,9 @@ public interface ItemMapper {
     @Mapping(target = "shopItems", ignore = true)
     @Mapping(target = "reviews", ignore = true)
     @Mapping(target = "specifications", ignore = true)
-    @Mapping(target = "longDescription", ignore = true)
+    @Mapping(target = "longDescriptionSl", ignore = true)
+    @Mapping(target = "longDescriptionEn", ignore = true)
+    @Mapping(target = "longDescriptionDe", ignore = true)
     @Mapping(target = "websiteUrl", ignore = true)
     @Mapping(target = "warranty", ignore = true)
     Item toEntity(ItemDTO dto);

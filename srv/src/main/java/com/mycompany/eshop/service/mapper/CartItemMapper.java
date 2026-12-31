@@ -18,7 +18,9 @@ public interface CartItemMapper {
 
     @Mapping(target = "itemId", source = "item.id")
     @Mapping(target = "title", source = "item.title")
-    @Mapping(target = "description", source = "item.shortDescription")
+    @Mapping(target = "descriptionSl", source = "item.shortDescriptionSl")
+    @Mapping(target = "descriptionEn", source = "item.shortDescriptionEn")
+    @Mapping(target = "descriptionDe", source = "item.shortDescriptionDe")
     @Mapping(target = "image", source = "item.image")
     @Mapping(target = "stock", source = "item.stock")
     @Mapping(target = "totalPriceVat", expression = "java(lineTotal(entity.getItemPriceVat(), entity.getQuantity()))")

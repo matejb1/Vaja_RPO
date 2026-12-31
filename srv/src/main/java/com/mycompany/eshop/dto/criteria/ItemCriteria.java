@@ -23,7 +23,6 @@ public class ItemCriteria implements Serializable, Criteria {
 
     private LongFilter id;
     private StringFilter title;
-    private StringFilter shortDescription;
     private IntegerFilter stock;
     private BigDecimalFilter itemPriceNoVat;
     private BigDecimalFilter itemPriceVat;
@@ -40,7 +39,6 @@ public class ItemCriteria implements Serializable, Criteria {
     public ItemCriteria(ItemCriteria other) {
         this.id = other.optionalId().map(LongFilter::copy).orElse(null);
         this.title = other.optionalTitle().map(StringFilter::copy).orElse(null);
-        this.shortDescription = other.optionalShortDescription().map(StringFilter::copy).orElse(null);
         this.stock = other.optionalStock().map(IntegerFilter::copy).orElse(null);
         this.itemPriceNoVat = other.optionalItemPriceNoVat().map(BigDecimalFilter::copy).orElse(null);
         this.itemPriceVat = other.optionalItemPriceVat().map(BigDecimalFilter::copy).orElse(null);
@@ -75,15 +73,6 @@ public class ItemCriteria implements Serializable, Criteria {
         return title;
     }
     public void setTitle(StringFilter title) { this.title = title; }
-
-    // --- shortDescription ---
-    public StringFilter getShortDescription() { return shortDescription; }
-    public Optional<StringFilter> optionalShortDescription() { return Optional.ofNullable(shortDescription); }
-    public StringFilter shortDescription() {
-        if (shortDescription == null) setShortDescription(new StringFilter());
-        return shortDescription;
-    }
-    public void setShortDescription(StringFilter shortDescription) { this.shortDescription = shortDescription; }
 
     // --- stock ---
     public IntegerFilter getStock() { return stock; }
@@ -178,7 +167,6 @@ public class ItemCriteria implements Serializable, Criteria {
         return (
             Objects.equals(id, that.id) &&
             Objects.equals(title, that.title) &&
-            Objects.equals(shortDescription, that.shortDescription) &&
             Objects.equals(stock, that.stock) &&
             Objects.equals(itemPriceNoVat, that.itemPriceNoVat) &&
             Objects.equals(itemPriceVat, that.itemPriceVat) &&
@@ -195,7 +183,7 @@ public class ItemCriteria implements Serializable, Criteria {
     @Override
     public int hashCode() {
         return Objects.hash(
-            id, title, shortDescription, stock, itemPriceNoVat, itemPriceVat, vat,
+            id, title, stock, itemPriceNoVat, itemPriceVat, vat,
             brandId, categoryId, supplierId, shopId, createdDate, distinct
         );
     }
@@ -205,7 +193,6 @@ public class ItemCriteria implements Serializable, Criteria {
         return "ItemCriteria{" +
             optionalId().map(f -> "id=" + f + ", ").orElse("") +
             optionalTitle().map(f -> "title=" + f + ", ").orElse("") +
-            optionalShortDescription().map(f -> "shortDescription=" + f + ", ").orElse("") +
             optionalStock().map(f -> "stock=" + f + ", ").orElse("") +
             optionalItemPriceNoVat().map(f -> "itemPriceNoVat=" + f + ", ").orElse("") +
             optionalItemPriceVat().map(f -> "itemPriceVat=" + f + ", ").orElse("") +

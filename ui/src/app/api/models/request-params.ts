@@ -71,13 +71,6 @@ export interface GetItemsParams {
     titleSpecified?: boolean;
     titleIn?: Array<string>;
     titleNotIn?: Array<string>;
-    shortDescriptionContains?: string;
-    shortDescriptionDoesNotContain?: string;
-    shortDescriptionEquals?: string;
-    shortDescriptionNotEquals?: string;
-    shortDescriptionSpecified?: boolean;
-    shortDescriptionIn?: Array<string>;
-    shortDescriptionNotIn?: Array<string>;
     stockGreaterThan?: number;
     stockLessThan?: number;
     stockGreaterThanOrEqual?: number;

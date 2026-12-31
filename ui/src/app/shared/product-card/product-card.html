@@ -20,7 +20,7 @@
         <a [routerLink]="['/products', item().id]"
            class="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-fg">{{ item().title }}</a>
       </h2>
-      <p class="line-clamp-2 text-sm text-fg/80">{{ item().shortDescription }}</p>
+      <p class="line-clamp-2 text-sm text-fg/80">{{ shortDescription() }}</p>
     </div>
 
     @if (inStock()) {

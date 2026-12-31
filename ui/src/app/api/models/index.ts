@@ -18,7 +18,9 @@ export interface CartItemDetailDTO {
     totalPriceVat?: number;
     totalPriceNoVat?: number;
     title?: string;
-    description?: string;
+    descriptionSl?: string;
+    descriptionEn?: string;
+    descriptionDe?: string;
     image?: string;
     stock?: number;
 }
@@ -174,7 +176,9 @@ export interface OrderStatusDTO {
 export interface ItemDTO {
     id?: number;
     title?: string;
-    shortDescription?: string;
+    shortDescriptionSl?: string;
+    shortDescriptionEn?: string;
+    shortDescriptionDe?: string;
     stock?: number;
     itemPriceNoVat?: number;
     itemPriceVat?: number;
@@ -193,7 +197,9 @@ export interface PagedModelItemDTO {
 export interface ItemDetailDTO {
     id?: number;
     title?: string;
-    shortDescription?: string;
+    shortDescriptionSl?: string;
+    shortDescriptionEn?: string;
+    shortDescriptionDe?: string;
     stock?: number;
     itemPriceNoVat?: number;
     itemPriceVat?: number;
@@ -205,7 +211,9 @@ export interface ItemDetailDTO {
     brandLogo?: string;
     avgRating?: number;
     idShop?: number;
-    longDescription?: string;
+    longDescriptionSl?: string;
+    longDescriptionEn?: string;
+    longDescriptionDe?: string;
     specifications?: Array<ItemSpecificationDTO>;
     websiteUrl?: string;
     warranty?: number;

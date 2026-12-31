@@ -15,7 +15,11 @@ public class CartItemDetailDTO {
     private BigDecimal totalPriceVat;
     private BigDecimal totalPriceNoVat;
     private String title;
-    private String description;
+    private String descriptionSl;
+
+    private String descriptionEn;
+
+    private String descriptionDe;
     private byte[] image;
     private int stock;
 
@@ -91,12 +95,28 @@ public class CartItemDetailDTO {
         this.title = title;
     }
 
-    public String getDescription() {
-        return description;
+    public String getDescriptionSl() {
+        return descriptionSl;
     }
 
-    public void setDescription(String description) {
-        this.description = description;
+    public void setDescriptionSl(String descriptionSl) {
+        this.descriptionSl = descriptionSl;
+    }
+
+    public String getDescriptionEn() {
+        return descriptionEn;
+    }
+
+    public void setDescriptionEn(String descriptionEn) {
+        this.descriptionEn = descriptionEn;
+    }
+
+    public String getDescriptionDe() {
+        return descriptionDe;
+    }
+
+    public void setDescriptionDe(String descriptionDe) {
+        this.descriptionDe = descriptionDe;
     }
 
     public byte[] getImage() {
