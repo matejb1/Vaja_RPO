@@ -3,20 +3,26 @@
   <!-- Page title -->
   <h1 class="mb-8 font-display text-3xl font-extrabold">{{ 'navigation.orders' | translate }}</h1>
 
-  <!-- List of past orders, one card each -->
+  <!-- List of past orders, newest first; only the newest order on the first page is open -->
   <div class="space-y-4">
     @for (order of orders(); track order.id) {
-            <section class="rounded-2xl border border-card-border bg-card p-5 shadow-sm sm:p-6">
-        <!-- Order header: number, date -->
-        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <details
+        class="group rounded-2xl border border-card-border bg-card p-5 shadow-sm sm:p-6"
+        [open]="$first && page() === 0"
+      >
+        <!-- Always visible part: order number, date and total; click toggles the details -->
+        <summary class="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2">
           <h2 class="font-display text-lg font-bold">{{ 'ordersPage.orderNumber' | translate }} #{{ order.id }}</h2>
           <p class="flex items-center gap-2 text-sm text-muted">
             <i class="ti ti-calendar" aria-hidden="true"></i> {{ order.createdDate | localizedDate }}
           </p>
-        </div>
+          <p class="font-bold">{{ order.totalPriceVat | localizedNumber }} €</p>
+          <!-- Arrow turns around when the order is open -->
+          <i class="ti ti-chevron-down transition-transform group-open:rotate-180" aria-hidden="true"></i>
+        </summary>
 
         <!-- Items of the order -->
-        <ul class="mb-4 space-y-3">
+        <ul class="my-4 space-y-3">
           @for (item of order.items; track item.id) {
             <li class="flex items-center gap-4">
               <img [src]="toPngDataUrl(item.image)" [alt]="item.title" class="size-16 rounded-lg object-cover" />
@@ -34,7 +40,12 @@
           <p class="flex justify-between"><span>{{ 'ordersPage.delivery' | translate }}</span><span>{{ (order.deliveryPrice ?? 0) | localizedNumber }} €</span></p>
           <p class="flex justify-between text-base font-bold"><span>{{ 'ordersPage.total' | translate }}</span><span>{{ order.totalPriceVat | localizedNumber }} €</span></p>
         </div>
-      </section>
+      </details>
     }
+  </div>
+
+  <!-- Page switcher, same component as on the products page -->
+  <div class="mt-8">
+    <app-pagination [totalPages]="totalPages()" [page]="page()" (pageChange)="onPageChange($event)" />
   </div>
 </div>
