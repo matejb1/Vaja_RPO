@@ -6,7 +6,7 @@ import { ShopCard } from '../../shared/shop-card/shop-card';
 import { ShopsMap } from '../../shared/shops-map/shops-map';
 
 @Component({
-  imports: [RouterLink, TranslatePipe, ShopCard, ShopsMap],
+  imports: [TranslatePipe, ShopCard, ShopsMap],
   selector: 'app-shops-page',
   styleUrl: './shops-page.css',
   templateUrl: './shops-page.html',

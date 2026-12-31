@@ -8,10 +8,9 @@ import { provideTranslateService } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { RuleViolationInterceptor } from './core/errors/rule-violation-response.interceptor';
 import { CredentialsInterceptor } from './core/http/credentials.interceptor';
-import { environment } from '../environments/environment';
-import { bootstrapApplication } from '@angular/platform-browser';
+import { APP_CONFIG, AppRuntimeConfig } from './core/config/app-config';
 import { StartupService } from './core/services/startup.service';
-import Keycloak from 'keycloak-js';
+import Keycloak, { KeycloakInitOptions } from 'keycloak-js';
 import { from, switchMap } from 'rxjs';
 import { registerLocaleData } from '@angular/common';
 import localeSl from '@angular/common/locales/sl';
@@ -32,12 +31,21 @@ const skipForSamePage = ({ transition }: ViewTransitionInfo) => {
 };
 
 
-export const appConfig: ApplicationConfig = {
+const keycloakInitOptions: KeycloakInitOptions = {
+  onLoad: 'check-sso',
+  silentCheckSsoRedirectUri: window.location.origin + '/silent-check-sso.html',
+  checkLoginIframe: false,
+  pkceMethod: 'S256',
+};
+
+
+export const createAppConfig = (config: AppRuntimeConfig): ApplicationConfig => ({
   providers: [
+    { provide: APP_CONFIG, useValue: config },
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes, withViewTransitions({ onViewTransitionCreated: skipForSamePage }), withPreloading(PreloadAllModules), withInMemoryScrolling({ scrollPositionRestoration: 'top' })),
     provideDefaultClient({
-      basePath: environment.apiUrl,
+      basePath: config.API_URL,
     }),
 
     provideHttpClient( withInterceptors([CredentialsInterceptor, includeBearerTokenInterceptor, RuleViolationInterceptor]) ),
@@ -45,13 +53,17 @@ export const appConfig: ApplicationConfig = {
       provide: INCLUDE_BEARER_TOKEN_INTERCEPTOR_CONFIG,
       useValue: [
         createInterceptorCondition<IncludeBearerTokenCondition>({
-          urlPattern: new RegExp('^' + escapeRegExp(environment.apiUrl) + '/.*')
+          urlPattern: new RegExp('^' + escapeRegExp(config.API_URL) + '/.*')
         })
       ]
     },
 
     provideKeycloak({
-      config: environment.keycloak.config
+      config: {
+        url: config.KEYCLOAK_URL,
+        realm: config.KEYCLOAK_REALM,
+        clientId: config.KEYCLOAK_CLIENT_ID,
+      }
     }),
 
     provideTranslateService({
@@ -65,9 +77,9 @@ export const appConfig: ApplicationConfig = {
 
     provideAppInitializer(() => {
       const startup = inject(StartupService);
-      return from(inject(Keycloak).init(environment.keycloak.initOptions))
+      return from(inject(Keycloak).init(keycloakInitOptions))
         .pipe(switchMap(() => startup.init()));
     }),
 
   ]
-};
+});

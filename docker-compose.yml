@@ -78,13 +78,12 @@ services:
         condition: service_healthy
 
   ui:
-    build:
-      context: ./ui
-      args:
-        KEYCLOAK_URL: http://${HOST_IP}:8080
+    build: ./ui
     container_name: ui
     environment:
       TZ: Europe/Ljubljana
+      API_URL: "" # relativno, prek nginx proxyja (/api/ -> srv)
+      KEYCLOAK_URL: http://${HOST_IP}:8080
     depends_on:
       - srv
 
