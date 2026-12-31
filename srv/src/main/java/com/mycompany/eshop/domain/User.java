@@ -36,9 +36,6 @@ public class User extends AbstractAuditingEntity<Long> implements Serializable {
     @OneToMany(fetch = FetchType.LAZY, targetEntity = Order.class)
     private List<Order> orders;
 
-    @OneToOne(mappedBy ="user", targetEntity = Cart.class)
-    private Cart cart;
-
     @Override
     public Long getId() {
         return id;
@@ -102,13 +99,5 @@ public class User extends AbstractAuditingEntity<Long> implements Serializable {
 
     public void setOrders(List<Order> orders) {
         this.orders = orders;
-    }
-
-    public Cart getCart() {
-        return cart;
-    }
-
-    public void setCart(Cart cart) {
-        this.cart = cart;
     }
 }

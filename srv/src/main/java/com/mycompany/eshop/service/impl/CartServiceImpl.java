@@ -182,7 +182,9 @@ public class CartServiceImpl implements CartService {
         order.setPostalCode(confirmOrderDTO.getPostalCode());
         order.setCity(confirmOrderDTO.getCity());
         order.setCard(confirmOrderDTO.isCard());
-        order.setUser(cart.getUser());
+        // uporabnik se je lahko prijavil šele po polnjenju košarice (kot gost), zato ima prednost trenutno prijavljeni
+        User currentUser = getCurrentUser();
+        order.setUser(currentUser != null ? currentUser : cart.getUser());
         order.setStatus(ORDER_STATUS_PENDING);
         // DDV samo od izdelkov, zato ga izračunamo pred prištevanjem dostave
         order.setVat(totalPriceVat.subtract(totalPriceNoVat));
@@ -240,12 +242,17 @@ public class CartServiceImpl implements CartService {
         }
     }
 
-    private Cart getOrCreateCart() {
+    // trenutno prijavljeni uporabnik ali null za gosta
+    private User getCurrentUser() {
         Optional<String> usernameOpt = SecurityUtils.getCurrentUserLogin();
-        User user = null;
-        if (!usernameOpt.isEmpty() && !usernameOpt.get().isBlank())  {
-            user = userRepository.findByUsername(usernameOpt.get()).orElseThrow(() -> new RuleViolationException(BusinessErrorCode.USER_NOT_EXISTS, usernameOpt.get()));
+        if (usernameOpt.isEmpty() || usernameOpt.get().isBlank()) {
+            return null;
         }
+        return userRepository.findByUsername(usernameOpt.get()).orElseThrow(() -> new RuleViolationException(BusinessErrorCode.USER_NOT_EXISTS, usernameOpt.get()));
+    }
+
+    private Cart getOrCreateCart() {
+        User user = getCurrentUser();
 
         Optional<Cart> cartOpt =  cartRepository.findBySessionKey(SessionKeyUtils.requireCurrentSessionKey());;
         if (cartOpt.isPresent()) {

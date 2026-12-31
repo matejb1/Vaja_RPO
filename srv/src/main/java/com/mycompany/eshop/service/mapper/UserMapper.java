@@ -24,7 +24,6 @@ public interface UserMapper {
 
     @Mapping(target = "addresses", ignore = true)
     @Mapping(target = "orders", ignore = true)
-    @Mapping(target = "cart", ignore = true)
     User toEntity(UserDTO dto);
 
     @InheritConfiguration(name = "toEntity")
